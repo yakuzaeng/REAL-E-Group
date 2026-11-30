@@ -275,10 +275,6 @@ main[data-brand='real-note'] :is(h1, h2, h3) {
   font-size: var(--fs-xl);
 }
 
-.rn-note-disclaimer {
-  margin-top: var(--space-4);
-}
-
 /* 記事一覧 */
 [data-brand='real-note'] .entry__title {
   font-family: var(--font-serif);

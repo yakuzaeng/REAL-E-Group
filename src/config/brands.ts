@@ -206,7 +206,7 @@ export const brands: readonly Brand[] = [
     ],
     areas: [],
     logo: {
-      // キャラクターイラストおよび「note」の文字を含む提供画像。使用許可を確認済み（2026年11月）。
+      // キャラクターイラストおよび「note」の文字を含む提供画像。使用許可を確認済み（2026年11月）。クレジット表記は不要。
       src: '/images/brands/real-note-logo.webp',
       alt: 'REAL note',
       width: 1006,
