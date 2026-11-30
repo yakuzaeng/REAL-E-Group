@@ -24,7 +24,13 @@ const copyright = site.display.showCopyrightYear ? `© ${buildYear} ${site.name}
         </a>
         <p class="site-footer__tagline">
           {site.tagline.ja}
-          <span class="label" lang="en">{site.tagline.en}</span>
+          {
+            site.tagline.en && (
+              <span class="label" lang="en">
+                {site.tagline.en}
+              </span>
+            )
+          }
         </p>
       </div>
 
@@ -103,7 +109,7 @@ const copyright = site.display.showCopyrightYear ? `© ${buildYear} ${site.name}
 
     <div class="site-footer__bottom">
       <p class="site-footer__note">
-        {site.name}は、{site.legalForm}が運営する事業ブランドです。
+        {site.name}は、{site.legalForm}が運営する独立組織です。
       </p>
       <ul class="site-footer__legal">
         {

@@ -43,8 +43,9 @@ export interface SiteConfig {
   /** 運営形態 */
   legalForm: string;
   /** サイトのメインコピー */
-  tagline: { ja: string; en: string };
-  /** ブランドステートメント（段落ごと） */
+  /** メインコピー。lines を指定するとトップページでその単位で改行します。en が null の場合は英語を表示しません */
+  tagline: { ja: string; lines?: readonly string[]; en: string | null };
+  /** ステートメント（段落ごと） */
   statement: { lead: string; body: readonly string[] };
   /** 事業理念 */
   philosophy: readonly string[];
@@ -113,16 +114,14 @@ export const site: SiteConfig = {
   legalForm: '個人事業主',
 
   tagline: {
-    ja: '技術、表現、知見。',
-    en: 'Technology. Expression. Insight.',
+    ja: '創造する力と職人の哲学',
+    lines: ['創造する力と', '職人の哲学'],
+    en: null,
   },
 
   statement: {
-    lead: 'REAL-E Groupは、二輪車整備、映像制作、調査・考察および情報発信という、3つの事業領域を展開する独立系事業ブランドです。',
-    body: [
-      '技術によって実用性を追求し、映像によって世界を表現し、調査と考察によって社会を読み解く。',
-      'それぞれの領域における専門性と独自の視点を通じて、新たな価値の創出を目指します。',
-    ],
+    lead: 'REAL-E Groupは、二輪車整備、映像制作、情報発信の三分野で事業を展開する独立組織です。',
+    body: [],
   },
 
   philosophy: [
@@ -201,19 +200,19 @@ export const site: SiteConfig = {
     note: 'https://note.com/ykzeng',
     x: null,
     instagram: null,
-    youtube: null,
+    youtube: 'https://www.youtube.com/@Taimueng',
     vimeo: null,
   },
 
   seo: {
     defaultDescription:
-      'REAL-E Groupは、二輪車整備の北摂二輪興業、映像制作のREAL GRAPHY、調査・考察とメディアのREAL noteの3つの事業ブランドを展開する独立系事業ブランドです。',
+      'REAL-E Groupは、二輪車整備の北摂二輪興業、映像制作のREAL GRAPHY、情報発信のREAL noteの三分野で事業を展開する独立組織です。',
     locale: 'ja_JP',
     ogImage: {
       src: '/og/og-default.png',
       width: 1200,
       height: 630,
-      alt: 'REAL-E Group — 技術、表現、知見。',
+      alt: 'REAL-E Group — 創造する力と職人の哲学',
     },
     indexable: true,
     twitterHandle: null,

@@ -57,10 +57,6 @@ main[data-brand='real-note'] :is(h1, h2, h3) {
   font-size: var(--fs-xs);
 }
 
-.rn-masthead__pillar {
-  color: var(--brand-ink);
-}
-
 .rn-masthead__main {
   display: flex;
   align-items: center;

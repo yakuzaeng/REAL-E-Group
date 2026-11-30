@@ -56,10 +56,11 @@ main:focus {
 
 .hero__copy {
   display: block;
-  font-size: var(--fs-display);
+  /* 1行あたり6文字前後のコピーが、どの画面幅でも途中で折り返さない大きさ */
+  font-size: clamp(2.5rem, 0.8rem + 6.2vw, 6.75rem);
   font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: 0.02em;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
   font-feature-settings: 'palt' 1;
 }
 
@@ -107,11 +108,9 @@ main:focus {
   color: var(--color-text-muted);
 }
 
-.hero__pillar {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-2);
+.hero__division-ja {
   font-size: var(--fs-sm);
+  color: var(--color-text-muted);
 }
 
 .hero__index-name {
@@ -272,18 +271,6 @@ main:focus {
   display: grid;
   align-content: start;
   gap: var(--space-2);
-}
-
-.brand-card__pillar {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  font-size: var(--fs-sm);
-  color: var(--brand-ink);
-}
-
-.brand-card__pillar .label {
-  color: inherit;
 }
 
 .brand-card__name {

@@ -34,7 +34,7 @@ const total = works.length + articles.length;
   breadcrumbs={breadcrumbs}
 >
   <PageHeader label="Works" title="実績・活動" breadcrumbs={breadcrumbs}>
-    <p>各事業ブランドの施工事例、映像作品・制作実績、記事・論考を掲載します。</p>
+    <p>各事業の施工事例、映像作品・制作実績、記事・論考を掲載します。</p>
   </PageHeader>
 
   <section class="section" aria-label="実績一覧">
@@ -71,7 +71,7 @@ const total = works.length + articles.length;
                 <span class="small muted">{group.ja}</span>
               </h2>
               <a class="arrow-link" href={withBase(`/business/${group.brand.slug}/`)}>
-                ブランドページ
+                詳細を見る
               </a>
             </header>
             {group.brand.id === 'real-note' ? (
