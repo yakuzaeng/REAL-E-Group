@@ -115,13 +115,16 @@ const pages = [
     html: base(
       '#ffffff',
       '#111111',
-      `<div style="position:absolute;inset:56px 72px">
+      `<div style="position:absolute;inset:48px 72px 54px">
         <div style="height:9px;border-top:5px solid #111;border-bottom:2px solid #111"></div>
-        <div class="label" style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid #111;font-size:16px"><span>Brand 03</span><span>Research &amp; Media</span><span style="color:#9C4651">知見 / Insight</span></div>
-        <p style="font-family:${serif};font-size:196px;line-height:1;letter-spacing:-.03em;padding:44px 0 36px;border-bottom:1px solid #111">REAL note</p>
-        <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:22px">
-          <p style="font-size:30px">調査・考察・メディア事業</p>
-          <p class="label" style="font-size:15px;color:#5c5c60">REAL-E Group</p>
+        <div class="label" style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #111;font-size:16px"><span>Brand 03</span><span>Research &amp; Media</span><span style="color:#9C4651">知見 / Insight</span></div>
+        <div style="display:grid;grid-template-columns:400px 1fr;gap:48px;align-items:center;padding-top:18px">
+          <div style="width:400px;height:400px"><img src="${file('public/images/brands/real-note-logo.webp')}" alt="" style="width:100%;height:100%;display:block"></div>
+          <div>
+            <p style="font-family:${serif};font-size:120px;line-height:1;letter-spacing:-.03em;padding-bottom:28px;border-bottom:1px solid #111">REAL note</p>
+            <p style="margin-top:24px;font-size:30px">調査・考察・メディア事業</p>
+            <p class="label" style="margin-top:20px;font-size:15px;color:#5c5c60">REAL-E Group</p>
+          </div>
         </div>
       </div>
       <div style="position:absolute;left:0;right:0;bottom:0;height:6px;background:#D78188"></div>`,
