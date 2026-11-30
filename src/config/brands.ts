@@ -65,6 +65,8 @@ export interface Brand {
   excerpt: string;
   /** 業務領域・活動領域 */
   services: readonly BrandService[];
+  /** 業務領域の説明文（確定した作業範囲）。未確定の場合は null */
+  scopeStatement: string | null;
   /** 対応地域。未設定・該当なしは空配列 */
   areas: readonly string[];
   logo: BrandLogo;
@@ -90,16 +92,20 @@ export const brands: readonly Brand[] = [
     catchcopy: null,
     summary:
       '兵庫県南部、大阪府北部を拠点とし、原動機付自転車を含む自動二輪車の整備および改造をはじめ、部品の加工・交換・取付等の業務を手掛けるほか、各種電装品・車載映像記録装置の装着を行います。',
-    excerpt: '原動機付自転車を含む自動二輪車の整備・改造、部品の加工・交換・取付、各種電装品の装着。',
+    excerpt: '二輪車の点検、消耗品・駆動系部品の交換、外装・操縦系部品のカスタマイズ、電装品・アクセサリーの装着。',
+    // 作業範囲（2026年11月に管理者が確定）
     services: [
-      { title: '自動二輪車の整備', en: 'Motorcycle Maintenance' },
-      { title: '原動機付自転車の整備', en: 'Moped Maintenance' },
-      { title: '車両の改造・カスタマイズ', en: 'Modification & Customization' },
-      { title: '部品の加工', en: 'Parts Fabrication' },
-      { title: '部品の交換・取付', en: 'Parts Replacement & Fitting' },
-      { title: '各種電装品の装着', en: 'Electrical Accessories' },
+      { title: 'エンジン・動力伝達装置・制動装置・走行装置の点検', en: 'Inspection' },
+      { title: 'エンジンオイル等の消耗品交換', en: 'Consumables Replacement' },
+      { title: '駆動系部品の交換', en: 'Drivetrain Parts Replacement' },
+      { title: '外装・操縦系部品のカスタマイズ', en: 'Exterior & Controls Customization' },
+      { title: '電装品の取付', en: 'Electrical Installation' },
+      { title: '事故後の損傷部品の交換', en: 'Damaged Parts Replacement' },
+      { title: '各種アクセサリーの装着', en: 'Accessory Installation' },
       { title: '車載映像記録装置の装着', en: 'On-board Camera Installation' },
     ],
+    scopeStatement:
+      'エンジン、動力伝達装置、制動装置および走行装置の点検をはじめ、エンジンオイル等の消耗品交換、駆動系部品の交換、外装・操縦系部品のカスタマイズ、電装品の取付、事故後の損傷部品の交換などの作業、各種アクセサリーや車載映像記録装置の装着を事業領域とし、車両の実用性、利便性および機能性の向上を目指します。',
     areas: ['兵庫県南部', '大阪府北部'],
     logo: {
       src: '/images/brands/hokusetsu-logo.webp',
@@ -151,6 +157,7 @@ export const brands: readonly Brand[] = [
       { title: '映像編集', en: 'Editing' },
       { title: '映像コンテンツ制作', en: 'Content Production' },
     ],
+    scopeStatement: null,
     areas: [],
     logo: {
       src: '/images/brands/real-graphy-logo.webp',
@@ -204,6 +211,7 @@ export const brands: readonly Brand[] = [
       { title: '記事執筆', en: 'Writing' },
       { title: '情報発信', en: 'Publishing' },
     ],
+    scopeStatement: null,
     areas: [],
     logo: {
       // キャラクターイラストおよび「note」の文字を含む提供画像。使用許可を確認済み（2026年11月）。クレジット表記は不要。
@@ -288,6 +296,30 @@ export const articleCategories = [
 ] as const;
 
 export type ArticleCategoryId = (typeof articleCategories)[number]['id'];
+
+/**
+ * note 記事の自動登録（scripts/sync-note-articles.mjs）で使うカテゴリー判定ルール
+ * 記事のハッシュタグ（# を除いた完全一致）を上から順に照合し、最初に一致したカテゴリーにします。
+ * どれにも一致しない場合は column（コラム）です。登録後の記事ファイルは手動で変更できます。
+ */
+export const noteCategoryRules: readonly { category: ArticleCategoryId; hashtags: readonly string[] }[] = [
+  {
+    category: 'underworld-studies',
+    hashtags: ['裏社会', 'ヤクザ', 'やくざ', '暴力団', '半グレ', '任侠', '反社会的勢力', '山口組', '絆會'],
+  },
+  {
+    category: 'market-research',
+    hashtags: ['市場調査', '市場分析', 'マーケットリサーチ', '業界分析', '業界研究'],
+  },
+  {
+    category: 'organization-theory',
+    hashtags: ['組織論', '組織運営', '組織づくり', 'マネジメント', 'リーダーシップ', '人材育成', '教育', '指導'],
+  },
+  {
+    category: 'business-analysis',
+    hashtags: ['ビジネス', '事業', '経営', '起業', 'ビジネスモデル', '事業戦略'],
+  },
+];
 
 /** お知らせのカテゴリー（src/content/news の category と対応） */
 export const newsCategories = [

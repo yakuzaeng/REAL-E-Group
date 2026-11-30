@@ -94,7 +94,8 @@ GitHub Pages（プロジェクトサイト）では、すべての URL の前に
 .
 ├── .github/workflows/
 │   ├── ci.yml                  # PR・main への push 時のビルド検証
-│   └── deploy.yml              # GitHub Pages への公開（手動・確認入力必須）
+│   ├── deploy.yml              # GitHub Pages への公開（手動・確認入力必須）
+│   └── sync-note.yml           # note の新着記事の自動登録・公開（3時間ごと）
 ├── assets-src/                 # 元画像の作業場所（.gitignore 対象・コミットしない）
 ├── public/
 │   ├── images/brands/          # ブランドロゴ（WebP・メタデータ除去済み）
@@ -108,7 +109,8 @@ GitHub Pages（プロジェクトサイト）では、すべての URL の前に
 │   ├── optimize-images.mjs     # ロゴを WebP に最適化（npm run images）
 │   ├── generate-icons.mjs      # favicon 等を生成（npm run icons）
 │   ├── generate-og.mjs         # OGP 画像を生成（npm run og）
-│   └── check-links.mjs         # ビルド成果物の内部リンク検証（npm run check:links）
+│   ├── check-links.mjs         # ビルド成果物の内部リンク検証（npm run check:links）
+│   └── sync-note-articles.mjs  # note の新着記事を登録（npm run sync:note）
 ├── src/
 │   ├── config/
 │   │   ├── site.ts             # サイト全体の設定（名称・コピー・連絡先・SNS・SEO・公開先）
@@ -161,6 +163,7 @@ npm run dev     # 開発サーバー
 | `npm run images` | `assets-src/brands/` の元画像からロゴ WebP を生成 |
 | `npm run icons` | 統括ブランドロゴから favicon 等を生成 |
 | `npm run og` | OGP 画像を生成（Playwright が必要） |
+| `npm run sync:note` | note の新着記事を `src/content/articles/` に登録 |
 
 コンテンツが未登録のコレクションについて、ビルド時に `The collection "news" does not exist or is empty` という警告が表示されます。これは登録件数が 0 件であることを示すもので、エラーではありません。
 
@@ -202,7 +205,17 @@ npm run dev     # 開発サーバー
 
 ### REAL note の記事：`src/content/articles/`
 
-note で公開済みの記事を手動で登録します（タイトル・概要・公開日・カテゴリー・サムネイル・note の記事 URL）。リンク先は note の記事ページです。
+**note の新着記事は自動で登録・公開されます。** GitHub Actions の「Sync note articles」（`.github/workflows/sync-note.yml`）が3時間ごとに note（`site.ts` の `social.note`）を確認し、未登録の記事があれば次の処理を行います。
+
+1. `src/content/articles/<記事キー>.md` を作成します。タイトル・URL・公開日時は note のデータをそのまま使います。カテゴリーはハッシュタグから判定し（`src/config/brands.ts` の `noteCategoryRules`）、概要は記事冒頭の抜粋です。
+2. 型検査・ビルド・リンク検証を行い、`main` にコミットします。
+3. GitHub Pages に公開します。
+
+- 新着記事がなければ何も変更せず、公開も行いません。登録済みのファイルは上書きしないため、カテゴリーや概要を手で直した内容は保持されます。
+- すぐに反映したい場合は、Actions →「Sync note articles」→「Run workflow」で手動実行できます。ローカルでは `npm run sync:note`（確認のみは `npm run sync:note -- --dry-run`）を実行します。
+- note で記事を削除・非公開にした場合、サイトからは自動では消えません（実行ログに警告が出ます）。該当ファイルを削除してください。
+- 公開リポジトリでは、リポジトリに60日間更新がないと GitHub が定期実行を自動で停止します。停止された場合は、Actions 画面から再度有効化してください。
+- 手動で登録することもできます（`_template.md` をコピーして作成します。サムネイルを設定できるのは手動登録のみです）。
 
 フロントマターの形式が誤っている場合、ビルド時に型エラーとして通知されます。
 
@@ -278,7 +291,7 @@ REAL note のロゴ画像には、キャラクターイラストと「note」の
 5. **Actions → Deploy to GitHub Pages → Run workflow** で、ブランチに `main` を選び、確認欄に `deploy` と入力して実行します。
 6. 公開後の URL：`https://yakuzaeng.github.io/REAL-E-Group/`
 
-`deploy.yml` は手動実行専用で、確認入力が `deploy` でない場合や `main` 以外のブランチからの実行は中止されます。**本番公開が自動で行われることはありません。**
+`deploy.yml` は手動実行専用で、確認入力が `deploy` でない場合や `main` 以外のブランチからの実行は中止されます。自動で公開されるのは、管理者の承認を得た **note の新着記事の追加（`sync-note.yml`）のみ**です。
 
 > 注：プロジェクトサイト（`/REAL-E-Group/`）では、検索エンジンはドメイン直下の robots.txt しか参照しないため、本サイトの robots.txt は独自ドメイン設定後に有効になります。
 
@@ -340,7 +353,7 @@ REAL note のロゴ画像には、キャラクターイラストと「note」の
 
 **北摂二輪興業**
 
-- [ ] 実際に提供可能な作業範囲（掲載中の「業務領域」は取り扱い分野としての表現です）
+- [x] 作業範囲：確定（2026年11月。`brands.ts` の `services` / `scopeStatement`）
 - [ ] 資格・認証・許認可の有無（特に分解整備等、法令上の認証が必要な作業の取り扱い）
 - [ ] 料金・営業時間・受付方法・出張対応の有無（現在は掲載していません）
 - [ ] 注意事項の文言
