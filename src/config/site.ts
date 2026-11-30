@@ -42,6 +42,8 @@ export interface SiteConfig {
   title: string;
   /** 運営形態 */
   legalForm: string;
+  /** 運営者名（「〜が運営する独立組織です」の表記に使用） */
+  operator: string;
   /** サイトのメインコピー */
   /** メインコピー。lines を指定するとトップページでその単位で改行します。en が null の場合は英語を表示しません */
   tagline: { ja: string; lines?: readonly string[]; en: string | null };
@@ -112,6 +114,7 @@ export const site: SiteConfig = {
   name: 'REAL-E Group',
   title: 'REAL-E Group Official Website',
   legalForm: '個人事業主',
+  operator: 'REAL-E',
 
   tagline: {
     ja: '創造する力と職人の哲学',

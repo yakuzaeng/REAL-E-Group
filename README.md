@@ -175,7 +175,7 @@ npm run dev     # 開発サーバー
 
 | 項目 | キー |
 | --- | --- |
-| 統括ブランド名・サイト名・運営形態 | `name` / `title` / `legalForm` |
+| 統括ブランド名・サイト名・運営形態・運営者名 | `name` / `title` / `legalForm` / `operator`（「〜が運営する独立組織です」の表記に使用） |
 | メインコピー | `tagline.ja`（`tagline.lines` でトップページの改行位置を指定。`tagline.en` が `null` の場合は英語を表示しません） |
 | ブランドステートメント | `statement.lead` / `statement.body` |
 | 事業理念 | `philosophy` |
