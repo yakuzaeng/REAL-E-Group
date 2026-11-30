@@ -1,0 +1,56 @@
+---
+/**
+ * テーマ切り替えボタン
+ * 初期テーマはダーク。選択はブラウザの localStorage に保存されます（外部送信なし）。
+ * JavaScript が無効な環境ではボタンを表示しません。
+ */
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  class?: string;
+  showText?: boolean;
+}
+const { class: className, showText = false } = Astro.props;
+---
+
+<button type="button" class:list={['theme-toggle', className]} data-theme-toggle hidden aria-label="ライトモードに切り替える">
+  <Icon name="sun" class="theme-toggle__sun" />
+  <Icon name="moon" class="theme-toggle__moon" />
+  {showText && <span class="theme-toggle__text" data-theme-text>ライトモード</span>}
+</button>
+
+<script>
+  const KEY = 'reale-theme';
+  const root = document.documentElement;
+  const COLORS = { dark: '#000000', light: '#f5f4f0' } as const;
+  type Theme = keyof typeof COLORS;
+
+  const current = (): Theme => (root.dataset.theme === 'light' ? 'light' : 'dark');
+
+  function sync(theme: Theme) {
+    const next = theme === 'dark' ? 'ライトモード' : 'ダークモード';
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
+      button.setAttribute('aria-label', `${next}に切り替える`);
+      button.title = `${next}に切り替える`;
+      const text = button.querySelector('[data-theme-text]');
+      if (text) text.textContent = next;
+    });
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', COLORS[theme]);
+  }
+
+  function apply(theme: Theme) {
+    root.dataset.theme = theme;
+    try {
+      localStorage.setItem(KEY, theme);
+    } catch {
+      /* 保存できない環境では、このページ表示中のみ反映 */
+    }
+    sync(theme);
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
+    button.hidden = false;
+    button.addEventListener('click', () => apply(current() === 'dark' ? 'light' : 'dark'));
+  });
+  sync(current());
+</script>

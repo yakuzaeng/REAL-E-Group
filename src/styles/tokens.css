@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Design Tokens — REAL-E Group
+   色・文字・余白・動きの値はここで一元管理します。
+   ブランド固有の色は src/config/brands.ts から CSS 変数として注入されます。
+   ========================================================================== */
+
+:root {
+  /* ---- Primitive colors (REAL-E Group) ---------------------------------- */
+  --c-black: #000000; /* Pure Black */
+  --c-graphite: #444243; /* Graphite Gray */
+  --c-white: #ffffff; /* Pure White */
+  --c-ink-900: #101114; /* Background */
+  --c-ink-800: #1b1d21; /* Secondary Background */
+  --c-ink-700: #24272b; /* Surface */
+  --c-ink-600: #34363a; /* Border */
+  --c-zinc-400: #a1a1aa; /* Secondary Text */
+  --c-paper: #f5f4f0; /* Light Background */
+  --c-paper-200: #ecebe6;
+  --c-paper-300: #d9d7cf;
+  --c-stone-600: #5e5d62;
+
+  /* ---- Typography -------------------------------------------------------- */
+  /* 欧文は IBM Plex（セルフホスト）、和文は各 OS の標準フォントを使用します。 */
+  --font-sans:
+    'IBM Plex Sans', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', 'Noto Sans JP',
+    'Noto Sans CJK JP', Meiryo, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-serif:
+    'IBM Plex Serif', 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, 'BIZ UDPMincho', 'Noto Serif JP',
+    'Noto Serif CJK JP', serif;
+
+  --fs-2xs: 0.6875rem;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem);
+  --fs-xl: clamp(1.4375rem, 1.2rem + 1vw, 2rem);
+  --fs-2xl: clamp(1.75rem, 1.35rem + 1.9vw, 2.875rem);
+  --fs-3xl: clamp(2.125rem, 1.4rem + 3.3vw, 4.25rem);
+  --fs-display: clamp(3rem, 0.9rem + 9vw, 9.25rem);
+
+  --lh-tight: 1.12;
+  --lh-snug: 1.45;
+  --lh-body: 1.9;
+
+  --tracking-label: 0.16em;
+  --tracking-wide: 0.06em;
+  --tracking-tight: -0.02em;
+
+  /* ---- Space & layout ---------------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  --section-y: clamp(4.5rem, 2.75rem + 6.5vw, 9rem);
+  --gutter: clamp(1rem, 0.4rem + 2.6vw, 3rem);
+  --container: 84rem;
+  --container-narrow: 46rem;
+  --header-h: 4.25rem;
+
+  --radius: 2px;
+  --hairline: 1px;
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur: 280ms;
+  --dur-slow: 800ms;
+}
+
+/* ---- Theme: Dark (default) ----------------------------------------------- */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: var(--c-ink-900);
+  --color-bg-alt: var(--c-ink-800);
+  --color-surface: var(--c-ink-700);
+  --color-header: var(--c-black);
+  --color-text: var(--c-white);
+  --color-text-muted: var(--c-zinc-400);
+  --color-border: var(--c-ink-600);
+  --color-border-strong: var(--c-graphite);
+  --color-invert-bg: var(--c-white);
+  --color-invert-text: var(--c-black);
+  --color-focus: var(--c-white);
+  --color-selection: rgb(255 255 255 / 0.22);
+}
+
+/* ---- Theme: Light --------------------------------------------------------- */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: var(--c-paper);
+  --color-bg-alt: var(--c-paper-200);
+  --color-surface: var(--c-white);
+  --color-header: var(--c-paper);
+  --color-text: var(--c-ink-900);
+  --color-text-muted: var(--c-stone-600);
+  --color-border: var(--c-paper-300);
+  --color-border-strong: var(--c-graphite);
+  --color-invert-bg: var(--c-ink-900);
+  --color-invert-text: var(--c-white);
+  --color-focus: var(--c-black);
+  --color-selection: rgb(16 17 20 / 0.16);
+}
+
+/* ---- Brand ink: テーマに応じて文字用アクセントを切り替え ---------------- */
+[data-brand] {
+  --brand-ink: var(--brand-ink-dark);
+}
+:root[data-theme='light'] [data-brand] {
+  --brand-ink: var(--brand-ink-light);
+}

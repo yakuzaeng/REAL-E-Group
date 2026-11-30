@@ -1,125 +1,396 @@
-REAL-E Group | Official Website
+# REAL-E Group | Official Website
 
 技術、表現、知見。
 
 Technology. Expression. Insight.
 
-REAL-E Group公式Webサイトの開発・管理用リポジトリです。
+REAL-E Group 公式Webサイトの開発・管理用リポジトリです。
 
-開発状況：初期開発仕様策定段階。以下の技術構成、ディレクトリおよびコマンドは実装予定です。公開URLは未確定です。
+**開発状況：実装済み・未公開。** 本番公開（デプロイ）は管理者の明示的な承認後に手動で実行します。公開URL・独自ドメインは未確定です。
 
-概要
+---
 
-REAL-E Groupは、二輪車整備、映像制作、調査・考察および情報発信の3つの事業ブランドを統括する個人事業主のブランドです。
+## 目次
 
-本サイトは、各事業の概要、実績、活動情報および問い合わせ先を掲載する公式Webサイトとして構築します。
+1. [概要](#概要)
+2. [技術構成](#技術構成)
+3. [サイト構成](#サイト構成)
+4. [ディレクトリ構成](#ディレクトリ構成)
+5. [ローカル開発](#ローカル開発)
+6. [コンテンツの更新方法](#コンテンツの更新方法)
+7. [ロゴ・画像・映像の追加方法](#ロゴ画像映像の追加方法)
+8. [デザインシステム](#デザインシステム)
+9. [GitHub Pages への公開方法](#github-pages-への公開方法)
+10. [独自ドメインの設定方法](#独自ドメインの設定方法)
+11. [別のホスティング環境への移行方法](#別のホスティング環境への移行方法)
+12. [公開前の確認事項](#公開前の確認事項)
+13. [品質検証](#品質検証)
+14. [お問い合わせ・著作権](#お問い合わせ)
 
-事業内容
+---
 
-北摂二輪興業 — MOTORCYCLE ENGINEERING
+## 概要
 
-兵庫県南部、大阪府北部を拠点とし、原動機付自転車を含む自動二輪車の整備および改造をはじめ、部品の加工・交換・取付等の業務を手掛けるほか、各種電装品・車載映像記録装置の装着を行います。
+REAL-E Group は、二輪車整備、映像制作、調査・考察および情報発信の3つの事業ブランドを統括する、個人事業主のブランドです。本サイトは、各事業の概要、実績、活動情報および問い合わせ先を掲載する公式Webサイトです。
+
+| ブランド | 事業区分 | 内容 |
+| --- | --- | --- |
+| 北摂二輪興業 | MOTORCYCLE ENGINEERING | 兵庫県南部、大阪府北部を拠点とし、原動機付自転車を含む自動二輪車の整備および改造をはじめ、部品の加工・交換・取付等の業務を手掛けるほか、各種電装品・車載映像記録装置の装着を行います。 |
+| REAL GRAPHY | VISUAL PRODUCTION | 自然風景や各地の名所を収めた映像を制作します。ご依頼に合わせてご要望や用途に合わせた企画撮影から映像編集まで一貫して行います。 |
+| REAL note | RESEARCH & MEDIA | メディアプラットフォーム「note」を中心に、事業の市場調査や考察、裏社会および組織論に関する論考などの記事執筆および情報発信を行います。 |
 
 具体的な作業範囲、資格、認証および許認可は確認後に掲載します。
 
-REAL GRAPHY — VISUAL PRODUCTION
+---
 
-CAPTURING YOUR REAL MEMORIES
+## 技術構成
 
-自然風景や各地の名所を収めた映像を制作します。ご依頼に合わせてご要望や用途に合わせた企画撮影から映像編集まで一貫して行います。
+| 項目 | 技術・方針 |
+| --- | --- |
+| フレームワーク | [Astro](https://astro.build/) 7（静的サイト生成） |
+| 言語 | TypeScript（strict） / HTML / CSS |
+| コンテンツ管理 | TypeScript 設定ファイル（`src/config/`） / Markdown（Content Collections） |
+| フォント | IBM Plex Sans / Mono / Serif（欧文のみ・セルフホスト）＋各 OS の和文標準フォント |
+| JavaScript | 最小限（テーマ切り替え・実績の絞り込み・アドレスのコピー・動画の読み込み）。いずれも JS 無効でも閲覧可能 |
+| 外部ライブラリ | Astro、@astrojs/sitemap、@fontsource のみ（UI フレームワーク・CSS フレームワークなし） |
+| バージョン管理 | Git / GitHub |
+| CI/CD | GitHub Actions（PR 時の自動検証、手動承認による公開） |
+| ホスティング | GitHub Pages を候補として設定済み（[利用条件](#github-pages-の利用条件の確認結果)を確認のうえ決定） |
+| アクセス解析 | なし（導入時はプライバシーポリシーの改定が必要） |
 
-REAL note — RESEARCH & MEDIA
+Node.js **22.23.4 以上**（推奨：24 LTS。`.nvmrc` 参照）と npm が必要です。
 
-メディアプラットフォーム「note」を中心に、事業の市場調査や考察、裏社会および組織論に関する論考などの記事執筆および情報発信を行います。
+---
 
-* note：https://note.com/ykzeng
+## サイト構成
 
-技術構成（予定）
+| URL（サイトルート相対） | ページ | ファイル |
+| --- | --- | --- |
+| `/` | HOME | `src/pages/index.astro` |
+| `/business/` | 事業紹介 | `src/pages/business/index.astro` |
+| `/business/hokusetsu/` | 北摂二輪興業 | `src/pages/business/hokusetsu.astro` |
+| `/business/real-graphy/` | REAL GRAPHY | `src/pages/business/real-graphy.astro` |
+| `/business/real-note/` | REAL note | `src/pages/business/real-note.astro` |
+| `/about/` | 事業者概要 | `src/pages/about.astro` |
+| `/works/` | 実績・活動 | `src/pages/works/index.astro` |
+| `/works/<id>/` | 実績の詳細（登録時のみ生成） | `src/pages/works/[id].astro` |
+| `/news/` | お知らせ | `src/pages/news/index.astro` |
+| `/news/<id>/` | お知らせの詳細（登録時のみ生成） | `src/pages/news/[id].astro` |
+| `/contact/` | お問い合わせ | `src/pages/contact.astro` |
+| `/privacy/` | プライバシーポリシー（草案） | `src/pages/privacy.astro` |
+| `/disclaimer/` | 免責事項（草案） | `src/pages/disclaimer.astro` |
+| `/404.html` | エラーページ | `src/pages/404.astro` |
+| `/sitemap-index.xml` | サイトマップ（自動生成） | `@astrojs/sitemap` |
+| `/robots.txt` | robots.txt | `src/pages/robots.txt.ts` |
+| `/site.webmanifest` | Web App Manifest | `src/pages/site.webmanifest.ts` |
 
-項目	技術・方針
-フレームワーク	Astro（静的サイト生成）
-言語	TypeScript / HTML / CSS
-コンテンツ管理	Markdown / JSON / TypeScript設定ファイル
-バージョン管理	Git / GitHub
-開発支援	ChatGPT Codex
-CI/CD	GitHub Actions
-ホスティング	GitHub Pagesを候補とし、利用条件確認後に決定
+GitHub Pages（プロジェクトサイト）では、すべての URL の前にベースパス `/REAL-E-Group/` が付きます。
 
-レスポンシブデザイン、ライト・ダークモード、SEO、OGP、アクセシビリティおよび表示速度の最適化に対応する予定です。
+---
 
-サイト構成（予定）
+## ディレクトリ構成
 
-パス（サイトルート相対）	ページ
-/	HOME
-/business/	事業一覧
-/business/hokusetsu/	北摂二輪興業
-/business/real-graphy/	REAL GRAPHY
-/business/real-note/	REAL note
-/about/	事業者概要
-/works/	実績・活動
-/news/	お知らせ
-/contact/	お問い合わせ
-/privacy/	プライバシーポリシー
-/disclaimer/	免責事項
-/404.html	エラーページ
+```
+.
+├── .github/workflows/
+│   ├── ci.yml                  # PR・main への push 時のビルド検証
+│   └── deploy.yml              # GitHub Pages への公開（手動・確認入力必須）
+├── assets-src/                 # 元画像の作業場所（.gitignore 対象・コミットしない）
+├── public/
+│   ├── images/brands/          # ブランドロゴ（WebP・メタデータ除去済み）
+│   ├── images/motorcycle/      # 施工事例の写真
+│   ├── images/visual/          # 映像作品のサムネイル
+│   ├── images/media/           # 記事のサムネイル
+│   ├── og/                     # OGP 画像（1200×630）
+│   ├── favicon.ico / favicon-32.png / apple-touch-icon.png / icons/
+│   └── .nojekyll
+├── scripts/
+│   ├── optimize-images.mjs     # ロゴを WebP に最適化（npm run images）
+│   ├── generate-icons.mjs      # favicon 等を生成（npm run icons）
+│   ├── generate-og.mjs         # OGP 画像を生成（npm run og）
+│   └── check-links.mjs         # ビルド成果物の内部リンク検証（npm run check:links）
+├── src/
+│   ├── config/
+│   │   ├── site.ts             # サイト全体の設定（名称・コピー・連絡先・SNS・SEO・公開先）
+│   │   ├── brands.ts           # 事業ブランドの設定（名称・ロゴ・配色・事業内容・カテゴリー）
+│   │   └── navigation.ts       # ナビゲーション
+│   ├── content/
+│   │   ├── news/               # お知らせ（Markdown）
+│   │   ├── works/              # 施工事例・映像作品・制作実績（Markdown）
+│   │   └── articles/           # REAL note の記事（Markdown のフロントマター）
+│   ├── content.config.ts       # コンテンツのスキーマ（型検証）
+│   ├── components/
+│   │   ├── common/             # ロゴ・SEO・見出し・アイコン・問い合わせリンク等
+│   │   ├── layout/             # ヘッダー・フッター・テーマ切り替え
+│   │   └── brands/             # ブランドカード・ブランドヒーロー・一覧・動画埋め込み
+│   ├── layouts/BaseLayout.astro
+│   ├── lib/                    # URL（ベースパス）・mailto・日付・コンテンツ取得
+│   ├── pages/
+│   └── styles/
+│       ├── tokens.css          # デザイントークン（色・文字・余白・動き）
+│       ├── global.css          # リセット・基本スタイル・共通部品
+│       ├── components.css      # コンポーネント
+│       └── brands/             # ブランド別スタイル（hokusetsu / real-graphy / real-note）
+├── astro.config.mjs
+├── AGENTS.md                   # Codex 等で更新する際のルール
+├── package.json / package-lock.json
+└── tsconfig.json
+```
 
-実装時に実際のファイル構成に合わせて更新します。
+---
 
-ロゴ・画像素材
+## ローカル開発
 
-公開利用の権利が確認されたロゴのみ public/images/brands/ に配置します。
+```bash
+git clone https://github.com/yakuzaeng/REAL-E-Group.git
+cd REAL-E-Group
+npm ci          # package-lock.json に従ってインストール
+npm run dev     # 開発サーバー
+```
 
-ブランド	提供ファイル名
-REAL-E Group	real-e-group-logo.jpeg
-北摂二輪興業	hokusetsu-logo.jpeg
-REAL GRAPHY	real-graphy-logo.png
-REAL note	real-note-logo.jpeg
+開発サーバーの URL はターミナルに表示されます。ベースパスがあるため、通常は **http://localhost:4321/REAL-E-Group/** を開きます。
 
-* ロゴの配色、図柄およびアスペクト比を維持します。
-* 必要に応じて同じベース名の .webp に変換し、参照パスを更新します。
-* 素材がない場合はブランド名のテキスト表示で代替します。
-* REAL noteの画像は第三者のイラスト・ロゴ等の利用権確認が完了するまでコミット・公開せず、テキストロゴを使用します。
-* 未許諾素材、個人情報を含む画像、高容量の動画を不用意にコミットしません。
+| コマンド | 内容 |
+| --- | --- |
+| `npm run dev` | 開発サーバーを起動 |
+| `npm run build` | 本番用ファイルを `dist/` に出力 |
+| `npm run preview` | ビルド結果をローカルで確認 |
+| `npm run check` | 型検査（`astro check`） |
+| `npm run check:links` | `dist/` の内部リンク・画像参照を検証 |
+| `npm run verify` | 型検査 → ビルド → リンク検証をまとめて実行（コミット前に推奨） |
+| `npm run images` | `assets-src/brands/` の元画像からロゴ WebP を生成 |
+| `npm run icons` | 統括ブランドロゴから favicon 等を生成 |
+| `npm run og` | OGP 画像を生成（Playwright が必要） |
 
-ローカル開発（実装後）
+コンテンツが未登録のコレクションについて、ビルド時に `The collection "news" does not exist or is empty` という警告が表示されます。これは登録件数が 0 件であることを示すもので、エラーではありません。
 
-Node.js（採用するAstroの対応バージョン）、npm、Gitが必要です。実装後、リポジトリをクローンし、ルートディレクトリで以下を実行します。
+---
 
-npm ci
-npm run dev
+## コンテンツの更新方法
 
-npm ci はロックファイルが存在する場合に使用します。初回の依存関係設定時には npm install を使用し、生成されたロックファイルを管理します。
+同じ情報を複数のファイルで編集しなくて済むよう、表示内容は設定ファイルとコンテンツファイルに集約しています。変更は作業ブランチで行い、`npm run verify` と表示確認を経てプルリクエストでレビューしてください。
 
-開発サーバーのURLはターミナルに表示されます（通常 http://localhost:4321）。
+### サイト全体：`src/config/site.ts`
 
-npm run build
-npm run preview
+| 項目 | キー |
+| --- | --- |
+| 統括ブランド名・サイト名・運営形態 | `name` / `title` / `legalForm` |
+| メインコピー | `tagline.ja` / `tagline.en`（「、」で改行して表示） |
+| ブランドステートメント | `statement.lead` / `statement.body` |
+| 事業理念 | `philosophy` |
+| 統括ブランドロゴ | `logo` |
+| 代表者・開業年月日・所在地・活動地域 | `owner.*`（**未確定は `null`。`null` は表示されません**） |
+| 問い合わせ先・カテゴリー・メール件名・本文の雛形 | `contact.email` / `contact.categories` |
+| note・SNS のリンク | `social.*`（`null` は表示されません） |
+| SEO（説明文・OGP 画像・インデックス可否） | `seo.*` |
+| 独自ドメイン | `deployment.customDomain` |
+| ホスティング事業者（プライバシーポリシーに表示） | `hosting` |
+| プライバシーポリシー・免責事項の制定日 | `legal.*` |
+| 表示設定（コピーライトの年、トップのお知らせ件数） | `display.*` |
 
-本番用静的ファイルは通常 dist/ に出力します。型検査・テストのコマンドは package.json に実装されたスクリプトに従います。
+### 事業ブランド：`src/config/brands.ts`
 
-コンテンツ更新
+ブランド名、事業区分、事業内容、業務領域、対応地域、ロゴ、ブランドカラー、キャッチコピー、SEO 情報、REAL note の記事カテゴリー、お知らせのカテゴリーを管理します。カード・ナビゲーション・フッター・各ページはすべてこの設定を参照します。
 
-サイト全体の情報は src/config/site.ts、事業ブランド情報は src/config/brands.ts、記事・実績・お知らせは src/content/ 以下で管理する予定です。
+### お知らせ：`src/content/news/`
 
-変更は作業ブランチで行い、ビルドと表示確認を経てプルリクエストでレビューします。未確定情報や架空の資格・実績・顧客評価は掲載しません。Codexで更新する場合は AGENTS.md に従います。
+`_template.md` をコピーして `2026-12-01-xxxx.md` のような名前で保存し、フロントマターを記入します。`draft: true` のままではビルドに含まれません。カテゴリーは `business`（事業関連）/ `website`（Webサイト更新）/ `activity`（活動報告）/ `service`（新規サービス）/ `article`（記事公開）です。
 
-デプロイ・公開
+### 実績：`src/content/works/`
 
-GitHubでソースコードを管理し、ホスティング先は別途決定します。GitHub Pagesにはオンラインビジネスや主に商取引を促進するサイト等の利用制限があるため、事業サイトとしての適合性を確認するまでは公開しません。
+北摂二輪興業の施工事例（`kind: case`）、REAL GRAPHY の映像作品（`kind: film`）・制作実績（`kind: production`）を登録します。登録すると、ブランドページ・WORKS・トップページに自動で反映され、詳細ページ（`/works/<ファイル名>/`）が生成されます。
 
-GitHub Pagesを採用できる場合は、astro.config.mjs の site と必要に応じた base、GitHub Actionsの公開ワークフローを設定し、リポジトリの Settings → Pages で GitHub Actions を選択します。初回公開は管理者の明示的承認後に手動実行します。適合しない場合は、商用利用可能な静的ホスティングを選定します。
+### REAL note の記事：`src/content/articles/`
 
-* GitHub Pagesの利用制限
-* AstroのGitHub Pagesデプロイガイド
+note で公開済みの記事を手動で登録します（タイトル・概要・公開日・カテゴリー・サムネイル・note の記事 URL）。リンク先は note の記事ページです。
 
-お問い合わせ
+フロントマターの形式が誤っている場合、ビルド時に型エラーとして通知されます。
 
-* 運営ブランド：REAL-E Group
-* 運営形態：個人事業主
-* Email：realeng@ymail.ne.jp
-* note：https://note.com/ykzeng
+> 架空のお知らせ・実績・記事・公開日は登録しないでください。
 
-著作権・ライセンス
+---
+
+## ロゴ・画像・映像の追加方法
+
+### ロゴの差し替え
+
+1. 元画像を `assets-src/brands/` に次の名前で置きます（JPEG / PNG / WebP）。
+   - `real-e-group-logo.*` / `hokusetsu-logo.*` / `real-graphy-logo.*` / `real-note-logo.*`
+2. `npm run images` を実行すると、`public/images/brands/<名前>.webp`（1024px）と `-512` / `-192` の縮小版が生成されます。縮小のみで、切り抜き・変形・着色は行わず、EXIF 等のメタデータは除去されます。
+3. 統括ブランドロゴを変えた場合は `npm run icons`（favicon）と `npm run og`（OGP 画像）も実行します。
+4. 画像の縦横比が変わる場合は、`src/config/site.ts` / `brands.ts` の `width` / `height` を合わせます。
+
+`assets-src/` は `.gitignore` 対象です。**元画像はリポジトリ外の安全な場所（ご自身のストレージ等）で保管してください。**
+
+### REAL note のロゴについて
+
+提供された REAL note の画像には、**第三者のキャラクターイラスト**と、note株式会社のサービスロゴと同じ意匠の **「note」のロゴタイプ**が含まれます。公開利用の権利確認が完了していないため、リポジトリには追加せず、ブランド名のテキスト表示としています。権利確認後に使用する場合は：
+
+1. `assets-src/brands/real-note-logo.jpeg` を置いて `npm run images` を実行
+2. `src/config/brands.ts` の REAL note の `logo.src` を `'/images/brands/real-note-logo.webp'` に変更し、`width` / `height` / `variants: [192, 512]` を設定
+
+### 実績写真
+
+- 施工事例：`public/images/motorcycle/`、映像作品のサムネイル：`public/images/visual/`、記事のサムネイル：`public/images/media/`
+- WebP、長辺 1600px 程度を目安に最適化してから配置してください。
+- **ナンバープレート、顧客の顔・氏名・住所が分かる情報、撮影場所から自宅が特定される情報**が写り込んでいないか確認してください。
+- コンテンツの `thumbnail` に `src`（`/images/...`）、`alt`、`width`、`height` を記入します。
+
+### 映像
+
+高容量の映像ファイルはリポジトリに置かず、YouTube または Vimeo に公開して、実績の `video` に動画 ID を記入します。埋め込み動画は、閲覧者が再生ボタンを押すまで外部サービスに接続しません（プライバシー・表示速度への配慮）。
+
+---
+
+## デザインシステム
+
+- **コンセプト**：Premium Independent Multi-Brand Website。モノトーン（Pure Black / Graphite Gray / Pure White）を基調に、ヘアライン（1px の罫線）、等幅数字の通し番号、12 カラムのエディトリアルグリッドで「精密さ」を表現しています。
+- **ロゴの扱い**：ロゴは画像の背景色と同じ「台座（plate）」に置き、テーマ切り替えで配色が変わらないようにしています。トップのヒーローとフッターは、ライトモードでも黒の面で表示します。
+- **ブランド別テーマ**：`brands.ts` の `theme` が CSS 変数（`--brand-accent` 等）として各ページに注入されます。文字に使うアクセント色は、ダーク／ライト各テーマで WCAG AA（4.5:1）を満たす値を別に定義しています（例：北摂の Gold はライトモードの文字では `#7D5A0C`）。
+  - 北摂二輪興業：黒と金。図面のような方眼、スペックシート風の情報表示。
+  - REAL GRAPHY：シネマスコープ比率（2.39:1）のフレーム。マゼンタ→アンバーのグラデーションは細い線に限定。
+  - REAL note：新聞・研究誌の紙面のようなマストヘッド、目次、明朝・セリフ体。
+- **テーマ**：初期はダーク。切り替えはブラウザの localStorage に保存（外部送信なし）。
+- **動き**：読み込み時の控えめなフェードのみ。`prefers-reduced-motion` で無効化されます。
+- 色・文字・余白は `src/styles/tokens.css` で一元管理しています。
+
+---
+
+## GitHub Pages への公開方法
+
+### GitHub Pages の利用条件の確認結果
+
+2026年11月時点で GitHub 公式ドキュメントを確認した結果は以下のとおりです（[GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)、[What is GitHub Pages?](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)）。
+
+1. **プランとリポジトリの公開範囲**：GitHub Pages は、GitHub Free では**公開リポジトリのみ**で利用できます。**非公開リポジトリ**で利用するには GitHub Pro / Team / Enterprise が必要です。**本リポジトリは現在「非公開」です。** 公開するには、有料プランを利用するか、リポジトリを公開にする必要があります（公開にするとソースコードとコミット履歴が誰でも閲覧できる状態になります）。
+2. **商用利用の制限**：GitHub Pages は「オンラインビジネス、EC サイト、主に商取引の促進や商用 SaaS の提供を目的とするサイト」を運営するための無料ホスティングとして使うことを認めていません。本サイトは決済・予約・注文機能のない事業紹介サイトで、問い合わせもメールリンクのみのため、「主に商取引を促進するサイト」には当たりにくいと考えられますが、「オンラインビジネスの運営」の解釈には幅があり、適合性は断定できません。
+3. **その他の制限**：公開サイトの容量は 1GB まで、帯域は月 100GB（ソフトリミット）、デプロイは 10 分でタイムアウトします。本サイトの現在のビルドサイズは約 1MB で、十分に余裕があります。
+
+→ 条件に不安がある場合は、商用利用が可能な静的ホスティング（例：Cloudflare Pages、Netlify）を推奨します。[別のホスティング環境への移行方法](#別のホスティング環境への移行方法)を参照してください。
+
+### 公開手順（承認後に実施）
+
+1. 上記の利用条件（プラン・リポジトリの公開範囲）を確認します。
+2. リポジトリの **Settings → Pages → Build and deployment → Source** を **GitHub Actions** に設定します。
+3. （推奨）**Settings → Environments → github-pages** で **Required reviewers** に管理者を設定し、公開時に承認を必須にします（非公開リポジトリではプランにより利用できない場合があります）。
+4. 公開する内容を `main` ブランチにマージします。
+5. **Actions → Deploy to GitHub Pages → Run workflow** で、ブランチに `main` を選び、確認欄に `deploy` と入力して実行します。
+6. 公開後の URL：`https://yakuzaeng.github.io/REAL-E-Group/`
+
+`deploy.yml` は手動実行専用で、確認入力が `deploy` でない場合や `main` 以外のブランチからの実行は中止されます。**本番公開が自動で行われることはありません。**
+
+> 注：プロジェクトサイト（`/REAL-E-Group/`）では、検索エンジンはドメイン直下の robots.txt しか参照しないため、本サイトの robots.txt は独自ドメイン設定後に有効になります。
+
+---
+
+## 独自ドメインの設定方法
+
+1. `src/config/site.ts` の `deployment.customDomain` に URL を設定します（例：`'https://www.example.jp'`）。ベースパスは自動で `/` になります。
+2. ドメインの DNS を設定します（詳細は [GitHub 公式ドキュメント](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)で最新の値を確認してください）。
+   - `www` などのサブドメイン：`CNAME` レコードを `yakuzaeng.github.io` に向けます。
+   - Apex ドメイン（`example.jp`）：`A` レコードを GitHub Pages の IP アドレス（`185.199.108.153` / `185.199.109.153` / `185.199.110.153` / `185.199.111.153`）に向けます。
+3. リポジトリの **Settings → Pages → Custom domain** にドメインを入力し、DNS の確認後 **Enforce HTTPS** を有効にします。GitHub Actions で公開する場合、`CNAME` ファイルは不要です。
+4. ドメイン乗っ取り防止のため、アカウントの **Settings → Pages** でドメインの所有確認（Verify）を行うことを推奨します。
+5. ビルドして公開します。canonical URL・OGP・サイトマップは新しいドメインで出力されます。
+
+設定ファイルを変更せずに URL を切り替えたい場合は、GitHub の **Settings → Secrets and variables → Actions → Variables** に `SITE_URL`（例：`https://www.example.jp`）と `BASE_PATH`（例：`/`）を設定すると、公開ワークフローで優先されます。
+
+---
+
+## 別のホスティング環境への移行方法
+
+本サイトは特定のホスティングに依存しない静的サイトです。ビルド時の環境変数で公開 URL とベースパスを指定できます。
+
+| 設定 | 値 |
+| --- | --- |
+| ビルドコマンド | `npm run build`（検証込みなら `npm run verify`） |
+| 出力ディレクトリ | `dist` |
+| Node.js | 22.23.4 以上（推奨 24） |
+| 環境変数 | `SITE_URL=https://<公開ドメイン>`、`BASE_PATH=/` |
+
+- **Cloudflare Pages**：リポジトリを接続し、上記のビルド設定と環境変数を入力します。独自ドメインは Cloudflare のダッシュボードで設定します。
+- **Netlify**：リポジトリを接続し、Build command と Publish directory、環境変数を設定します。
+- いずれの場合も、プライバシーポリシーの「ホスティングサービス」の記載（`site.ts` の `hosting`）を移行先に合わせて更新してください。
+- 移行後は GitHub Pages を無効化し、旧 URL の扱い（リダイレクト等）を確認してください。
+
+各サービスの商用利用条件・無料プランの制限は、契約前に各社の最新の規約で確認してください。
+
+---
+
+## 公開前の確認事項
+
+公開前に以下を確認・決定してください。未確定の項目は推測で補完せず、`null` のままにしています。
+
+**公開・運用**
+
+- [ ] GitHub のプランとリポジトリの公開範囲（非公開リポジトリのままでは GitHub Free で Pages を利用できません）
+- [ ] GitHub Pages の利用条件への適合性、または移行先ホスティングの選定
+- [ ] 独自ドメインの取得・設定（`deployment.customDomain`）
+- [ ] ホスティング事業者の記載（`site.ts` の `hosting`）
+- [ ] 公開の最終承認
+
+**事業者情報**
+
+- [ ] 代表者情報の公開範囲（`owner.representative`）
+- [ ] 事業者所在地の公開範囲（`owner.address`）
+- [ ] 開業年月日（`owner.foundedOn`）
+- [ ] 統括ブランドとしての活動地域（`owner.activityArea`）
+
+**北摂二輪興業**
+
+- [ ] 実際に提供可能な作業範囲（掲載中の「業務領域」は取り扱い分野としての表現です）
+- [ ] 資格・認証・許認可の有無（特に分解整備等、法令上の認証が必要な作業の取り扱い）
+- [ ] 料金・営業時間・受付方法・出張対応の有無（現在は掲載していません）
+- [ ] 注意事項の文言
+
+**素材・権利**
+
+- [ ] REAL note のロゴ画像の公開利用権（第三者のキャラクターイラスト・「note」のロゴタイプを含むため現在は非掲載）
+- [ ] REAL GRAPHY のロゴに使用しているイラスト等の利用条件（テンプレートや素材サービスを利用して作成した場合はライセンスを確認）
+- [ ] 北摂二輪興業のロゴに使用している書体の利用条件
+- [ ] 実績写真・映像素材の公開利用権と写り込み（個人情報・ナンバープレート等）
+
+**文書**
+
+- [ ] プライバシーポリシー・免責事項（草案）の内容確認と制定日の設定（`legal.*`）。必要に応じて専門家の確認を受けてください
+- [ ] ソースコードのライセンス
+
+**表示**
+
+- [ ] favicon の視認性（下記参照）
+- [ ] 各ページの文言の最終確認
+
+### favicon について
+
+favicon は統括ブランドロゴを縮小のみで生成しています。32px ではシフトパターンの形状がかろうじて判別できますが、**16px（ブラウザのタブ）では数字や線がほぼ判別できません**。ロゴは改変していません。改善する場合の案：
+
+1. 黒の余白を除き、グレーの円が画面いっぱいになるよう配置した favicon 専用版
+2. 数字を省き、シフトゲートの線のみを太くした簡略版（小サイズ専用）
+3. 1・2 を組み合わせ、32px 以上では通常ロゴ、16px のみ簡略版を使用
+
+いずれもロゴの派生デザインとなるため、採用する場合はブランド管理者の判断で作成してください。
+
+---
+
+## 品質検証
+
+コミット前に `npm run verify` を実行してください（CI でも同じ検証を行います）。
+
+- 型検査（`astro check`）：エラー 0
+- ビルド：静的 HTML 12 ページ
+- 内部リンク・画像参照：`scripts/check-links.mjs` で全件検証
+- 実装時に、375px / 768px / 1440px × ダーク／ライトの全ページで表示確認、axe-core による自動アクセシビリティ検査（WCAG 2.2 AA）、キーボード操作（スキップリンク・サブメニュー・モバイルメニュー）の確認を実施しています。
+
+---
+
+## お問い合わせ
+
+- 運営ブランド：REAL-E Group
+- 運営形態：個人事業主
+- Email：realeng@ymail.ne.jp
+- note：https://note.com/ykzeng
+
+## 著作権・ライセンス
 
 © REAL-E Group
 

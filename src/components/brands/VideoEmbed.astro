@@ -1,0 +1,58 @@
+---
+/**
+ * 外部映像サービス（YouTube / Vimeo）の埋め込み
+ * プライバシーと表示速度のため、再生ボタンを押すまで外部サービスに接続しません。
+ * 動画ファイルそのものはリポジトリに置かず、外部サービスの動画 ID で管理します。
+ */
+import Icon from '../common/Icon.astro';
+import { withBase } from '@/lib/url';
+
+interface Props {
+  provider: 'youtube' | 'vimeo';
+  id: string;
+  title: string;
+  /** プレビュー画像（public/ からのパス、任意） */
+  poster?: { src: string; alt: string };
+}
+
+const { provider, id, title, poster } = Astro.props;
+const embedSrc =
+  provider === 'youtube'
+    ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`
+    : `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1`;
+const watchUrl = provider === 'youtube' ? `https://www.youtube.com/watch?v=${id}` : `https://vimeo.com/${id}`;
+const providerName = provider === 'youtube' ? 'YouTube' : 'Vimeo';
+---
+
+<div class="video-embed" data-video-embed data-src={embedSrc} data-title={title}>
+  {poster && <img class="video-embed__poster" src={withBase(poster.src)} alt="" loading="lazy" decoding="async" />}
+  <button type="button" class="video-embed__play" hidden>
+    <Icon name="play" />
+    <span>{title}を再生（{providerName}）</span>
+  </button>
+  <p class="video-embed__note small">
+    再生すると{providerName}に接続します。
+    <a class="text-link" href={watchUrl} target="_blank" rel="noopener noreferrer"
+      >{providerName}で見る<span class="visually-hidden">（新しいタブで開きます）</span></a
+    >
+  </p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video-embed]').forEach((wrapper) => {
+    const button = wrapper.querySelector<HTMLButtonElement>('.video-embed__play');
+    if (!button) return;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = wrapper.dataset.src ?? '';
+      iframe.title = wrapper.dataset.title ?? '';
+      iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      wrapper.replaceChildren(iframe);
+      wrapper.dataset.loaded = 'true';
+      iframe.focus();
+    });
+  });
+</script>

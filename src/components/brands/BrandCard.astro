@@ -1,0 +1,49 @@
+---
+/**
+ * 事業ブランドカード（トップページ・事業一覧で使用）
+ * 3ブランドを対等に扱うため、同一の構造・サイズで表示します。
+ */
+import type { Brand } from '@/config/brands';
+import { withBase } from '@/lib/url';
+import Logo from '../common/Logo.astro';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  brand: Brand;
+  headingLevel?: 2 | 3;
+}
+
+const { brand, headingLevel = 3 } = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+const href = withBase(`/business/${brand.slug}/`);
+const style = [
+  `--brand-accent:${brand.theme.accent}`,
+  `--brand-accent-2:${brand.theme.accentSecondary ?? brand.theme.accent}`,
+  `--brand-ink-dark:${brand.theme.inkOnDark}`,
+  `--brand-ink-light:${brand.theme.inkOnLight}`,
+].join(';');
+---
+
+<article class="brand-card" data-brand={brand.id} style={style}>
+  <div class="brand-card__head">
+    <span class="num brand-card__num">{brand.number}</span>
+    <span class="label brand-card__division" lang="en">{brand.division.en}</span>
+  </div>
+  <div class="brand-card__logo-wrap">
+    <Logo logo={brand.logo} sizes="(min-width: 64rem) 11rem, 8.5rem" alt="" class="brand-card__logo" />
+  </div>
+  <div class="brand-card__body">
+    <p class="brand-card__pillar">
+      <span>{brand.pillar.ja}</span><span class="label" lang="en">{brand.pillar.en}</span>
+    </p>
+    <Heading class="brand-card__name">
+      <a href={href}>{brand.name}</a>
+    </Heading>
+    <p class="brand-card__division-ja">{brand.division.ja}</p>
+    <p class="brand-card__excerpt">{brand.excerpt}</p>
+  </div>
+  <p class="brand-card__more" aria-hidden="true">
+    <span class="label" lang="en">View details</span>
+    <Icon name="arrow" />
+  </p>
+</article>

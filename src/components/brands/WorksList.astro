@@ -1,0 +1,58 @@
+---
+/** 実績一覧（施工事例・映像作品・制作実績） */
+import type { WorkEntry } from '@/lib/content';
+import { withBase } from '@/lib/url';
+import FormattedDate from '../common/FormattedDate.astro';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  entries: readonly WorkEntry[];
+  headingLevel?: 2 | 3 | 4;
+  /** 映像作品をシネマスコープ比率で表示する */
+  cinematic?: boolean;
+}
+
+const { entries, headingLevel = 3, cinematic = false } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
+const kindLabel = { case: '施工事例', film: '映像作品', production: '制作実績' } as const;
+---
+
+<ul class:list={['works-grid', { 'works-grid--cinematic': cinematic }]}>
+  {
+    entries.map((entry) => (
+      <li class="work-card" data-brand={entry.data.brand} data-kind={entry.data.kind}>
+        <div class="work-card__media">
+          {entry.data.thumbnail ? (
+            <img
+              src={withBase(entry.data.thumbnail.src)}
+              alt={entry.data.thumbnail.alt}
+              width={entry.data.thumbnail.width}
+              height={entry.data.thumbnail.height}
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <span class="work-card__placeholder label" lang="en" aria-hidden="true">
+              {entry.data.video ? 'Film' : 'No image'}
+            </span>
+          )}
+          {entry.data.video && (
+            <span class="work-card__badge" aria-hidden="true">
+              <Icon name="play" />
+            </span>
+          )}
+        </div>
+        <div class="work-card__body">
+          <p class="entry__meta">
+            <span class="tag tag--ja">{kindLabel[entry.data.kind]}</span>
+            {entry.data.date && <FormattedDate date={entry.data.date} />}
+          </p>
+          <Heading class="work-card__title">
+            <a href={withBase(`/works/${entry.id}/`)}>{entry.data.title}</a>
+          </Heading>
+          <p class="work-card__summary">{entry.data.summary}</p>
+        </div>
+      </li>
+    ))
+  }
+</ul>

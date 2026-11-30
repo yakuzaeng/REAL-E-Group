@@ -1,0 +1,61 @@
+---
+/** REAL note の記事一覧（リンク先は note の記事ページ） */
+import { articleCategories } from '@/config/brands';
+import type { ArticleEntry } from '@/lib/content';
+import { withBase } from '@/lib/url';
+import FormattedDate from '../common/FormattedDate.astro';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  entries: readonly ArticleEntry[];
+  headingLevel?: 2 | 3;
+}
+
+const { entries, headingLevel = 3 } = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+const category = (id: string) => articleCategories.find((c) => c.id === id);
+---
+
+<ul class="entry-list article-list">
+  {
+    entries.map((entry) => {
+      const cat = category(entry.data.category);
+      return (
+        <li class:list={['entry', { 'entry--thumb': entry.data.thumbnail }]} data-category={entry.data.category}>
+          {entry.data.thumbnail && (
+            <div class="entry__thumb">
+              <img
+                src={withBase(entry.data.thumbnail.src)}
+                alt={entry.data.thumbnail.alt}
+                width={entry.data.thumbnail.width}
+                height={entry.data.thumbnail.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          )}
+          <div class="stack">
+            <p class="entry__meta">
+              <FormattedDate date={entry.data.publishedAt} />
+              {cat && (
+                <span class="tag" lang="en">
+                  {cat.en}
+                </span>
+              )}
+            </p>
+            <Heading class="entry__title">
+              <a href={entry.data.noteUrl} target="_blank" rel="noopener noreferrer">
+                {entry.data.title}
+                <span class="visually-hidden">（note・新しいタブで開きます）</span>
+              </a>
+            </Heading>
+            {entry.data.summary && <p class="entry__summary">{entry.data.summary}</p>}
+            <p class="label">
+              note <Icon name="external" class="icon--sm" />
+            </p>
+          </div>
+        </li>
+      );
+    })
+  }
+</ul>

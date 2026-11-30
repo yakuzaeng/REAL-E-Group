@@ -1,0 +1,65 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/common/Icon.astro';
+import { brands } from '@/config/brands';
+import { withBase } from '@/lib/url';
+---
+
+<BaseLayout title="ページが見つかりません" description="お探しのページは見つかりませんでした。" noindex noCanonical>
+  <section class="section not-found">
+    <div class="container">
+      <p class="label" lang="en">Error 404 — Not Found</p>
+      <h1 class="not-found__title">ページが見つかりません</h1>
+      <p class="not-found__text muted">
+        お探しのページは、移動または削除された可能性があります。URL をご確認いただくか、以下のページからお探しください。
+      </p>
+      <ul class="not-found__links">
+        <li>
+          <a class="btn btn--solid" href={withBase('/')}>
+            <span>トップページへ</span>
+            <Icon name="arrow" />
+          </a>
+        </li>
+        {
+          brands.map((brand) => (
+            <li>
+              <a class="arrow-link" href={withBase(`/business/${brand.slug}/`)}>
+                {brand.name}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a class="arrow-link" href={withBase('/contact/')}>お問い合わせ</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: 60vh;
+    display: grid;
+    align-items: center;
+  }
+
+  .not-found__title {
+    margin-top: var(--space-4);
+    font-size: var(--fs-3xl);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .not-found__text {
+    max-width: 40rem;
+    margin-top: var(--space-5);
+  }
+
+  .not-found__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+    margin-top: var(--space-7);
+  }
+</style>

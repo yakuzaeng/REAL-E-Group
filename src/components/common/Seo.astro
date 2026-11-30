@@ -1,0 +1,64 @@
+---
+/**
+ * <head> 内のメタ情報（タイトル・説明・canonical・OGP・アイコン・構造化データ）
+ */
+import { site } from '@/config/site';
+import { absoluteUrl, withBase } from '@/lib/url';
+import JsonLd from './JsonLd.astro';
+
+export interface SeoProps {
+  /** ページ名（サイト名は自動付与）。トップページでは省略 */
+  title?: string;
+  description?: string;
+  /** OGP 画像（public/ からのパス） */
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  /** canonical を出力しない（404 など） */
+  noCanonical?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = site.seo.defaultDescription,
+  ogImage = site.seo.ogImage.src,
+  ogImageAlt = site.seo.ogImage.alt,
+  ogType = 'website',
+  noindex = false,
+  noCanonical = false,
+  jsonLd = [],
+} = Astro.props as SeoProps;
+
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} — ${site.tagline.ja}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImageUrl = absoluteUrl(ogImage, Astro.site);
+const robots = noindex || !site.seo.indexable ? 'noindex, nofollow' : 'index, follow';
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robots} />
+{!noCanonical && <link rel="canonical" href={canonical} />}
+
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={site.title} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+{!noCanonical && <meta property="og:url" content={canonical} />}
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content={String(site.seo.ogImage.width)} />
+<meta property="og:image:height" content={String(site.seo.ogImage.height)} />
+<meta property="og:image:alt" content={ogImageAlt} />
+<meta property="og:locale" content={site.seo.locale} />
+<meta name="twitter:card" content="summary_large_image" />
+{site.seo.twitterHandle && <meta name="twitter:site" content={site.seo.twitterHandle} />}
+
+<link rel="icon" href={withBase('/favicon.ico')} sizes="48x48" />
+<link rel="icon" type="image/png" href={withBase('/favicon-32.png')} sizes="32x32" />
+<link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+<link rel="manifest" href={withBase('/site.webmanifest')} />
+<link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+
+{jsonLd.length > 0 && <JsonLd data={jsonLd.length === 1 ? jsonLd[0]! : { '@context': 'https://schema.org', '@graph': jsonLd }} />}

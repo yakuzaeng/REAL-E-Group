@@ -1,0 +1,39 @@
+---
+/**
+ * インライン SVG アイコン（外部ライブラリを使用しない最小構成）
+ * 装飾目的のため aria-hidden を付与します。意味を持たせる場合は隣接テキストで説明してください。
+ */
+type IconName = 'arrow' | 'external' | 'sun' | 'moon' | 'menu' | 'close' | 'mail' | 'copy' | 'check' | 'play';
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+
+const paths: Record<IconName, string> = {
+  arrow: '<path d="M3 12h17M14 6l6 6-6 6"/>',
+  external: '<path d="M7 17 17 7M9 7h8v8"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
+  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
+  menu: '<path d="M3 8h18M3 16h18"/>',
+  close: '<path d="m5 5 14 14M19 5 5 19"/>',
+  mail: '<rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/>',
+  copy: '<rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/>',
+  check: '<path d="m4 12.5 5 5L20 6.5"/>',
+  play: '<path d="M8 5.5v13l11-6.5-11-6.5Z"/>',
+};
+---
+
+<svg
+  class:list={['icon', `icon--${name}`, className]}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="square"
+  aria-hidden="true"
+  focusable="false"
+  set:html={paths[name]}
+/>

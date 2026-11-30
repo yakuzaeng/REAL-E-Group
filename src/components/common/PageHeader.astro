@@ -1,0 +1,29 @@
+---
+/** 下層ページの見出し領域 */
+import Breadcrumbs, { type Crumb } from './Breadcrumbs.astro';
+
+interface Props {
+  label: string;
+  title: string;
+  breadcrumbs: readonly Crumb[];
+}
+
+const { label, title, breadcrumbs } = Astro.props;
+---
+
+<header class="page-header">
+  <div class="container">
+    <Breadcrumbs items={breadcrumbs} />
+    <div class="page-header__inner">
+      <p class="page-header__label label reveal" lang="en">{label}</p>
+      <h1 class="page-header__title reveal" style="--i:1">{title}</h1>
+      {
+        Astro.slots.has('default') && (
+          <div class="page-header__lead reveal" style="--i:2">
+            <slot />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</header>

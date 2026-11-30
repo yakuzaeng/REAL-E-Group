@@ -1,0 +1,189 @@
+---
+import '@/styles/brands/real-graphy.css';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandHero from '@/components/brands/BrandHero.astro';
+import BrandContact from '@/components/brands/BrandContact.astro';
+import WorksList from '@/components/brands/WorksList.astro';
+import VideoEmbed from '@/components/brands/VideoEmbed.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import EmptyState from '@/components/common/EmptyState.astro';
+import { getBrand } from '@/config/brands';
+import { getWorks } from '@/lib/content';
+
+const brand = getBrand('real-graphy');
+const works = await getWorks('real-graphy');
+const films = works.filter((w) => w.data.kind === 'film');
+const productions = works.filter((w) => w.data.kind === 'production');
+const featured = films.find((w) => w.data.video);
+const breadcrumbs = [{ label: 'BUSINESS', href: '/business/' }, { label: brand.name }];
+
+const pillars = [
+  {
+    en: 'Plan',
+    ja: '企画',
+    text: 'ご要望や映像の用途をうかがい、構成や撮影の進め方を企画します。',
+  },
+  {
+    en: 'Shoot',
+    ja: '撮影',
+    text: '自然風景や各地の名所をはじめ、ご依頼の内容に応じた映像を撮影します。',
+  },
+  {
+    en: 'Edit',
+    ja: '編集',
+    text: '撮影した素材を編集し、用途に合わせた映像コンテンツに仕上げます。',
+  },
+];
+
+const flow = [
+  { title: 'お問い合わせ', en: 'Contact', text: 'メールにて、ご依頼の概要をお知らせください。' },
+  { title: 'ヒアリング', en: 'Hearing', text: '映像の用途、イメージ、撮影場所、納期などを確認します。' },
+  { title: '企画', en: 'Planning', text: 'ご要望をもとに、構成や撮影の進め方を企画します。' },
+  { title: '撮影', en: 'Shooting', text: '企画に沿って撮影を行います。' },
+  { title: '編集', en: 'Editing', text: '撮影した素材を編集し、映像に仕上げます。' },
+  { title: 'ご確認・納品', en: 'Delivery', text: '仕上がりをご確認いただき、納品します。' },
+];
+---
+
+<BaseLayout
+  title={brand.seo.title}
+  description={brand.seo.description}
+  ogImage={brand.seo.ogImage}
+  ogImageAlt={`${brand.name} — ${brand.catchcopy}`}
+  brand={brand.id}
+  breadcrumbs={breadcrumbs}
+>
+  <BrandHero brand={brand} breadcrumbs={breadcrumbs}>
+    <span slot="after" class="rg-gradient" aria-hidden="true"></span>
+  </BrandHero>
+
+  <!-- 01 事業概要 -->
+  <section class="section" aria-labelledby="rg-overview">
+    <div class="container">
+      <SectionHeading number="01" label="Overview" title="事業概要" id="rg-overview" />
+      <div class="brand-statement">
+        <p class="brand-statement__text">{brand.summary}</p>
+        <ul class="brand-keywords" aria-label="キーワード">
+          {brand.keywords.map((keyword) => <li class="tag" lang="en">{keyword}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 制作内容 -->
+  <section class="section section--alt" aria-labelledby="rg-services">
+    <div class="container">
+      <SectionHeading number="02" label="Services" title="制作内容" id="rg-services" />
+      <ol class="rg-services">
+        {
+          brand.services.map((service, index) => (
+            <li class="rg-service">
+              <span class="num rg-service__num">{String(index + 1).padStart(2, '0')}</span>
+              <span class="rg-service__title">{service.title}</span>
+              <span class="label" lang="en">
+                {service.en}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 03 企画・撮影・編集 -->
+  <section class="section rg-pillars-section plate" style="--plate-bg:#080808;--plate-fg:#ffffff" aria-labelledby="rg-process">
+    <div class="container">
+      <SectionHeading number="03" label="Plan / Shoot / Edit" title="企画・撮影・編集" id="rg-process">
+        <p>ご依頼に合わせて、企画から撮影、映像編集までを一貫して行います。</p>
+      </SectionHeading>
+      <ol class="rg-pillars">
+        {
+          pillars.map((pillar, index) => (
+            <li class="rg-pillar">
+              <p class="rg-pillar__frame" aria-hidden="true">
+                <span class="num">{String(index + 1).padStart(2, '0')}</span>
+                <span class="rg-pillar__en" lang="en">
+                  {pillar.en}
+                </span>
+              </p>
+              <h3 class="rg-pillar__title">
+                {pillar.ja}
+                <span class="visually-hidden" lang="en">
+                  {pillar.en}
+                </span>
+              </h3>
+              <p class="rg-pillar__text">{pillar.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 04 映像作品ギャラリー -->
+  <section class="section" aria-labelledby="rg-gallery" id="gallery">
+    <div class="container">
+      <SectionHeading number="04" label="Gallery" title="映像作品ギャラリー" id="rg-gallery" />
+      {
+        featured?.data.video && (
+          <div class="rg-featured">
+            <VideoEmbed
+              provider={featured.data.video.provider}
+              id={featured.data.video.id}
+              title={featured.data.video.title ?? featured.data.title}
+              poster={featured.data.thumbnail}
+            />
+          </div>
+        )
+      }
+      {
+        films.length > 0 ? (
+          <WorksList entries={films} cinematic />
+        ) : (
+          <EmptyState>現在、公開している映像作品はありません。</EmptyState>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- 05 制作実績 -->
+  <section class="section section--alt" aria-labelledby="rg-productions">
+    <div class="container">
+      <SectionHeading number="05" label="Productions" title="制作実績" id="rg-productions" />
+      {
+        productions.length > 0 ? (
+          <WorksList entries={productions} />
+        ) : (
+          <EmptyState>現在、掲載している制作実績はありません。</EmptyState>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- 06 依頼から納品までの流れ -->
+  <section class="section" aria-labelledby="rg-flow">
+    <div class="container">
+      <SectionHeading number="06" label="Flow" title="依頼から納品までの流れ" id="rg-flow">
+        <p>具体的な進行や納品の形式は、ご依頼の内容に応じて個別にご案内します。</p>
+      </SectionHeading>
+      <ol class="steps steps--row rg-flow" style={`--steps:${flow.length}`}>
+        {
+          flow.map((step, index) => (
+            <li class="steps__item">
+              <span class="num">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h3 class="steps__title">{step.title}</h3>
+                <p class="label" lang="en">
+                  {step.en}
+                </p>
+                <p class="steps__text">{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <BrandContact brand={brand} number="07" />
+</BaseLayout>

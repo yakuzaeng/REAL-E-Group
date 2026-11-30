@@ -1,0 +1,96 @@
+# GitHub Pages への公開（手動実行・確認入力が必須）
+#
+# 本番公開は管理者の承認後にのみ実行してください。自動では実行されません。
+# 実行方法：GitHub の Actions タブ → 「Deploy to GitHub Pages」→「Run workflow」
+#           → ブランチに main を選び、確認欄に deploy と入力して実行
+#
+# 事前準備（README.md「GitHub Pages への公開方法」参照）
+#   1. Settings → Pages → Build and deployment → Source を「GitHub Actions」に設定
+#   2. 必要に応じて Settings → Environments → github-pages に承認者（Required reviewers）を設定
+#   3. 独自ドメインや別 URL を使う場合は Settings → Secrets and variables → Actions → Variables に
+#      SITE_URL（例：https://www.example.jp）と BASE_PATH（例：/）を設定
+name: Deploy to GitHub Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: '本番公開を実行する場合は deploy と入力してください'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    name: 実行条件の確認
+    runs-on: ubuntu-latest
+    steps:
+      - name: 確認入力のチェック
+        if: ${{ inputs.confirm != 'deploy' }}
+        run: |
+          echo "::error::確認入力が deploy ではないため、公開を中止しました。"
+          exit 1
+      - name: ブランチのチェック
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: |
+          echo "::error::公開は main ブランチからのみ実行できます（現在：${{ github.ref_name }}）。"
+          exit 1
+
+  verify:
+    name: 型検査・ビルド・リンク検証
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      BASE_PATH: ${{ vars.BASE_PATH }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm run check:links
+
+  build:
+    name: ビルド・成果物のアップロード
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      BASE_PATH: ${{ vars.BASE_PATH }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Astro のビルドと Pages 用成果物のアップロード
+        uses: withastro/action@v6
+        with:
+          node-version: 24
+
+  deploy:
+    name: GitHub Pages へ公開
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,152 @@
+/* ==========================================================================
+   BRAND 01 — 北摂二輪興業（Engineering / Industrial / Precision）
+   Black #000000 / Charcoal #323232 / Gold #E1AA29
+   ========================================================================== */
+
+[data-brand='hokusetsu'] {
+  --hk-charcoal: #323232;
+}
+
+/* 精密図面のような方眼（装飾のみ） */
+.brand-hero--hokusetsu::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+  pointer-events: none;
+}
+
+.brand-hero--hokusetsu > * {
+  position: relative;
+}
+
+.brand-hero--hokusetsu::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--brand-accent);
+}
+
+.brand-hero--hokusetsu .brand-hero__title {
+  letter-spacing: 0.04em;
+}
+
+.hk-spec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: var(--space-4);
+  border-top: var(--hairline) solid var(--hk-charcoal);
+}
+
+.hk-spec div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+  padding-block: var(--space-3);
+  border-bottom: var(--hairline) solid var(--hk-charcoal);
+}
+
+.hk-spec dd {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+.hk-spec dt {
+  color: var(--brand-ink-dark);
+}
+
+/* 業務領域：番号を金色で */
+[data-brand='hokusetsu'] .hk-scope .num {
+  color: var(--brand-ink);
+}
+
+[data-brand='hokusetsu'] .hk-scope .index-list__item {
+  transition: background-color var(--dur) var(--ease-out);
+}
+
+.hk-scope__note {
+  margin-top: var(--space-5);
+}
+
+/* 対応地域 */
+.hk-areas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 2px solid var(--brand-accent);
+}
+
+.hk-area {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-6);
+  border-bottom: var(--hairline) solid var(--color-border);
+}
+
+.hk-area .num {
+  font-size: var(--fs-xs);
+  color: var(--brand-ink);
+}
+
+.hk-area__name {
+  font-size: var(--fs-3xl);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+.hk-areas__note {
+  margin-top: var(--space-5);
+}
+
+@media (min-width: 48rem) {
+  .hk-areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hk-area + .hk-area {
+    padding-left: var(--gutter);
+    border-left: var(--hairline) solid var(--color-border);
+  }
+}
+
+/* 手順 */
+[data-brand='hokusetsu'] .steps__item .num {
+  color: var(--brand-ink);
+}
+
+[data-brand='hokusetsu'] .steps--row .steps__item {
+  border-top-color: var(--brand-accent);
+}
+
+.hk-checklist {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 46rem;
+  margin-top: var(--space-7);
+  padding: var(--space-5);
+  border: var(--hairline) solid var(--color-border);
+}
+
+.hk-checklist__title {
+  font-size: var(--fs-md);
+}
+
+@media (min-width: 64rem) {
+  .hk-checklist,
+  .hk-notice {
+    margin-left: calc((100% - 11 * var(--gutter)) / 12 * 3 + 3 * var(--gutter));
+  }
+}
+
+.hk-notice {
+  max-width: 50rem;
+  font-size: var(--fs-sm);
+}

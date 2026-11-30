@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/common/PageHeader.astro';
+import EmptyState from '@/components/common/EmptyState.astro';
+import NewsList from '@/components/brands/NewsList.astro';
+import { newsCategories } from '@/config/brands';
+import { site } from '@/config/site';
+import { getNews } from '@/lib/content';
+
+const breadcrumbs = [{ label: 'NEWS' }];
+const news = await getNews();
+---
+
+<BaseLayout title="お知らせ" description={`${site.name}からのお知らせ。事業に関するお知らせ、Webサイトの更新情報、活動報告などを掲載します。`} breadcrumbs={breadcrumbs}>
+  <PageHeader label="News" title="お知らせ" breadcrumbs={breadcrumbs}>
+    <p>{newsCategories.map((c) => c.ja).join('、')}を掲載します。</p>
+  </PageHeader>
+
+  <section class="section" aria-label="お知らせ一覧">
+    <div class="container">
+      {news.length > 0 ? <NewsList entries={news} headingLevel={2} /> : <EmptyState>現在、お知らせはありません。</EmptyState>}
+    </div>
+  </section>
+</BaseLayout>

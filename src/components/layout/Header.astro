@@ -1,0 +1,463 @@
+---
+/**
+ * グローバルヘッダー
+ * - デスクトップ：横並びナビゲーション。BUSINESS はホバー／フォーカスで3ブランドを表示
+ * - モバイル：Popover API によるメニュー（JavaScript 不要。ESC で閉じます）
+ */
+import { site } from '@/config/site';
+import { mainNav } from '@/config/navigation';
+import { stripBase, withBase } from '@/lib/url';
+import Logo from '../common/Logo.astro';
+import Icon from '../common/Icon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const current = stripBase(Astro.url.pathname);
+
+function ariaCurrent(href: string): 'page' | 'true' | undefined {
+  if (current === href) return 'page';
+  if (href !== '/' && current.startsWith(href)) return 'true';
+  return undefined;
+}
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-brand" href={withBase('/')} aria-label={`${site.name} ホーム`}>
+      <Logo logo={site.logo} sizes="40px" alt="" loading="eager" class="site-brand__logo" />
+      <span class="site-brand__name" lang="en">{site.name}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="メインナビゲーション">
+      <ul class="site-nav__list">
+        {
+          mainNav.map((item) => (
+            <li class:list={['site-nav__item', { 'has-sub': item.children }]}>
+              <a href={withBase(item.href)} class="site-nav__link" aria-current={ariaCurrent(item.href)} lang="en">
+                {item.label}
+              </a>
+              {item.children && (
+                <div class="subnav">
+                  <ul class="subnav__list">
+                    {item.children.map((child) => (
+                      <li>
+                        <a href={withBase(child.href)} class="subnav__link" aria-current={ariaCurrent(child.href)}>
+                          <span class="num subnav__num">{child.number}</span>
+                          <span class="subnav__name">{child.label}</span>
+                          <span class="subnav__sub" lang="en">
+                            {child.sub}
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <ThemeToggle />
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu">
+        <Icon name="menu" />
+        <span class="menu-button__text" lang="en">MENU</span>
+        <span class="visually-hidden">メニューを開く</span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="site-menu" class="site-menu" popover aria-label="サイトメニュー">
+    <div class="site-menu__head container">
+      <span class="site-brand__name" lang="en">{site.name}</span>
+      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="hide" autofocus>
+        <Icon name="close" />
+        <span class="menu-button__text" lang="en">CLOSE</span>
+        <span class="visually-hidden">メニューを閉じる</span>
+      </button>
+    </div>
+    <div class="container site-menu__body">
+      <ol class="site-menu__list">
+        {
+          mainNav.map((item, index) => (
+            <li class="site-menu__item">
+              <a href={withBase(item.href)} class="site-menu__link" aria-current={ariaCurrent(item.href)}>
+                <span class="num site-menu__num">{String(index + 1).padStart(2, '0')}</span>
+                <span class="site-menu__label" lang="en">
+                  {item.label}
+                </span>
+                <span class="site-menu__ja">{item.ja}</span>
+              </a>
+              {item.children && (
+                <ul class="site-menu__sub">
+                  {item.children.map((child) => (
+                    <li>
+                      <a href={withBase(child.href)} aria-current={ariaCurrent(child.href)}>
+                        <span class="num">{child.number}</span>
+                        <span>{child.label}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+      <div class="site-menu__foot">
+        <a class="text-link small" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+        <ThemeToggle showText class="theme-toggle--wide" />
+      </div>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-header);
+    border-bottom: var(--hairline) solid var(--color-border);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    height: var(--header-h);
+  }
+
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-right: auto;
+    text-decoration: none;
+  }
+
+  .site-brand :global(.site-brand__logo) {
+    width: 40px;
+    height: 40px;
+  }
+
+  .site-brand__name {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  /* ---- Desktop nav ---- */
+  .site-nav {
+    display: none;
+  }
+
+  .site-nav__list {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 0.2rem + 1.4vw, 2.25rem);
+  }
+
+  .site-nav__item {
+    position: relative;
+  }
+
+  .site-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: var(--header-h);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .site-nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--color-text);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  .site-nav__link:hover,
+  .site-nav__link[aria-current] {
+    color: var(--color-text);
+  }
+
+  .site-nav__link[aria-current]::after {
+    transform: scaleX(1);
+  }
+
+  .has-sub .site-nav__link::before {
+    content: '';
+    order: 2;
+    width: 5px;
+    height: 5px;
+    margin-left: 0.6em;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  .subnav {
+    position: absolute;
+    top: 100%;
+    left: -1.25rem;
+    width: 24rem;
+    padding-top: 1px;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out),
+      visibility 0s linear var(--dur);
+  }
+
+  .has-sub:hover .subnav,
+  .has-sub:focus-within .subnav {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .subnav__list {
+    background: var(--color-header);
+    border: var(--hairline) solid var(--color-border);
+    border-top: 0;
+  }
+
+  .subnav__link {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    grid-template-areas: 'num name' 'num sub';
+    column-gap: var(--space-2);
+    padding: var(--space-4) var(--space-5);
+    text-decoration: none;
+    border-top: var(--hairline) solid var(--color-border);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .subnav__link:hover,
+  .subnav__link[aria-current] {
+    background: var(--color-bg-alt);
+  }
+
+  .subnav__num {
+    grid-area: num;
+    font-size: var(--fs-xs);
+    color: var(--color-text-muted);
+    padding-top: 0.2em;
+  }
+
+  .subnav__name {
+    grid-area: name;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .subnav__sub {
+    grid-area: sub;
+    font-family: var(--font-mono);
+    font-size: var(--fs-2xs);
+    letter-spacing: 0.12em;
+    color: var(--color-text-muted);
+  }
+
+  /* ---- Actions ---- */
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .site-header :global(.theme-toggle),
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: 2.75rem;
+    height: 2.75rem;
+    padding: 0 var(--space-3);
+    border: var(--hairline) solid var(--color-border);
+    border-radius: var(--radius);
+    background: transparent;
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .site-header :global(.theme-toggle:hover),
+  .menu-button:hover {
+    border-color: var(--color-text);
+  }
+
+  .menu-button__text {
+    font-family: var(--font-mono);
+    font-size: var(--fs-2xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+  }
+
+  @media (min-width: 62rem) {
+    .site-nav {
+      display: block;
+    }
+
+    .site-header__actions .menu-button {
+      display: none;
+    }
+  }
+
+  /* Popover 非対応ブラウザではメニューボタンを隠し、フッターのリンクで移動 */
+  @supports not selector(:popover-open) {
+    .menu-button,
+    .site-menu {
+      display: none !important;
+    }
+  }
+
+  /* ---- Mobile menu (popover) ---- */
+  .site-menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition:
+      opacity var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out),
+      overlay var(--dur) allow-discrete,
+      display var(--dur) allow-discrete;
+  }
+
+  .site-menu:popover-open {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .site-menu:popover-open {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
+
+  :global(html:has(.site-menu:popover-open)) {
+    overflow: hidden;
+  }
+
+  .site-menu__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--header-h);
+    border-bottom: var(--hairline) solid var(--color-border);
+  }
+
+  .site-menu__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-7);
+    padding-block: var(--space-5) var(--space-6);
+  }
+
+  .site-menu__item {
+    border-bottom: var(--hairline) solid var(--color-border);
+  }
+
+  .site-menu__link {
+    display: grid;
+    grid-template-columns: 2.5rem auto 1fr;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+    text-decoration: none;
+  }
+
+  .site-menu__num {
+    font-size: var(--fs-xs);
+    color: var(--color-text-muted);
+  }
+
+  .site-menu__label {
+    font-size: var(--fs-xl);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+
+  .site-menu__ja {
+    justify-self: end;
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
+
+  .site-menu__link[aria-current] .site-menu__label {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .site-menu__sub {
+    padding: 0 0 var(--space-4) 2.5rem;
+    margin-left: var(--space-3);
+  }
+
+  .site-menu__sub a {
+    display: flex;
+    gap: var(--space-3);
+    padding-block: var(--space-2);
+    font-size: var(--fs-sm);
+    text-decoration: none;
+  }
+
+  .site-menu__sub .num {
+    color: var(--color-text-muted);
+    font-size: var(--fs-xs);
+    padding-top: 0.15em;
+  }
+
+  .site-menu__sub a[aria-current] span:last-child {
+    text-decoration: underline;
+  }
+
+  .site-menu__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .site-menu :global(.theme-toggle--wide) {
+    padding-inline: var(--space-4);
+    font-size: var(--fs-sm);
+  }
+</style>

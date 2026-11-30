@@ -1,0 +1,120 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/common/PageHeader.astro';
+import EmptyState from '@/components/common/EmptyState.astro';
+import ExternalLink from '@/components/common/ExternalLink.astro';
+import WorksList from '@/components/brands/WorksList.astro';
+import ArticleList from '@/components/brands/ArticleList.astro';
+import { brands, worksCategories } from '@/config/brands';
+import { site } from '@/config/site';
+import { getArticles, getWorks } from '@/lib/content';
+import { withBase } from '@/lib/url';
+
+const breadcrumbs = [{ label: 'WORKS' }];
+const works = await getWorks();
+const articles = await getArticles();
+
+const groups = worksCategories.map((category) => {
+  const brand = brands.find((b) => b.id === category.brand)!;
+  const style = `--brand-accent:${brand.theme.accent};--brand-accent-2:${brand.theme.accentSecondary ?? brand.theme.accent}`;
+  return {
+    ...category,
+    brand,
+    style,
+    works: category.brand === 'real-note' ? [] : works.filter((w) => w.data.brand === category.brand),
+    articles: category.brand === 'real-note' ? articles : [],
+  };
+});
+const total = works.length + articles.length;
+---
+
+<BaseLayout
+  title="実績・活動"
+  description={`${site.name}の実績・活動。北摂二輪興業の施工事例、REAL GRAPHYの映像作品・制作実績、REAL noteの記事・論考を掲載します。`}
+  breadcrumbs={breadcrumbs}
+>
+  <PageHeader label="Works" title="実績・活動" breadcrumbs={breadcrumbs}>
+    <p>各事業ブランドの施工事例、映像作品・制作実績、記事・論考を掲載します。</p>
+  </PageHeader>
+
+  <section class="section" aria-label="実績一覧">
+    <div class="container">
+      {
+        total > 0 && (
+          <div class="filter" role="group" aria-label="カテゴリーで絞り込む" data-filter hidden>
+            <button type="button" class="filter__button" aria-pressed="true" data-filter-value="all">
+              すべて
+            </button>
+            {groups.map((group) => (
+              <button type="button" class="filter__button" aria-pressed="false" data-filter-value={group.id}>
+                {group.brand.name}
+              </button>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        groups.map((group) => (
+          <section
+            class="works-section"
+            id={group.id}
+            data-brand={group.brand.id}
+            data-filter-target={group.id}
+            style={group.style}
+            aria-labelledby={`works-${group.id}`}
+          >
+            <header class="works-section__head">
+              <h2 class="works-section__title" id={`works-${group.id}`}>
+                <span class="num">{group.brand.number}</span>
+                <span>{group.brand.name}</span>
+                <span class="small muted">{group.ja}</span>
+              </h2>
+              <a class="arrow-link" href={withBase(`/business/${group.brand.slug}/`)}>
+                ブランドページ
+              </a>
+            </header>
+            {group.brand.id === 'real-note' ? (
+              group.articles.length > 0 ? (
+                <ArticleList entries={group.articles} />
+              ) : (
+                <EmptyState label="Published on note">
+                  記事は note で公開しています。
+                  {site.social.note && (
+                    <Fragment slot="action">
+                      <ExternalLink href={site.social.note} class="arrow-link">
+                        note で記事を読む
+                      </ExternalLink>
+                    </Fragment>
+                  )}
+                </EmptyState>
+              )
+            ) : group.works.length > 0 ? (
+              <WorksList entries={group.works} cinematic={group.brand.id === 'real-graphy'} />
+            ) : (
+              <EmptyState>現在、掲載している{group.ja}はありません。</EmptyState>
+            )}
+          </section>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const filter = document.querySelector<HTMLElement>('[data-filter]');
+  if (filter) {
+    filter.hidden = false;
+    const buttons = filter.querySelectorAll<HTMLButtonElement>('[data-filter-value]');
+    const sections = document.querySelectorAll<HTMLElement>('[data-filter-target]');
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const value = button.dataset.filterValue;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        sections.forEach((section) => {
+          section.hidden = value !== 'all' && section.dataset.filterTarget !== value;
+        });
+      });
+    });
+  }
+</script>

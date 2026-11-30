@@ -1,0 +1,38 @@
+---
+import { newsCategories } from '@/config/brands';
+import type { NewsEntry } from '@/lib/content';
+import { withBase } from '@/lib/url';
+import FormattedDate from '../common/FormattedDate.astro';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  entries: readonly NewsEntry[];
+  headingLevel?: 2 | 3;
+}
+
+const { entries, headingLevel = 3 } = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+const categoryLabel = (id: string) => newsCategories.find((c) => c.id === id)?.ja ?? id;
+---
+
+<ul class="entry-list">
+  {
+    entries.map((entry) => (
+      <li class="entry">
+        <p class="entry__meta">
+          <FormattedDate date={entry.data.date} />
+          <span class="tag tag--ja">{categoryLabel(entry.data.category)}</span>
+        </p>
+        <div>
+          <Heading class="entry__title">
+            <a href={withBase(`/news/${entry.id}/`)}>{entry.data.title}</a>
+          </Heading>
+          {entry.data.summary && <p class="entry__summary">{entry.data.summary}</p>}
+        </div>
+        <span class="entry__arrow" aria-hidden="true">
+          <Icon name="arrow" />
+        </span>
+      </li>
+    ))
+  }
+</ul>
