@@ -85,7 +85,7 @@ export const brands: readonly Brand[] = [
     number: '01',
     slug: 'hokusetsu',
     name: '北摂二輪興業',
-    division: { en: 'MOTORCYCLE ENGINEERING', ja: '二輪車整備・カスタマイズ事業' },
+    division: { en: 'MOTORCYCLE ENGINEERING', ja: '二輪車整備事業' },
     catchcopy: null,
     summary:
       '兵庫県南部、大阪府北部を拠点とし、原動機付自転車を含む自動二輪車の整備および改造をはじめ、部品の加工・交換・取付等の業務を手掛けるほか、各種電装品・車載映像記録装置の装着を行います。',
@@ -129,7 +129,7 @@ export const brands: readonly Brand[] = [
     contactCategory: 'hokusetsu',
     links: [],
     seo: {
-      title: '北摂二輪興業 — 二輪車整備・カスタマイズ事業',
+      title: '北摂二輪興業 — 二輪車整備事業',
       description:
         '北摂二輪興業は、兵庫県南部・大阪府北部を拠点に、原動機付自転車を含む自動二輪車の整備・改造、部品の加工・交換・取付、各種電装品・車載映像記録装置の装着を手掛けます。',
       ogImage: '/og/og-hokusetsu.png',
@@ -143,8 +143,8 @@ export const brands: readonly Brand[] = [
     division: { en: 'VISUAL PRODUCTION', ja: '映像制作事業' },
     catchcopy: 'CAPTURING YOUR REAL MEMORIES',
     summary:
-      '自然風景や各地の名所を収めた映像を制作します。ご依頼に合わせてご要望や用途に合わせた企画撮影から映像編集まで一貫して行います。',
-    excerpt: '自然風景や各地の名所を収めた映像制作。企画・撮影から映像編集まで一貫して行います。',
+      '自然風景や各地の名所を収めた映像を制作します。ご依頼に合わせてご要望や用途に合わせた企画撮影から映像編集まで行います。',
+    excerpt: '自然風景や各地の名所を収めた映像制作。企画・撮影から映像編集まで行います。',
     services: [
       { title: '映像企画', en: 'Planning' },
       { title: '自然風景の撮影', en: 'Landscape Filming' },
@@ -190,7 +190,7 @@ export const brands: readonly Brand[] = [
     seo: {
       title: 'REAL GRAPHY — 映像制作事業',
       description:
-        'REAL GRAPHYは、自然風景や各地の名所を収めた映像を制作する映像制作事業です。ご要望や用途に合わせ、企画・撮影から映像編集まで一貫して行います。',
+        'REAL GRAPHYは、自然風景や各地の名所を収めた映像を制作する映像制作事業です。ご要望や用途に合わせ、企画・撮影から映像編集まで行います。',
       ogImage: '/og/og-real-graphy.png',
     },
   },
@@ -199,7 +199,7 @@ export const brands: readonly Brand[] = [
     number: '03',
     slug: 'real-note',
     name: 'REAL note',
-    division: { en: 'RESEARCH & MEDIA', ja: '調査・考察・メディア事業' },
+    division: { en: 'RESEARCH & MEDIA', ja: 'メディア事業' },
     catchcopy: null,
     summary:
       'メディアプラットフォーム「note」を中心に、事業の市場調査や考察、裏社会および組織論に関する論考などの記事執筆および情報発信を行います。',
@@ -247,7 +247,7 @@ export const brands: readonly Brand[] = [
       },
     ],
     seo: {
-      title: 'REAL note — 調査・考察・メディア事業',
+      title: 'REAL note — メディア事業',
       description:
         'REAL noteは、メディアプラットフォーム「note」を中心に、市場調査や事業考察、裏社会および組織論に関する論考などの記事執筆と情報発信を行うメディア事業です。',
       ogImage: '/og/og-real-note.png',
