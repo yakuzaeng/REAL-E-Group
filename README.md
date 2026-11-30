@@ -1,8 +1,6 @@
 # REAL-E Group | Official Website
 
-技術、表現、知見。
-
-Technology. Expression. Insight.
+創造する力と職人の哲学
 
 REAL-E Group 公式Webサイトの開発・管理用リポジトリです。
 
@@ -178,7 +176,7 @@ npm run dev     # 開発サーバー
 | 項目 | キー |
 | --- | --- |
 | 統括ブランド名・サイト名・運営形態 | `name` / `title` / `legalForm` |
-| メインコピー | `tagline.ja` / `tagline.en`（「、」で改行して表示） |
+| メインコピー | `tagline.ja`（`tagline.lines` でトップページの改行位置を指定。`tagline.en` が `null` の場合は英語を表示しません） |
 | ブランドステートメント | `statement.lead` / `statement.body` |
 | 事業理念 | `philosophy` |
 | 統括ブランドロゴ | `logo` |

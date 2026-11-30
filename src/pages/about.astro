@@ -12,7 +12,7 @@ const breadcrumbs = [{ label: 'ABOUT' }];
 
 /** 事業者概要。値が null の項目は表示しません */
 const profile: { label: string; value: string | null }[] = [
-  { label: '統括ブランド名', value: site.name },
+  { label: '名称', value: site.name },
   { label: '運営形態', value: site.legalForm },
   { label: '代表者', value: site.owner.representative },
   { label: '開業年月日', value: site.owner.foundedOn },
@@ -25,7 +25,7 @@ const brandAreas = brands.filter((b) => b.areas.length > 0);
 
 <BaseLayout
   title="事業者概要"
-  description={`${site.name}の事業者概要。${site.legalForm}が運営する、北摂二輪興業・REAL GRAPHY・REAL noteの3つの事業ブランドを統括するブランドです。`}
+  description={`${site.name}の事業者概要。${site.legalForm}が運営し、北摂二輪興業・REAL GRAPHY・REAL noteの3つの事業を展開する独立組織です。`}
   breadcrumbs={breadcrumbs}
 >
   <PageHeader label="About" title="事業者概要" breadcrumbs={breadcrumbs}>
@@ -91,7 +91,7 @@ const brandAreas = brands.filter((b) => b.areas.length > 0);
             </dd>
           </div>
           <div class="spec__row">
-            <dt>事業ブランド</dt>
+            <dt>事業</dt>
             <dd>
               <ul class="about-brands">
                 {
@@ -136,10 +136,10 @@ const brandAreas = brands.filter((b) => b.areas.length > 0);
 
   <section class="section" aria-labelledby="name-title">
     <div class="container">
-      <SectionHeading number="03" label="About the Name" title="ブランド名について" id="name-title" />
+      <SectionHeading number="03" label="About the Name" title="名称について" id="name-title" />
       <div class="about-note stack">
         <p>
-          {site.name}は、{site.legalForm}が運営する統括ブランドです。名称の「Group」は、3つの事業ブランドを束ねるブランド名として用いているものであり、複数の法人で構成される企業グループを意味するものではありません。
+          {site.name}は、{site.legalForm}が運営する独立組織です。名称の「Group」は、3つの事業を束ねる名称として用いているものであり、複数の法人で構成される企業グループを意味するものではありません。
         </p>
       </div>
     </div>

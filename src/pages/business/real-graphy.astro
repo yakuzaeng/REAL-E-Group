@@ -7,14 +7,20 @@ import WorksList from '@/components/brands/WorksList.astro';
 import VideoEmbed from '@/components/brands/VideoEmbed.astro';
 import SectionHeading from '@/components/common/SectionHeading.astro';
 import EmptyState from '@/components/common/EmptyState.astro';
+import ExternalLink from '@/components/common/ExternalLink.astro';
+import FormattedDate from '@/components/common/FormattedDate.astro';
+import Icon from '@/components/common/Icon.astro';
 import { getBrand } from '@/config/brands';
 import { getWorks } from '@/lib/content';
+import { withBase } from '@/lib/url';
 
 const brand = getBrand('real-graphy');
 const works = await getWorks('real-graphy');
 const films = works.filter((w) => w.data.kind === 'film');
 const productions = works.filter((w) => w.data.kind === 'production');
 const featured = films.find((w) => w.data.video);
+const otherFilms = films.filter((w) => w !== featured);
+const youtube = brand.links.find((link) => link.label === 'YouTube' && link.url);
 const breadcrumbs = [{ label: 'BUSINESS', href: '/business/' }, { label: brand.name }];
 
 const pillars = [
@@ -126,21 +132,34 @@ const flow = [
       <SectionHeading number="04" label="Gallery" title="映像作品ギャラリー" id="rg-gallery" />
       {
         featured?.data.video && (
-          <div class="rg-featured">
+          <figure class="rg-featured">
             <VideoEmbed
               provider={featured.data.video.provider}
               id={featured.data.video.id}
               title={featured.data.video.title ?? featured.data.title}
               poster={featured.data.thumbnail}
             />
-          </div>
+            <figcaption class="rg-featured__caption">
+              <span class="rg-featured__title">{featured.data.title}</span>
+              {featured.data.date && <FormattedDate date={featured.data.date} />}
+              <a class="arrow-link" href={withBase(`/works/${featured.id}/`)}>
+                <span>作品の詳細</span>
+                <Icon name="arrow" />
+              </a>
+            </figcaption>
+          </figure>
         )
       }
+      {otherFilms.length > 0 && <WorksList entries={otherFilms} cinematic />}
+      {films.length === 0 && <EmptyState>現在、公開している映像作品はありません。</EmptyState>}
       {
-        films.length > 0 ? (
-          <WorksList entries={films} cinematic />
-        ) : (
-          <EmptyState>現在、公開している映像作品はありません。</EmptyState>
+        youtube?.url && (
+          <p class="rg-channel">
+            <span class="small muted">{youtube.description}</span>
+            <ExternalLink href={youtube.url} class="arrow-link">
+              YouTube チャンネル
+            </ExternalLink>
+          </p>
         )
       }
     </div>

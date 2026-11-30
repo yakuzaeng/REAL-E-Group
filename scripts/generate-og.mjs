@@ -69,8 +69,7 @@ const pages = [
         <div class="logo"><img src="${file('public/images/brands/real-e-group-logo.webp')}" alt=""></div>
         <div>
           <p style="font-size:40px;font-weight:600;letter-spacing:.04em">REAL-E Group</p>
-          <p style="margin-top:24px;font-size:72px;font-weight:600;line-height:1.12;letter-spacing:.02em">技術、<br>表現、<br>知見。</p>
-          <p class="label" style="margin-top:28px;color:#a1a1aa">Technology. Expression. Insight.</p>
+          <p style="margin-top:28px;font-size:68px;font-weight:600;line-height:1.2;letter-spacing:.04em">創造する力と<br>職人の哲学</p>
         </div>
       </div>
       <div class="foot label" style="color:#71717a;font-size:15px"><span>Motorcycle Engineering</span><span>Visual Production</span><span>Research &amp; Media</span></div>`,
@@ -84,7 +83,7 @@ const pages = [
       `<div class="wrap">
         <div class="logo"><img src="${file('public/images/brands/hokusetsu-logo.webp')}" alt=""></div>
         <div>
-          <p class="label" style="color:#E1AA29">Brand 01 — Motorcycle Engineering</p>
+          <p class="label" style="color:#E1AA29">01 — Motorcycle Engineering</p>
           <p style="margin-top:24px;font-size:80px;font-weight:600;letter-spacing:.04em;line-height:1.15">北摂二輪興業</p>
           <p style="margin-top:20px;font-size:30px;color:#a1a1aa">二輪車整備・カスタマイズ事業</p>
         </div>
@@ -101,7 +100,7 @@ const pages = [
       `<div class="wrap">
         <div class="logo"><img src="${file('public/images/brands/real-graphy-logo.webp')}" alt=""></div>
         <div>
-          <p class="label" style="color:#a1a1aa">Brand 02 — Visual Production</p>
+          <p class="label" style="color:#a1a1aa">02 — Visual Production</p>
           <p style="margin-top:24px;font-size:58px;font-weight:400;letter-spacing:.08em;line-height:1.15;white-space:nowrap">REAL GRAPHY</p>
           <p style="margin-top:20px;font-size:30px;color:#a1a1aa">映像制作事業</p>
           <p class="label" style="margin-top:28px;letter-spacing:.3em;font-size:16px">Capturing your real memories</p>
@@ -117,7 +116,7 @@ const pages = [
       '#111111',
       `<div style="position:absolute;inset:48px 72px 54px">
         <div style="height:9px;border-top:5px solid #111;border-bottom:2px solid #111"></div>
-        <div class="label" style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #111;font-size:16px"><span>Brand 03</span><span>Research &amp; Media</span><span style="color:#9C4651">知見 / Insight</span></div>
+        <div class="label" style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #111;font-size:16px"><span>No. 03</span><span>Research &amp; Media</span></div>
         <div style="display:grid;grid-template-columns:400px 1fr;gap:48px;align-items:center;padding-top:18px">
           <div style="width:400px;height:400px"><img src="${file('public/images/brands/real-note-logo.webp')}" alt="" style="width:100%;height:100%;display:block"></div>
           <div>
