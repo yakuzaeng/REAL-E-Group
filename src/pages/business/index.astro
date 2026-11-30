@@ -1,0 +1,115 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/common/PageHeader.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import Logo from '@/components/common/Logo.astro';
+import Icon from '@/components/common/Icon.astro';
+import { site } from '@/config/site';
+import { brands } from '@/config/brands';
+import { withBase } from '@/lib/url';
+
+const breadcrumbs = [{ label: 'BUSINESS' }];
+---
+
+<BaseLayout
+  title="事業紹介"
+  description={`${site.name}が展開する3つの事業ブランド、北摂二輪興業（二輪車整備・カスタマイズ）、REAL GRAPHY（映像制作）、REAL note（調査・考察・メディア）を紹介します。`}
+  breadcrumbs={breadcrumbs}
+>
+  <PageHeader label="Business" title="事業紹介" breadcrumbs={breadcrumbs}>
+    <p>
+      {site.name}は、技術・表現・知見の3つの領域で、それぞれ独立した事業ブランドを展開しています。各ブランドは独自のロゴと事業内容をもち、対等な関係にあります。
+    </p>
+  </PageHeader>
+
+  <section class="section" aria-labelledby="structure-title">
+    <div class="container grid-12">
+      <div style="grid-column: 1 / -1">
+        <SectionHeading number="01" label="Brand Architecture" title="ブランド体系" id="structure-title" />
+      </div>
+      <div class="brand-tree" style="grid-column: 1 / -1">
+        <p class="brand-tree__root">
+          <Logo logo={site.logo} sizes="56px" alt="" />
+          <strong lang="en">{site.name}</strong>
+          <span class="label">統括ブランド</span>
+        </p>
+        <ul class="brand-tree__branches">
+          {
+            brands.map((brand) => (
+              <li>
+                <span class="num muted">{brand.number}</span>
+                <a class="text-link" href={`#${brand.id}`}>
+                  {brand.name}
+                </a>
+                <span class="label" lang="en">
+                  {brand.division.en}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="brands-title">
+    <div class="container">
+      <SectionHeading number="02" label="Brands" title="事業ブランド一覧" id="brands-title" />
+      <div>
+        {
+          brands.map((brand) => (
+            <article
+              class="brand-row"
+              id={brand.id}
+              data-brand={brand.id}
+              style={`--brand-accent:${brand.theme.accent};--brand-accent-2:${brand.theme.accentSecondary ?? brand.theme.accent};--brand-ink-dark:${brand.theme.inkOnDark};--brand-ink-light:${brand.theme.inkOnLight}`}
+              aria-labelledby={`${brand.id}-name`}
+            >
+              <div class="brand-row__aside">
+                <p class="brand-row__meta">
+                  <span class="num">BRAND {brand.number}</span>
+                </p>
+                <span class="brand-row__accent" aria-hidden="true" />
+                <Logo logo={brand.logo} sizes="(min-width: 64rem) 15rem, 60vw" alt={`${brand.name} ロゴ`} />
+              </div>
+              <div class="brand-row__main">
+                <p class="brand-row__division">
+                  <span class="label" lang="en">
+                    {brand.division.en}
+                  </span>
+                  <span>{brand.division.ja}</span>
+                </p>
+                <h3 class="brand-row__name" id={`${brand.id}-name`}>
+                  {brand.name}
+                </h3>
+                {brand.catchcopy && (
+                  <p class="label" lang="en">
+                    {brand.catchcopy}
+                  </p>
+                )}
+                <p class="lead">{brand.summary}</p>
+                <ul class="brand-row__services" aria-label={`${brand.name}の業務領域`}>
+                  {brand.services.map((service) => (
+                    <li class="tag tag--ja">{service.title}</li>
+                  ))}
+                </ul>
+                {brand.areas.length > 0 && (
+                  <p class="small">
+                    <span class="muted">対応地域：</span>
+                    {brand.areas.join('・')}
+                  </p>
+                )}
+                <p>
+                  <a class="btn" href={withBase(`/business/${brand.slug}/`)}>
+                    <span>{brand.name}の詳細</span>
+                    <Icon name="arrow" />
+                  </a>
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,100 @@
+---
+/**
+ * 全ページ共通レイアウト
+ * - 初期テーマはダーク。保存済みのテーマは描画前に適用します（ちらつき防止）
+ * - brand を指定すると、そのブランドの配色を CSS 変数として <main> に注入します
+ */
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+// 欧文セリフ体（REAL note 用）。@font-face はページ内で使用された場合のみ読み込まれます
+import '@fontsource/ibm-plex-serif/latin-400.css';
+import '@fontsource/ibm-plex-serif/latin-600.css';
+import '@/styles/global.css';
+import '@/styles/components.css';
+
+import plexSans400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+import plexMono500 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2?url';
+
+import { site } from '@/config/site';
+import { getBrand, type BrandId } from '@/config/brands';
+import { absoluteUrl } from '@/lib/url';
+import Seo, { type SeoProps } from '@/components/common/Seo.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import type { Crumb } from '@/components/common/Breadcrumbs.astro';
+
+interface Props extends SeoProps {
+  brand?: BrandId;
+  /** パンくず（構造化データ用。表示は PageHeader 側） */
+  breadcrumbs?: readonly Crumb[];
+}
+
+const { brand: brandId, breadcrumbs, jsonLd = [], ...seo } = Astro.props;
+const brand = brandId ? getBrand(brandId) : undefined;
+
+const brandStyle = brand
+  ? [
+      `--brand-accent:${brand.theme.accent}`,
+      `--brand-accent-2:${brand.theme.accentSecondary ?? brand.theme.accent}`,
+      `--brand-ink-dark:${brand.theme.inkOnDark}`,
+      `--brand-ink-light:${brand.theme.inkOnLight}`,
+      `--brand-hero-bg:${brand.theme.heroBackground}`,
+      `--brand-hero-fg:${brand.theme.heroText}`,
+    ].join(';')
+  : undefined;
+
+const breadcrumbLd =
+  breadcrumbs && breadcrumbs.length > 0
+    ? [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [{ label: 'HOME', href: '/' }, ...breadcrumbs].map((crumb, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: crumb.label,
+            ...(crumb.href || index === breadcrumbs.length
+              ? { item: absoluteUrl(crumb.href ?? Astro.url.pathname, Astro.site) }
+              : {}),
+          })),
+        },
+      ]
+    : [];
+---
+
+<!doctype html>
+<html lang="ja" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#000000" />
+    <script is:inline>
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('reale-theme');
+        } catch (e) {}
+        if (theme === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f5f4f0');
+        }
+      })();
+    </script>
+    <link rel="preload" href={plexSans400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plexMono500} as="font" type="font/woff2" crossorigin />
+    <Seo {...seo} jsonLd={[...jsonLd, ...breadcrumbLd]} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="author" content={site.name} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <Header />
+    <main id="main" tabindex="-1" data-brand={brand?.id} style={brandStyle}>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

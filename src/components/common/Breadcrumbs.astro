@@ -1,0 +1,33 @@
+---
+import { withBase } from '@/lib/url';
+
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: readonly Crumb[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="パンくずリスト">
+  <ol>
+    <li><a href={withBase('/')} lang="en">HOME</a></li>
+    {
+      items.map((item, index) =>
+        index === items.length - 1 || !item.href ? (
+          <li>
+            <span aria-current="page">{item.label}</span>
+          </li>
+        ) : (
+          <li>
+            <a href={withBase(item.href)}>{item.label}</a>
+          </li>
+        ),
+      )
+    }
+  </ol>
+</nav>

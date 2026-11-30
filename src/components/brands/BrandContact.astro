@@ -1,0 +1,44 @@
+---
+/** 各ブランドページ末尾のお問い合わせ導線 */
+import type { Brand } from '@/config/brands';
+import { site } from '@/config/site';
+import { mailtoForCategory, getContactCategory } from '@/lib/mail';
+import { withBase } from '@/lib/url';
+import SectionHeading from '../common/SectionHeading.astro';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  brand: Brand;
+  number?: string;
+}
+
+const { brand, number } = Astro.props;
+const category = getContactCategory(brand.contactCategory);
+---
+
+<section class="section section--rule brand-contact" aria-labelledby={`${brand.id}-contact`}>
+  <div class="container">
+    <SectionHeading number={number} label="Contact" title="お問い合わせ" id={`${brand.id}-contact`}>
+      <p>{brand.name}へのご相談・ご依頼は、メールにて承っております。</p>
+    </SectionHeading>
+    <div class="brand-contact__body">
+      <a class="btn btn--solid brand-contact__btn" href={mailtoForCategory(category.id)}>
+        <span>{brand.name}へのメールを作成</span>
+        <Icon name="mail" />
+      </a>
+      <dl class="brand-contact__meta">
+        <div>
+          <dt class="label" lang="en">Email</dt>
+          <dd><a class="text-link" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></dd>
+        </div>
+        <div>
+          <dt class="label" lang="en">Subject</dt>
+          <dd>{category.subject}</dd>
+        </div>
+      </dl>
+      <p class="small muted">
+        お問い合わせ方法の詳細は<a class="text-link" href={withBase('/contact/')}>お問い合わせページ</a>をご覧ください。
+      </p>
+    </div>
+  </div>
+</section>

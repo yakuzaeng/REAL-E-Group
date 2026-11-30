@@ -1,0 +1,249 @@
+---
+/**
+ * グローバルフッター（ロゴの表示品質を保つため、テーマに関係なく黒の面で表示）
+ */
+import { site } from '@/config/site';
+import { brands } from '@/config/brands';
+import { mainNav, legalNav } from '@/config/navigation';
+import { withBase } from '@/lib/url';
+import { buildYear } from '@/lib/date';
+import Logo from '../common/Logo.astro';
+import ExternalLink from '../common/ExternalLink.astro';
+
+const siteLinks = mainNav.filter((item) => item.href !== '/' && item.href !== '/business/');
+const copyright = site.display.showCopyrightYear ? `© ${buildYear} ${site.name}` : `© ${site.name}`;
+---
+
+<footer class="site-footer plate" style="--plate-bg:#000000;--plate-fg:#ffffff">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a href={withBase('/')} class="site-footer__home" aria-label={`${site.name} ホーム`}>
+          <Logo logo={site.logo} sizes="72px" alt="" class="site-footer__logo" />
+          <span class="site-footer__name" lang="en">{site.name}</span>
+        </a>
+        <p class="site-footer__tagline">
+          {site.tagline.ja}
+          <span class="label" lang="en">{site.tagline.en}</span>
+        </p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="フッターナビゲーション">
+        <div class="site-footer__col">
+          <h2 class="label" lang="en">Business</h2>
+          <ul class="site-footer__list">
+            <li><a href={withBase('/business/')}>事業紹介</a></li>
+            {
+              brands.map((brand) => (
+                <li>
+                  <a href={withBase(`/business/${brand.slug}/`)}>
+                    <span class="num">{brand.number}</span>
+                    {brand.name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h2 class="label" lang="en">Site</h2>
+          <ul class="site-footer__list">
+            {
+              siteLinks.map((item) => (
+                <li>
+                  <a href={withBase(item.href)}>{item.ja}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h2 class="label" lang="en">Contact</h2>
+          <ul class="site-footer__list">
+            <li><a href={`mailto:${site.contact.email}`} class="site-footer__mail">{site.contact.email}</a></li>
+            {
+              site.social.note && (
+                <li>
+                  <ExternalLink href={site.social.note}>note</ExternalLink>
+                </li>
+              )
+            }
+            {
+              site.social.x && (
+                <li>
+                  <ExternalLink href={site.social.x}>X</ExternalLink>
+                </li>
+              )
+            }
+            {
+              site.social.instagram && (
+                <li>
+                  <ExternalLink href={site.social.instagram}>Instagram</ExternalLink>
+                </li>
+              )
+            }
+            {
+              site.social.youtube && (
+                <li>
+                  <ExternalLink href={site.social.youtube}>YouTube</ExternalLink>
+                </li>
+              )
+            }
+            {
+              site.social.vimeo && (
+                <li>
+                  <ExternalLink href={site.social.vimeo}>Vimeo</ExternalLink>
+                </li>
+              )
+            }
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p class="site-footer__note">
+        {site.name}は、{site.legalForm}が運営する事業ブランドです。
+      </p>
+      <ul class="site-footer__legal">
+        {
+          legalNav.map((item) => (
+            <li>
+              <a href={withBase(item.href)}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="site-footer__copy">
+        <small lang="en">{copyright}</small>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+    padding-bottom: var(--space-6);
+    font-size: var(--fs-sm);
+  }
+
+  .site-footer__top {
+    display: grid;
+    gap: var(--space-7);
+    padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+
+  .site-footer__home {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4);
+    text-decoration: none;
+  }
+
+  .site-footer__home :global(.site-footer__logo) {
+    width: 72px;
+    height: 72px;
+  }
+
+  .site-footer__name {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .site-footer__tagline {
+    display: grid;
+    gap: var(--space-1);
+    margin-top: var(--space-5);
+    font-size: var(--fs-md);
+    font-weight: 500;
+  }
+
+  .site-footer__nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--gutter);
+  }
+
+  .site-footer__col:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__list {
+    margin-top: var(--space-4);
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .site-footer__list :global(a) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding-block: 0.15rem;
+    text-decoration: none;
+    color: var(--color-text-muted);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .site-footer__list :global(a:hover) {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  .site-footer__list .num {
+    font-size: var(--fs-2xs);
+    margin-right: var(--space-1);
+  }
+
+  .site-footer__bottom {
+    display: grid;
+    gap: var(--space-3);
+    padding-top: var(--space-5);
+    border-top: var(--hairline) solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--fs-xs);
+  }
+
+  .site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .site-footer__legal a {
+    text-decoration: none;
+  }
+
+  .site-footer__legal a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  .site-footer__copy {
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+  }
+
+  @media (min-width: 48rem) {
+    .site-footer__nav {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .site-footer__col:last-child {
+      grid-column: auto;
+    }
+
+    .site-footer__bottom {
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: var(--space-6);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .site-footer__top {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+</style>

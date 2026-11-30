@@ -1,0 +1,206 @@
+---
+import '@/styles/brands/hokusetsu.css';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandHero from '@/components/brands/BrandHero.astro';
+import BrandContact from '@/components/brands/BrandContact.astro';
+import WorksList from '@/components/brands/WorksList.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import EmptyState from '@/components/common/EmptyState.astro';
+import { getBrand } from '@/config/brands';
+import { getWorks } from '@/lib/content';
+import { withBase } from '@/lib/url';
+
+const brand = getBrand('hokusetsu');
+const works = await getWorks('hokusetsu');
+const breadcrumbs = [{ label: 'BUSINESS', href: '/business/' }, { label: brand.name }];
+
+const steps = [
+  {
+    title: 'ご相談',
+    en: 'Inquiry',
+    text: 'メールにて、車両の情報とご希望の内容をお知らせください。',
+  },
+  {
+    title: '内容の確認',
+    en: 'Review',
+    text: '車両の状態やご相談内容を確認し、対応の可否や必要な事項をご案内します。',
+  },
+  {
+    title: 'ご依頼の確定',
+    en: 'Agreement',
+    text: '作業内容や条件をご確認いただいたうえで、ご依頼を確定します。以降の進め方は個別にご案内します。',
+  },
+];
+
+const checklist = [
+  '車種・年式',
+  '車両の現在の状態（不具合の症状など）',
+  'ご希望の作業内容',
+  'お住まいの地域（市区町村まで）',
+  '車両や該当部分の写真（可能であれば）',
+];
+
+const notes = [
+  '掲載している業務領域は、事業として取り扱う分野を示すものです。すべての車両・作業への対応を約束するものではありません。',
+  '実際の対応の可否、作業内容、費用、日程は、車両の状態やご相談内容を確認したうえで個別にご案内します。',
+  '作業は、道路運送車両法をはじめとする関係法令および保安基準への適合を前提とします。保安基準に適合しない改造等のご依頼はお受けできません。',
+  '法令上、認証等が必要となる作業の取り扱いについては、ご相談時に確認のうえご案内します。',
+  '各種電装品・車載映像記録装置の装着は、車両や製品の仕様によって対応できない場合があります。',
+];
+---
+
+<BaseLayout
+  title={brand.seo.title}
+  description={brand.seo.description}
+  ogImage={brand.seo.ogImage}
+  ogImageAlt={`${brand.name} — ${brand.division.en}`}
+  brand={brand.id}
+  breadcrumbs={breadcrumbs}
+>
+  <BrandHero brand={brand} breadcrumbs={breadcrumbs}>
+    <dl class="hk-spec reveal" style="--i:4">
+      <div>
+        <dt class="label" lang="en">Division</dt>
+        <dd>{brand.division.ja}</dd>
+      </div>
+      <div>
+        <dt class="label" lang="en">Service Area</dt>
+        <dd>{brand.areas.join(' / ')}</dd>
+      </div>
+      <div>
+        <dt class="label" lang="en">Pillar</dt>
+        <dd>{brand.pillar.ja}<span class="muted" lang="en"> — {brand.pillar.en}</span></dd>
+      </div>
+    </dl>
+  </BrandHero>
+
+  <!-- 01 事業概要 -->
+  <section class="section" aria-labelledby="hk-overview">
+    <div class="container">
+      <SectionHeading number="01" label="Overview" title="事業概要" id="hk-overview" />
+      <div class="brand-statement">
+        <p class="brand-statement__text">{brand.summary}</p>
+        <ul class="brand-keywords" aria-label="キーワード">
+          {brand.keywords.map((keyword) => <li class="tag" lang="en">{keyword}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 業務領域 -->
+  <section class="section section--alt" aria-labelledby="hk-scope">
+    <div class="container">
+      <SectionHeading number="02" label="Scope of Work" title="業務領域" id="hk-scope">
+        <p>原動機付自転車を含む自動二輪車を対象に、以下の分野を取り扱います。</p>
+      </SectionHeading>
+      <ol class="index-list index-list--cols hk-scope">
+        {
+          brand.services.map((service, index) => (
+            <li class="index-list__item">
+              <span class="num">S-{String(index + 1).padStart(2, '0')}</span>
+              <span>
+                <span class="index-list__title">{service.title}</span>
+                <span class="index-list__en label" lang="en">
+                  {service.en}
+                </span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="small muted hk-scope__note">
+        個別の作業の対応可否は、車両の状態やご相談内容を確認のうえご案内します。詳しくは<a class="text-link" href="#hk-notes"
+          >注意事項</a
+        >をご確認ください。
+      </p>
+    </div>
+  </section>
+
+  <!-- 03 対応地域 -->
+  <section class="section" aria-labelledby="hk-area">
+    <div class="container">
+      <SectionHeading number="03" label="Service Area" title="対応地域" id="hk-area" />
+      <ul class="hk-areas">
+        {
+          brand.areas.map((area, index) => (
+            <li class="hk-area">
+              <span class="num">A-{String(index + 1).padStart(2, '0')}</span>
+              <span class="hk-area__name">{area}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="small muted hk-areas__note">兵庫県南部、大阪府北部を拠点として活動しています。具体的な対応範囲・方法は、ご相談時にご案内します。</p>
+    </div>
+  </section>
+
+  <!-- 04 施工事例 -->
+  <section class="section section--alt" aria-labelledby="hk-cases">
+    <div class="container">
+      <SectionHeading number="04" label="Case Studies" title="施工事例" id="hk-cases" />
+      {
+        works.length > 0 ? (
+          <WorksList entries={works} />
+        ) : (
+          <EmptyState>現在、掲載している施工事例はありません。</EmptyState>
+        )
+      }
+      {
+        works.length > 0 && (
+          <p class="section-more">
+            <a class="arrow-link" href={withBase('/works/#hokusetsu')}>
+              実績一覧へ
+            </a>
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- 05 相談・依頼方法 -->
+  <section class="section" aria-labelledby="hk-flow">
+    <div class="container">
+      <SectionHeading number="05" label="How to Request" title="相談・依頼方法" id="hk-flow">
+        <p>ご相談・ご依頼はメールで承っております。</p>
+      </SectionHeading>
+      <ol class="steps steps--row" style={`--steps:${steps.length}`}>
+        {
+          steps.map((step, index) => (
+            <li class="steps__item">
+              <span class="num">STEP {String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h3 class="steps__title">
+                  {step.title}
+                  <span class="steps__en label" lang="en">
+                    {step.en}
+                  </span>
+                </h3>
+                <p class="steps__text">{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="hk-checklist">
+        <h3 class="hk-checklist__title">ご相談時にお知らせいただきたい内容</h3>
+        <ul class="bullets">
+          {checklist.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 注意事項 -->
+  <section class="section section--alt" aria-labelledby="hk-notes">
+    <div class="container">
+      <SectionHeading number="06" label="Notes" title="注意事項" id="hk-notes" />
+      <div class="notice hk-notice">
+        <ul>
+          {notes.map((note) => <li>{note}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <BrandContact brand={brand} number="07" />
+</BaseLayout>

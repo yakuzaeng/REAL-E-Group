@@ -1,0 +1,105 @@
+---
+/** 実績の詳細ページ（src/content/works のエントリーごとに生成） */
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/common/PageHeader.astro';
+import FormattedDate from '@/components/common/FormattedDate.astro';
+import ExternalLink from '@/components/common/ExternalLink.astro';
+import Icon from '@/components/common/Icon.astro';
+import VideoEmbed from '@/components/brands/VideoEmbed.astro';
+import { getBrand } from '@/config/brands';
+import { getWorks, type WorkEntry } from '@/lib/content';
+import { withBase } from '@/lib/url';
+
+export async function getStaticPaths() {
+  const works = await getWorks();
+  return works.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: WorkEntry;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const brand = getBrand(entry.data.brand);
+const kindLabel = { case: '施工事例', film: '映像作品', production: '制作実績' }[entry.data.kind];
+const breadcrumbs = [{ label: 'WORKS', href: '/works/' }, { label: entry.data.title }];
+---
+
+<BaseLayout
+  title={`${entry.data.title} — ${brand.name}`}
+  description={entry.data.summary}
+  ogType="article"
+  ogImage={entry.data.thumbnail?.src}
+  ogImageAlt={entry.data.thumbnail?.alt}
+  brand={brand.id}
+  breadcrumbs={breadcrumbs}
+>
+  <PageHeader label={`${brand.name} — ${kindLabel}`} title={entry.data.title} breadcrumbs={breadcrumbs}>
+    <p>{entry.data.summary}</p>
+  </PageHeader>
+
+  <article class="section">
+    <div class="container">
+      <p class="detail-head">
+        <span class="tag tag--ja">{kindLabel}</span>
+        {entry.data.date && <FormattedDate date={entry.data.date} />}
+        {entry.data.tags.map((tag) => <span class="tag tag--ja">{tag}</span>)}
+      </p>
+      {
+        entry.data.video ? (
+          <div class="detail-media">
+            <VideoEmbed
+              provider={entry.data.video.provider}
+              id={entry.data.video.id}
+              title={entry.data.video.title ?? entry.data.title}
+              poster={entry.data.thumbnail}
+            />
+          </div>
+        ) : (
+          entry.data.thumbnail && (
+            <figure class="detail-media">
+              <img
+                src={withBase(entry.data.thumbnail.src)}
+                alt={entry.data.thumbnail.alt}
+                width={entry.data.thumbnail.width}
+                height={entry.data.thumbnail.height}
+                decoding="async"
+              />
+            </figure>
+          )
+        )
+      }
+      <div class="prose">
+        <Content />
+      </div>
+      {
+        entry.data.link && (
+          <p class="detail-foot">
+            <ExternalLink href={entry.data.link.url} class="arrow-link">
+              {entry.data.link.label}
+            </ExternalLink>
+          </p>
+        )
+      }
+      <p class="detail-foot">
+        <a class="arrow-link" href={withBase('/works/')}>
+          <Icon name="arrow" />
+          実績一覧へ戻る
+        </a>
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .detail-media {
+    max-width: 64rem;
+    margin-bottom: var(--space-7);
+  }
+
+  .detail-foot :global(.icon--arrow) {
+    transform: rotate(180deg);
+  }
+</style>

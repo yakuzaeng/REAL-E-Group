@@ -1,0 +1,42 @@
+---
+/**
+ * 問い合わせカテゴリー別のメールリンク
+ * カテゴリーごとに件名・本文の雛形を設定した mailto: リンクを生成します。
+ * （送信機能のない問い合わせフォームは実装しません）
+ */
+import { site, type ContactCategory } from '@/config/site';
+import { mailtoForCategory } from '@/lib/mail';
+import Icon from './Icon.astro';
+
+interface Props {
+  /** 表示するカテゴリー（省略時はすべて） */
+  ids?: readonly ContactCategory['id'][];
+  /** 説明文を表示する */
+  detailed?: boolean;
+}
+
+const { ids, detailed = false } = Astro.props;
+const categories = ids ? site.contact.categories.filter((c) => ids.includes(c.id)) : site.contact.categories;
+---
+
+<ul class:list={['contact-links', { 'contact-links--detailed': detailed }]}>
+  {
+    categories.map((category) => (
+      <li class="contact-links__item">
+        <a class="contact-links__link" href={mailtoForCategory(category.id)}>
+          <span class="contact-links__text">
+            <span class="label" lang="en">
+              {category.labelEn}
+            </span>
+            <span class="contact-links__name">{category.label}</span>
+            {detailed && <span class="contact-links__desc">{category.description}</span>}
+          </span>
+          <span class="contact-links__action">
+            <span class="visually-hidden">へのお問い合わせメールを作成する</span>
+            <Icon name="mail" />
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

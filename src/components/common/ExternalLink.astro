@@ -1,0 +1,16 @@
+---
+/** 外部リンク（新しいタブで開くことをスクリーンリーダーにも伝えます） */
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  class?: string;
+  icon?: boolean;
+}
+
+const { href, class: className, icon = true } = Astro.props;
+---
+
+<a href={href} class:list={['ext-link', className]} target="_blank" rel="noopener noreferrer"
+  ><slot /><span class="visually-hidden">（外部サイト・新しいタブで開きます）</span>{icon && <Icon name="external" class="icon--sm" />}</a
+>

@@ -1,0 +1,53 @@
+---
+/**
+ * 事業ブランドページのヒーロー
+ * plate=true の場合、ロゴ画像の背景色と同じ面で表示し、テーマ切り替えの影響を受けません。
+ */
+import type { Brand } from '@/config/brands';
+import Breadcrumbs, { type Crumb } from '../common/Breadcrumbs.astro';
+import Logo from '../common/Logo.astro';
+
+interface Props {
+  brand: Brand;
+  breadcrumbs: readonly Crumb[];
+  plate?: boolean;
+}
+
+const { brand, breadcrumbs, plate = true } = Astro.props;
+const style = plate ? `--plate-bg:${brand.theme.heroBackground};--plate-fg:${brand.theme.heroText}` : undefined;
+---
+
+<section class:list={['brand-hero', `brand-hero--${brand.id}`, { plate }]} style={style} aria-labelledby="brand-title">
+  <div class="container">
+    <Breadcrumbs items={breadcrumbs} />
+    <div class="brand-hero__grid">
+      <div class="brand-hero__logo reveal">
+        <Logo
+          logo={brand.logo}
+          sizes="(min-width: 64rem) 26rem, 70vw"
+          alt={`${brand.name} ロゴ`}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="brand-hero__text">
+        <p class="brand-hero__label reveal" style="--i:1">
+          <span class="num">BRAND {brand.number}</span>
+          <span class="brand-hero__rule" aria-hidden="true"></span>
+          <span class="label" lang="en">{brand.division.en}</span>
+        </p>
+        <h1 class="brand-hero__title reveal" style="--i:2" id="brand-title">{brand.name}</h1>
+        <p class="brand-hero__division reveal" style="--i:3">{brand.division.ja}</p>
+        {
+          brand.catchcopy && (
+            <p class="brand-hero__catch reveal" style="--i:4" lang="en">
+              {brand.catchcopy}
+            </p>
+          )
+        }
+        <slot />
+      </div>
+    </div>
+  </div>
+  <slot name="after" />
+</section>

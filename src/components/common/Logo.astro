@@ -1,0 +1,56 @@
+---
+/**
+ * ブランドロゴ表示
+ * - 画像がある場合は WebP（srcset 付き）で表示。ロゴの縦横比・配色は変更しません。
+ * - 画像が未設定（src: null）の場合は、ブランド名をテキストで表示します。
+ * - 台座（plate）の色はロゴ画像の背景色と同じで、テーマ切り替えの影響を受けません。
+ */
+import { buildSrcset, withBase } from '@/lib/url';
+
+interface LogoData {
+  src: string | null;
+  alt: string;
+  width: number;
+  height: number;
+  variants?: readonly number[];
+  plate?: string;
+  plateText?: string;
+}
+
+interface Props {
+  logo: LogoData;
+  /** 表示幅のヒント（sizes 属性） */
+  sizes: string;
+  /** 代替テキスト。隣接するテキストと重複する場合は空文字を指定 */
+  alt?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  class?: string;
+}
+
+const { logo, sizes, alt, loading = 'lazy', fetchpriority, class: className } = Astro.props;
+const altText = alt ?? logo.alt;
+const style = `--plate:${logo.plate ?? '#000000'};--plate-text:${logo.plateText ?? '#ffffff'}`;
+---
+
+{
+  logo.src ? (
+    <span class:list={['logo', className]} style={style}>
+      <img
+        src={withBase(logo.src)}
+        srcset={buildSrcset(logo.src, logo.width, logo.variants)}
+        sizes={sizes}
+        width={logo.width}
+        height={logo.height}
+        alt={altText}
+        loading={loading}
+        decoding="async"
+        fetchpriority={fetchpriority}
+      />
+    </span>
+  ) : (
+    <span class:list={['logo', 'logo--text', className]} style={style} role={altText ? 'img' : undefined} aria-label={altText || undefined} aria-hidden={altText ? undefined : 'true'}>
+      <span lang="en">{logo.alt}</span>
+    </span>
+  )
+}

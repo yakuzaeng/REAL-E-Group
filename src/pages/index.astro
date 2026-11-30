@@ -1,0 +1,266 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Logo from '@/components/common/Logo.astro';
+import Icon from '@/components/common/Icon.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import EmptyState from '@/components/common/EmptyState.astro';
+import ExternalLink from '@/components/common/ExternalLink.astro';
+import ContactLinks from '@/components/common/ContactLinks.astro';
+import BrandCard from '@/components/brands/BrandCard.astro';
+import NewsList from '@/components/brands/NewsList.astro';
+import { site } from '@/config/site';
+import { brands, worksCategories } from '@/config/brands';
+import { getArticles, getNews, getWorks } from '@/lib/content';
+import { absoluteUrl, withBase } from '@/lib/url';
+
+const taglineLines = site.tagline.ja.split(/(?<=、)/);
+const news = (await getNews()).slice(0, site.display.homeNewsLimit);
+const works = await getWorks();
+const articles = await getArticles();
+
+const activity = worksCategories.map((category) => {
+  const brand = brands.find((b) => b.id === category.brand)!;
+  const count = category.brand === 'real-note' ? articles.length : works.filter((w) => w.data.brand === category.brand).length;
+  return { ...category, brand, count };
+});
+
+const siteUrl = absoluteUrl('/', Astro.site);
+const jsonLd = [
+  {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}#website`,
+    url: siteUrl,
+    name: site.title,
+    inLanguage: 'ja',
+    publisher: { '@id': `${siteUrl}#organization` },
+  },
+  {
+    '@type': 'Organization',
+    '@id': `${siteUrl}#organization`,
+    name: site.name,
+    url: siteUrl,
+    logo: absoluteUrl(site.logo.src, Astro.site),
+    email: site.contact.email,
+    description: site.seo.defaultDescription,
+    sameAs: Object.values(site.social).filter((url): url is string => Boolean(url)),
+    brand: brands.map((brand) => ({
+      '@type': 'Brand',
+      name: brand.name,
+      url: absoluteUrl(`/business/${brand.slug}/`, Astro.site),
+    })),
+  },
+];
+---
+
+<BaseLayout jsonLd={jsonLd}>
+  <!-- HERO -->
+  <section class="hero plate" style="--plate-bg:#000000;--plate-fg:#ffffff" aria-labelledby="hero-title">
+    <div class="container">
+      <p class="hero__eyebrow label reveal" lang="en">{site.title}</p>
+      <div class="hero__grid">
+        <div class="hero__logo reveal" style="--i:1">
+          <Logo
+            logo={site.logo}
+            sizes="(min-width: 64rem) 30rem, 55vw"
+            alt={`${site.name} ロゴ`}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero__text">
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__brand reveal" style="--i:2" lang="en">{site.name}</span>
+            <span class="hero__copy">
+              {
+                taglineLines.map((line, index) => (
+                  <span class="hero__line reveal" style={`--i:${index + 3}`}>
+                    {line}
+                  </span>
+                ))
+              }
+            </span>
+          </h1>
+          <p class="hero__en reveal" style="--i:6" lang="en">{site.tagline.en}</p>
+        </div>
+      </div>
+
+      <nav class="hero__index" aria-label="事業ブランド">
+        <ol>
+          {
+            brands.map((brand, index) => (
+              <li class="reveal" style={`--i:${index + 7}`}>
+                <a href={withBase(`/business/${brand.slug}/`)} class="hero__index-link">
+                  <span class="hero__index-top">
+                    <span class="num">{brand.number}</span>
+                    <span class="hero__pillar">
+                      {brand.pillar.ja}
+                      <span class="label" lang="en">
+                        {brand.pillar.en}
+                      </span>
+                    </span>
+                  </span>
+                  <span class="hero__index-name">{brand.name}</span>
+                  <span class="hero__index-bottom">
+                    <span class="label" lang="en">
+                      {brand.division.en}
+                    </span>
+                    <Icon name="arrow" />
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 01 STATEMENT -->
+  <section class="section statement" aria-labelledby="statement-title">
+    <div class="container grid-12">
+      <p class="statement__meta section-head__meta">
+        <span class="num">01</span><span class="label" lang="en">Statement</span>
+      </p>
+      <div class="statement__body">
+        <h2 class="visually-hidden" id="statement-title">ブランドステートメント</h2>
+        <p class="statement__lead">{site.statement.lead}</p>
+        {site.statement.body.map((paragraph) => <p class="statement__text">{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 BUSINESS -->
+  <section class="section section--alt" aria-labelledby="business-title">
+    <div class="container">
+      <SectionHeading number="02" label="Business" title="3つの事業ブランド" id="business-title">
+        <p>二輪車整備、映像制作、調査・考察と情報発信。それぞれが独自の専門性をもって活動しています。</p>
+      </SectionHeading>
+      <div class="brand-grid">
+        {brands.map((brand) => <BrandCard brand={brand} />)}
+      </div>
+      <p class="section-more">
+        <a class="arrow-link" href={withBase('/business/')}>
+          <span>事業紹介を見る</span>
+          <Icon name="arrow" />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 03 ABOUT -->
+  <section class="section" aria-labelledby="about-title">
+    <div class="container">
+      <SectionHeading number="03" label="About" title={`${site.name}について`} id="about-title" />
+      <div class="grid-12 home-about">
+        <div class="home-about__text stack">
+          <p class="lead">
+            {site.name}は、{site.legalForm}が運営する統括ブランドです。{brands.map((b) => b.name).join('、')}の3つの事業ブランドを展開しています。
+          </p>
+          <p class="muted">
+            「Group」は、3つの事業ブランドを束ねるブランド名として用いています。各ブランドは独自のロゴと事業内容をもち、共通の理念のもとで活動しています。
+          </p>
+        </div>
+        <dl class="spec home-about__spec">
+          <div class="spec__row">
+            <dt>統括ブランド名</dt>
+            <dd lang="en">{site.name}</dd>
+          </div>
+          <div class="spec__row">
+            <dt>運営形態</dt>
+            <dd>{site.legalForm}</dd>
+          </div>
+          <div class="spec__row">
+            <dt>事業ブランド</dt>
+            <dd>{brands.map((b) => b.name).join(' / ')}</dd>
+          </div>
+          <div class="spec__row">
+            <dt>お問い合わせ</dt>
+            <dd><a class="text-link" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></dd>
+          </div>
+        </dl>
+      </div>
+      <p class="section-more">
+        <a class="arrow-link" href={withBase('/about/')}>
+          <span>事業者概要を見る</span>
+          <Icon name="arrow" />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 04 WORKS -->
+  <section class="section section--alt" aria-labelledby="works-title">
+    <div class="container">
+      <SectionHeading number="04" label="Works & Activity" title="実績・活動" id="works-title" />
+      <ul class="activity-grid">
+        {
+          activity.map((item) => (
+            <li class="activity" data-brand={item.brand.id}>
+              <p class="activity__head">
+                <span class="num">{item.brand.number}</span>
+                <span class="label" lang="en">
+                  {item.en}
+                </span>
+              </p>
+              <h3 class="activity__title">
+                {item.brand.name}
+                <span class="activity__sub">{item.ja}</span>
+              </h3>
+              {item.count > 0 ? (
+                <p class="activity__count">
+                  <span class="num">{String(item.count).padStart(2, '0')}</span>
+                  <span class="small muted">件を掲載中</span>
+                </p>
+              ) : item.brand.id === 'real-note' && site.social.note ? (
+                <p class="small muted">記事は note で公開しています。</p>
+              ) : (
+                <p class="small muted">現在、掲載している{item.ja}はありません。</p>
+              )}
+              <p class="activity__links">
+                <a class="arrow-link" href={withBase(`/works/#${item.id}`)}>
+                  <span>一覧</span>
+                  <Icon name="arrow" />
+                </a>
+                {item.brand.id === 'real-note' && site.social.note && (
+                  <ExternalLink href={site.social.note} class="arrow-link">
+                    note
+                  </ExternalLink>
+                )}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 NEWS -->
+  <section class="section" aria-labelledby="news-title">
+    <div class="container">
+      <SectionHeading number="05" label="News" title="最新のお知らせ" id="news-title" />
+      {news.length > 0 ? <NewsList entries={news} /> : <EmptyState>現在、お知らせはありません。</EmptyState>}
+      <p class="section-more">
+        <a class="arrow-link" href={withBase('/news/')}>
+          <span>お知らせ一覧</span>
+          <Icon name="arrow" />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 06 CONTACT -->
+  <section class="section section--rule home-contact" aria-labelledby="contact-title">
+    <div class="container">
+      <SectionHeading number="06" label="Contact" title="お問い合わせ" id="contact-title">
+        <p>ご相談・ご依頼は、メールにて承っております。該当するカテゴリーを選ぶと、件名が入力された状態でメールを作成できます。</p>
+      </SectionHeading>
+      <ContactLinks />
+      <p class="section-more">
+        <a class="arrow-link" href={withBase('/contact/')}>
+          <span>お問い合わせについて</span>
+          <Icon name="arrow" />
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

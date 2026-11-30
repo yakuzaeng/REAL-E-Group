@@ -1,0 +1,65 @@
+---
+/** お知らせの詳細ページ（src/content/news のエントリーごとに生成） */
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/common/PageHeader.astro';
+import FormattedDate from '@/components/common/FormattedDate.astro';
+import ExternalLink from '@/components/common/ExternalLink.astro';
+import Icon from '@/components/common/Icon.astro';
+import { getBrand, newsCategories } from '@/config/brands';
+import { getNews, type NewsEntry } from '@/lib/content';
+import { withBase } from '@/lib/url';
+
+export async function getStaticPaths() {
+  const news = await getNews();
+  return news.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: NewsEntry;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const category = newsCategories.find((c) => c.id === entry.data.category);
+const brand = entry.data.brand ? getBrand(entry.data.brand) : undefined;
+const breadcrumbs = [{ label: 'NEWS', href: '/news/' }, { label: entry.data.title }];
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.summary} ogType="article" breadcrumbs={breadcrumbs}>
+  <PageHeader label={category ? category.en : 'News'} title={entry.data.title} breadcrumbs={breadcrumbs} />
+
+  <article class="section">
+    <div class="container">
+      <p class="detail-head">
+        <FormattedDate date={entry.data.date} />
+        {category && <span class="tag tag--ja">{category.ja}</span>}
+        {brand && <span class="tag tag--ja">{brand.name}</span>}
+      </p>
+      <div class="prose">
+        <Content />
+      </div>
+      {
+        entry.data.link && (
+          <p class="detail-foot">
+            <ExternalLink href={entry.data.link.url} class="arrow-link">
+              {entry.data.link.label}
+            </ExternalLink>
+          </p>
+        )
+      }
+      <p class="detail-foot">
+        <a class="arrow-link back-link" href={withBase('/news/')}>
+          <Icon name="arrow" />
+          お知らせ一覧へ戻る
+        </a>
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .back-link :global(.icon--arrow) {
+    transform: rotate(180deg);
+  }
+</style>
