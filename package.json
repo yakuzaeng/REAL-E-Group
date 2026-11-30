@@ -17,6 +17,7 @@
     "images": "node scripts/optimize-images.mjs",
     "icons": "node scripts/generate-icons.mjs",
     "og": "node scripts/generate-og.mjs",
+    "sync:note": "node scripts/sync-note-articles.mjs",
     "astro": "astro"
   },
   "dependencies": {

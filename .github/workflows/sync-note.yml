@@ -1,0 +1,102 @@
+# note の新着記事の自動登録・公開
+#
+# 3時間ごとに note（site.ts の social.note）を確認し、未登録の記事があれば
+# src/content/articles/ に追加して main にコミットし、GitHub Pages に公開します。
+# 新着記事がない場合は何も変更せずに終了します（公開も行いません）。
+#
+# この自動公開は、note の記事の追加に限り管理者の承認済みです（2026年11月）。
+# それ以外の変更の公開は、引き続き deploy.yml を手動で実行します。
+#
+# 手動実行：Actions → 「Sync note articles」→「Run workflow」
+# 停止：Actions → 「Sync note articles」→「…」→「Disable workflow」
+name: Sync note articles
+
+on:
+  schedule:
+    - cron: '17 */3 * * *' # 3時間ごと（UTC）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-note
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: 新着記事の確認・登録
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      added: ${{ steps.sync.outputs.added }}
+    steps:
+      - name: チェックアウト（main）
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Node.js のセットアップ
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: note の記事を確認
+        id: sync
+        run: node scripts/sync-note-articles.mjs
+
+      - name: 依存関係のインストール
+        if: steps.sync.outputs.added != '0'
+        run: npm ci
+
+      - name: 検証（型検査・ビルド・リンク）
+        if: steps.sync.outputs.added != '0'
+        run: npm run verify
+
+      - name: main にコミット
+        if: steps.sync.outputs.added != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/articles
+          git commit -m "Add new note articles (auto sync)"
+          git push origin HEAD:main
+
+  build:
+    name: ビルド・成果物のアップロード
+    needs: sync
+    if: needs.sync.outputs.added != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      BASE_PATH: ${{ vars.BASE_PATH }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Astro のビルドと Pages 用成果物のアップロード
+        uses: withastro/action@v6
+        with:
+          node-version: 24
+
+  deploy:
+    name: GitHub Pages へ公開
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -55,7 +55,8 @@ const robots = noindex || !site.seo.indexable ? 'noindex, nofollow' : 'index, fo
 <meta name="twitter:card" content="summary_large_image" />
 {site.seo.twitterHandle && <meta name="twitter:site" content={site.seo.twitterHandle} />}
 
-<link rel="icon" href={withBase('/favicon.ico')} sizes="48x48" />
+<link rel="icon" href={withBase('/favicon.ico')} sizes="16x16 32x32 48x48" />
+<link rel="icon" type="image/png" href={withBase('/favicon-16.png')} sizes="16x16" />
 <link rel="icon" type="image/png" href={withBase('/favicon-32.png')} sizes="32x32" />
 <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
 <link rel="manifest" href={withBase('/site.webmanifest')} />
