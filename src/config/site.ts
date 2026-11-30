@@ -42,6 +42,8 @@ export interface SiteConfig {
   title: string;
   /** 運営形態 */
   legalForm: string;
+  /** 運営者名（「〜が運営する独立組織です」の表記に使用） */
+  operator: string;
   /** サイトのメインコピー */
   /** メインコピー。lines を指定するとトップページでその単位で改行します。en が null の場合は英語を表示しません */
   tagline: { ja: string; lines?: readonly string[]; en: string | null };
@@ -112,6 +114,7 @@ export const site: SiteConfig = {
   name: 'REAL-E Group',
   title: 'REAL-E Group Official Website',
   legalForm: '個人事業主',
+  operator: 'REAL-E',
 
   tagline: {
     ja: '創造する力と職人の哲学',
@@ -125,9 +128,9 @@ export const site: SiteConfig = {
   },
 
   philosophy: [
-    '技術によって実用性を追求する。',
-    '映像によって世界を表現する。',
-    '調査と考察によって社会を読み解く。',
+    '確固たる技術が走りを豊かにする。',
+    '失われていく街の姿を映像に語らせる。',
+    '徹底した調査によって社会の真理を読み解く。',
   ],
 
   logo: {

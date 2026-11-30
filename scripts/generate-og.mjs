@@ -85,7 +85,7 @@ const pages = [
         <div>
           <p class="label" style="color:#E1AA29">01 — Motorcycle Engineering</p>
           <p style="margin-top:24px;font-size:80px;font-weight:600;letter-spacing:.04em;line-height:1.15">北摂二輪興業</p>
-          <p style="margin-top:20px;font-size:30px;color:#a1a1aa">二輪車整備・カスタマイズ事業</p>
+          <p style="margin-top:20px;font-size:30px;color:#a1a1aa">二輪車整備事業</p>
         </div>
       </div>
       <div class="foot label" style="color:#71717a;font-size:15px"><span>REAL-E Group</span><span>兵庫県南部 / 大阪府北部</span></div>
@@ -121,7 +121,7 @@ const pages = [
           <div style="width:400px;height:400px"><img src="${file('public/images/brands/real-note-logo.webp')}" alt="" style="width:100%;height:100%;display:block"></div>
           <div>
             <p style="font-family:${serif};font-size:120px;line-height:1;letter-spacing:-.03em;padding-bottom:28px;border-bottom:1px solid #111">REAL note</p>
-            <p style="margin-top:24px;font-size:30px">調査・考察・メディア事業</p>
+            <p style="margin-top:24px;font-size:30px">メディア事業</p>
             <p class="label" style="margin-top:20px;font-size:15px;color:#5c5c60">REAL-E Group</p>
           </div>
         </div>
