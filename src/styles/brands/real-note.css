@@ -71,7 +71,7 @@ main[data-brand='real-note'] :is(h1, h2, h3) {
 
 .rn-masthead__logo {
   flex: none;
-  width: clamp(6rem, 4rem + 10vw, 16rem);
+  width: clamp(7rem, 3rem + 13vw, 18rem);
 }
 
 .rn-masthead__title {
