@@ -1,21 +1,20 @@
 ---
 import '@/styles/brands/real-note.css';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandHero from '@/components/brands/BrandHero.astro';
 import BrandContact from '@/components/brands/BrandContact.astro';
 import ArticleList from '@/components/brands/ArticleList.astro';
 import SectionHeading from '@/components/common/SectionHeading.astro';
-import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
 import EmptyState from '@/components/common/EmptyState.astro';
 import ExternalLink from '@/components/common/ExternalLink.astro';
-import Logo from '@/components/common/Logo.astro';
-import Icon from '@/components/common/Icon.astro';
 import { articleCategories, getBrand } from '@/config/brands';
 import { site } from '@/config/site';
 import { getArticles } from '@/lib/content';
 
 const brand = getBrand('real-note');
 const articles = await getArticles();
-const noteUrl = brand.links.find((l) => l.label === 'note')?.url ?? site.social.note;
+const note = brand.links.find((l) => l.label === 'note');
+const noteUrl = note?.url ?? site.social.note;
 const breadcrumbs = [{ label: 'BUSINESS', href: '/business/' }, { label: brand.name }];
 const countByCategory = (id: string) => articles.filter((a) => a.data.category === id).length;
 ---
@@ -28,39 +27,19 @@ const countByCategory = (id: string) => articles.filter((a) => a.data.category =
   brand={brand.id}
   breadcrumbs={breadcrumbs}
 >
-  <section class="rn-masthead" aria-labelledby="brand-title">
-    <div class="container">
-      <Breadcrumbs items={breadcrumbs} />
-      <div class="rn-masthead__rule" aria-hidden="true"></div>
-      <div class="rn-masthead__bar">
-        <span class="num">No. {brand.number}</span>
-        <span class="label" lang="en">{brand.division.en}</span>
-      </div>
-      <div class="rn-masthead__main">
-        {
-          brand.logo.src && (
-            <div class="rn-masthead__logo reveal">
-              <Logo logo={brand.logo} sizes="(min-width: 64rem) 16rem, 50vw" alt={`${brand.name} ロゴ`} loading="eager" />
-            </div>
-          )
-        }
-        <h1 class="rn-masthead__title reveal" id="brand-title" lang="en">{brand.name}</h1>
-      </div>
-      <div class="rn-masthead__foot reveal" style="--i:2">
-        <p>{brand.division.ja}</p>
-        <p class="rn-masthead__keywords" lang="en">{brand.keywords.join(' · ')}</p>
-      </div>
-    </div>
-  </section>
+  <BrandHero brand={brand} breadcrumbs={breadcrumbs} />
 
   <!-- 01 活動概要 -->
   <section class="section" aria-labelledby="rn-about">
     <div class="container">
-      <SectionHeading number="01" label="About" title="活動概要" id="rn-about" />
-      <div class="rn-columns">
-        <p class="rn-lede">{brand.summary}</p>
-        <div class="rn-policy">
-          <h3 class="rn-policy__title">編集方針</h3>
+      <SectionHeading number="01" label="Overview" title="活動概要" id="rn-about" />
+      <div class="brand-statement">
+        <p class="brand-statement__text">{brand.summary}</p>
+        <ul class="brand-keywords" aria-label="キーワード">
+          {brand.keywords.map((keyword) => <li class="tag" lang="en">{keyword}</li>)}
+        </ul>
+        <div class="notice rn-policy">
+          <p class="notice__title">編集方針</p>
           <p>
             記事は、調査と考察にもとづく論考として執筆しています。裏社会に関する論考は、社会構造や組織のあり方を理解するための調査・研究として扱うものであり、犯罪や特定の組織を肯定・美化するものではありません。
           </p>
@@ -73,15 +52,16 @@ const countByCategory = (id: string) => articles.filter((a) => a.data.category =
   <section class="section section--alt" aria-labelledby="rn-fields">
     <div class="container">
       <SectionHeading number="02" label="Fields" title="調査・考察分野" id="rn-fields" />
-      <ol class="rn-toc">
+      <ol class="index-list index-list--cols rn-fields">
         {
           brand.services.map((service, index) => (
-            <li class="rn-toc__item">
-              <span class="num">No.{String(index + 1).padStart(2, '0')}</span>
-              <span class="rn-toc__title">{service.title}</span>
-              <span class="rn-toc__leader" aria-hidden="true" />
-              <span class="rn-toc__en label" lang="en">
-                {service.en}
+            <li class="index-list__item">
+              <span class="num">{String(index + 1).padStart(2, '0')}</span>
+              <span>
+                <span class="index-list__title">{service.title}</span>
+                <span class="index-list__en label" lang="en">
+                  {service.en}
+                </span>
               </span>
             </li>
           ))
@@ -146,20 +126,17 @@ const countByCategory = (id: string) => articles.filter((a) => a.data.category =
     noteUrl && (
       <section class="section" aria-labelledby="rn-note">
         <div class="container">
-          <SectionHeading number="05" label="On note" title="noteで読む" id="rn-note" />
-          <a class="rn-note-link" href={noteUrl} target="_blank" rel="noopener noreferrer">
-            <span class="rn-note-link__label label" lang="en">
-              External link — note
-            </span>
-            <span class="rn-note-link__title">{brand.name} の記事を note で読む</span>
-            <span class="rn-note-link__url" lang="en">
+          <SectionHeading number="05" label="On note" title="noteで読む" id="rn-note">
+            {note?.description && <p>{note.description}</p>}
+          </SectionHeading>
+          <div class="rn-note">
+            <ExternalLink href={noteUrl} class="btn btn--solid rn-note__btn">
+              note で記事を読む
+            </ExternalLink>
+            <p class="rn-note__url small muted" lang="en">
               {noteUrl.replace(/^https:\/\//, '')}
-            </span>
-            <span class="visually-hidden">（外部サイト・新しいタブで開きます）</span>
-            <span class="rn-note-link__icon" aria-hidden="true">
-              <Icon name="external" />
-            </span>
-          </a>
+            </p>
+          </div>
         </div>
       </section>
     )

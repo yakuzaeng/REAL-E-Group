@@ -14,7 +14,20 @@ interface Props {
 }
 
 const { brand, breadcrumbs, plate = true } = Astro.props;
-const style = plate ? `--plate-bg:${brand.theme.heroBackground};--plate-fg:${brand.theme.heroText}` : undefined;
+
+/** 帯の色が明るいかどうか（文字用アクセント色の選択に使用） */
+function isLight(hex: string): boolean {
+  const h = hex.replace('#', '');
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  const lin = (c: number) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * lin(r!) + 0.7152 * lin(g!) + 0.0722 * lin(b!) > 0.4;
+}
+
+// 帯の明暗に合わせて、WCAG AA を満たす文字用アクセント色を選ぶ
+const heroInk = isLight(brand.theme.heroBackground) ? brand.theme.inkOnLight : brand.theme.inkOnDark;
+const style = plate
+  ? `--plate-bg:${brand.theme.heroBackground};--plate-fg:${brand.theme.heroText};--hero-ink:${heroInk}`
+  : undefined;
 ---
 
 <section class:list={['brand-hero', `brand-hero--${brand.id}`, { plate }]} style={style} aria-labelledby="brand-title">

@@ -1,191 +1,38 @@
 /* ==========================================================================
-   BRAND 03 — REAL note（Research / Editorial / Independent Perspective）
+   BRAND 03 — REAL note（Research / Analysis / Independent Perspective）
    White #FFFFFF / Black #111111 / Light Gray #F5F5F5 / Muted Pink #D78188
-   新聞・研究誌のようなエディトリアルデザイン。テーマに応じて紙面の色が変わります。
+
+   北摂二輪興業・REAL GRAPHY と同じ構成（共通ヒーロー・サイト共通の背景色・
+   ゴシック体の見出し）で、REAL note らしさは差し色（Muted Pink）で表現します。
+   ヒーローの帯は、ロゴ画像の背景色に合わせて白です（テーマで変化しません）。
    ========================================================================== */
 
-main[data-brand='real-note'] {
-  --color-bg: #111111;
-  --color-bg-alt: #1a1a1a;
-  --color-surface: #222222;
-  --color-text: #f5f5f5;
-  --color-text-muted: #a8a8ad;
-  --color-border: #2e2e30;
-  --color-border-strong: #5a5a5e;
-  background: var(--color-bg);
-  color: var(--color-text);
+/* ヒーロー下端の差し色 */
+.brand-hero--real-note::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--brand-accent);
 }
 
-:root[data-theme='light'] main[data-brand='real-note'] {
-  --color-bg: #ffffff;
-  --color-bg-alt: #f5f5f5;
-  --color-surface: #ffffff;
-  --color-text: #111111;
-  --color-text-muted: #5c5c60;
-  --color-border: #e2e2e2;
-  --color-border-strong: #8a8a8e;
-}
-
-main[data-brand='real-note'] :is(h1, h2, h3) {
-  font-family: var(--font-serif);
-  font-weight: 600;
-}
-
-/* マストヘッド */
-.rn-masthead {
-  padding-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
-  padding-bottom: clamp(2.5rem, 2rem + 3vw, 5rem);
-}
-
-.rn-masthead__rule {
-  height: 5px;
-  border-top: 3px solid var(--color-text);
-  border-bottom: 1px solid var(--color-text);
-}
-
-.rn-masthead__bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-5);
-  padding-block: var(--space-3);
-  border-bottom: var(--hairline) solid var(--color-text);
-}
-
-.rn-masthead__bar .num {
-  font-size: var(--fs-xs);
-}
-
-.rn-masthead__main {
-  display: flex;
-  align-items: center;
-  gap: var(--gutter);
-  padding-block: clamp(2rem, 1rem + 4vw, 4.5rem);
-  border-bottom: var(--hairline) solid var(--color-text);
-}
-
-.rn-masthead__logo {
-  flex: none;
-  width: clamp(7rem, 3rem + 13vw, 18rem);
-}
-
-.rn-masthead__title {
-  font-family: var(--font-serif);
-  font-size: clamp(3.5rem, 1rem + 11vw, 11rem);
-  font-weight: 400 !important;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-}
-
-.rn-masthead__foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-5);
-  padding-top: var(--space-4);
-  font-size: var(--fs-sm);
-}
-
-.rn-masthead__keywords {
-  font-family: var(--font-serif);
-  font-style: italic;
-  color: var(--color-text-muted);
-}
-
-/* 活動概要：段組み */
-.rn-columns {
-  display: grid;
-  gap: var(--space-7);
-}
-
-.rn-lede {
-  font-family: var(--font-serif);
-  font-size: var(--fs-xl);
-  line-height: 1.85;
-}
-
+/* 活動概要：編集方針 */
 .rn-policy {
-  padding-top: var(--space-4);
-  border-top: 2px solid var(--brand-accent);
-  font-size: var(--fs-sm);
-  line-height: 1.95;
+  max-width: 50rem;
 }
 
-.rn-policy__title {
-  margin-bottom: var(--space-2);
-  font-size: var(--fs-md);
-}
-
-@media (min-width: 64rem) {
-  .rn-columns {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    gap: var(--gutter);
-    margin-left: calc((100% - 11 * var(--gutter)) / 12 * 3 + 3 * var(--gutter));
-  }
-
-  .rn-policy {
-    padding-left: var(--gutter);
-    padding-top: 0;
-    border-top: 0;
-    border-left: var(--hairline) solid var(--color-border-strong);
-  }
-}
-
-/* 調査・考察分野：目次 */
-.rn-toc {
-  border-top: var(--hairline) solid var(--color-text);
-}
-
-.rn-toc__item {
-  display: grid;
-  grid-template-columns: 4.5rem auto;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-3);
-  padding-block: var(--space-4);
-  border-bottom: var(--hairline) solid var(--color-border);
-}
-
-.rn-toc__item .num {
-  font-size: var(--fs-xs);
+/* 調査・考察分野：番号を差し色で */
+[data-brand='real-note'] .rn-fields .num {
   color: var(--brand-ink);
-}
-
-.rn-toc__title {
-  font-family: var(--font-serif);
-  font-size: var(--fs-lg);
-}
-
-.rn-toc__leader {
-  display: none;
-}
-
-.rn-toc__en {
-  grid-column: 2;
-}
-
-@media (min-width: 48rem) {
-  .rn-toc__item {
-    grid-template-columns: 5rem auto minmax(2rem, 1fr) auto;
-  }
-
-  .rn-toc__leader {
-    display: block;
-    align-self: center;
-    height: 0;
-    border-bottom: 1px dotted var(--color-border-strong);
-  }
-
-  .rn-toc__en {
-    grid-column: auto;
-  }
 }
 
 /* 記事カテゴリー */
 .rn-categories {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  border-top: var(--hairline) solid var(--color-text);
+  border-top: var(--hairline) solid var(--color-border);
 }
 
 .rn-category {
@@ -230,49 +77,18 @@ main[data-brand='real-note'] :is(h1, h2, h3) {
 }
 
 /* note へのリンク */
-.rn-note-link {
-  position: relative;
+.rn-note {
   display: grid;
+  justify-items: start;
   gap: var(--space-3);
-  padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
-  border: var(--hairline) solid var(--color-text);
-  text-decoration: none;
-  transition:
-    background-color var(--dur) var(--ease-out),
-    color var(--dur) var(--ease-out);
 }
 
-.rn-note-link:hover {
-  background: var(--color-text);
-  color: var(--color-bg);
+.rn-note__btn {
+  min-width: min(100%, 22rem);
 }
 
-.rn-note-link:hover .label {
-  color: inherit;
-}
-
-.rn-note-link__title {
-  font-family: var(--font-serif);
-  font-size: var(--fs-2xl);
-  line-height: 1.35;
-  padding-right: 3rem;
-}
-
-.rn-note-link__url {
-  font-family: var(--font-mono);
-  font-size: var(--fs-sm);
-  letter-spacing: 0.04em;
-}
-
-.rn-note-link__icon {
-  position: absolute;
-  top: clamp(1.5rem, 1rem + 3vw, 3.5rem);
-  right: clamp(1.5rem, 1rem + 3vw, 3.5rem);
-  font-size: var(--fs-xl);
-}
-
-/* 記事一覧 */
-[data-brand='real-note'] .entry__title {
-  font-family: var(--font-serif);
-  font-size: var(--fs-lg);
+@media (min-width: 64rem) {
+  .rn-note {
+    margin-left: calc((100% - 11 * var(--gutter)) / 12 * 3 + 3 * var(--gutter));
+  }
 }
