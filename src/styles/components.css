@@ -1033,7 +1033,7 @@ main:focus {
 }
 
 .brand-hero__label .label {
-  color: var(--brand-ink-dark);
+  color: var(--hero-ink, var(--brand-ink-dark));
 }
 
 .brand-hero__title {
