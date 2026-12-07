@@ -76,7 +76,7 @@ const breadcrumbLd =
       })();
     </script>
     <link rel="preload" href={fontsCss} as="style" />
-    <link rel="stylesheet" href={fontsCss} media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href={fontsCss} media="print" onload={"this.media='all'"} />
     <noscript><link rel="stylesheet" href={fontsCss} /></noscript>
     <Seo {...seo} jsonLd={[...jsonLd, ...breadcrumbLd]} />
     <meta name="generator" content={Astro.generator} />

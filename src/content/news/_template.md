@@ -6,7 +6,8 @@ title: お知らせのタイトル
 date: 2026-01-01
 # business / website / activity / service / article のいずれか
 #   business: 事業関連のお知らせ / website: Webサイト更新情報 / activity: 活動報告
-#   service: 新規サービス案内 / article: 記事公開情報
+#   service: 新規サービス案内 / article: 記事公開情報 / video: 映像公開情報
+# ※ note の記事と REAL GRAPHY の動画は、お知らせに自動で掲載されるため登録不要です
 category: website
 # 関連ブランド（任意）：hokusetsu / real-graphy / real-note
 # brand: real-note

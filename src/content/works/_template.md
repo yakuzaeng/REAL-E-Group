@@ -10,6 +10,8 @@ kind: case
 date: 2026-01-01
 # 表示順（任意。小さいほど先頭）
 # order: 1
+# 本サイトに掲載した日（任意）。動画のある作品は、date または listedOn の日付でお知らせに自動掲載されます
+# listedOn: 2026-01-01
 summary: 一覧に表示する概要
 # サムネイル画像（public/images/motorcycle/ や public/images/visual/ に配置）
 # thumbnail:

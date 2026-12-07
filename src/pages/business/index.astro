@@ -87,6 +87,11 @@ const breadcrumbs = [{ label: 'BUSINESS' }];
                   </p>
                 )}
                 <p class="lead">{brand.summary}</p>
+                {brand.notice && (
+                  <p class="notice" role="note">
+                    {brand.notice.message}
+                  </p>
+                )}
                 <ul class="brand-row__services" aria-label={`${brand.name}の業務領域`}>
                   {brand.services.map((service) => (
                     <li class="tag tag--ja">{service.title}</li>

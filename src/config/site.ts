@@ -112,7 +112,7 @@ export interface SiteConfig {
 
 export const site: SiteConfig = {
   name: 'REAL-E Group',
-  title: 'REAL-E Group Official Website',
+  title: 'REAL-E Group Official',
   legalForm: '個人事業主',
   operator: 'REAL-E',
 
@@ -184,7 +184,7 @@ export const site: SiteConfig = {
         id: 'real-note',
         label: 'REAL note',
         labelEn: 'RESEARCH & MEDIA',
-        description: '記事・論考、調査・考察に関するお問い合わせ。',
+        description: '記事、調査・考察に関するお問い合わせ。',
         subject: '【REAL note】お問い合わせ',
         bodyTemplate: ['お名前：', 'ご所属（任意）：', 'お問い合わせ内容：'].join('\n'),
       },

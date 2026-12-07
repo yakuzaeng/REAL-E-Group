@@ -3,7 +3,7 @@
  *
  * - src/content/news/     お知らせ（Markdown）
  * - src/content/works/    実績：北摂二輪興業の施工事例、REAL GRAPHY の映像作品・制作実績（Markdown）
- * - src/content/articles/ 実績：REAL note の記事・論考（Markdown のフロントマターのみ）
+ * - src/content/articles/ 実績：REAL note の記事（Markdown のフロントマターのみ）
  *
  * ファイル名が `_` で始まるもの（_template.md など）は読み込まれません。
  * `draft: true` のエントリーはビルドに含まれません。
@@ -35,7 +35,7 @@ const news = defineCollection({
     title: z.string().min(1),
     /** 公開日（YYYY-MM-DD）。実際の公開日のみを記載してください */
     date: z.coerce.date(),
-    category: z.enum(['business', 'website', 'activity', 'service', 'article']),
+    category: z.enum(['business', 'website', 'activity', 'service', 'article', 'video']),
     brand: z.enum(['hokusetsu', 'real-graphy', 'real-note']).optional(),
     summary: z.string().optional(),
     /** 外部の関連ページ（任意） */
@@ -59,6 +59,8 @@ const works = defineCollection({
     date: z.coerce.date().optional(),
     /** 表示順（小さいほど先頭。省略時は日付の新しい順で後ろに並びます） */
     order: z.number().int().optional(),
+    /** 本サイトに掲載した日（YYYY-MM-DD）。date がない場合、お知らせの日付に使います */
+    listedOn: z.coerce.date().optional(),
     summary: z.string().min(1),
     thumbnail: publicImage.optional(),
     video: video.optional(),

@@ -157,7 +157,7 @@ const notes = [
   <section class="section" aria-labelledby="hk-flow">
     <div class="container">
       <SectionHeading number="05" label="How to Request" title="相談・依頼方法" id="hk-flow">
-        <p>ご相談・ご依頼はメールで承っております。</p>
+        <p>{brand.notice ? `${brand.notice.message}以下は、ご依頼の際の流れです。` : 'ご相談・ご依頼はメールで承っております。'}</p>
       </SectionHeading>
       <ol class="steps steps--row" style={`--steps:${steps.length}`}>
         {

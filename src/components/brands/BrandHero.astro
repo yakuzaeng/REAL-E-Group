@@ -58,6 +58,14 @@ const style = plate
             </p>
           )
         }
+        {
+          brand.notice && (
+            <p class="brand-hero__notice reveal" style="--i:4" role="note">
+              <span class="tag tag--ja">{brand.notice.label}</span>
+              <span>{brand.notice.message}</span>
+            </p>
+          )
+        }
         <slot />
       </div>
     </div>

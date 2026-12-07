@@ -10,11 +10,11 @@ import BrandCard from '@/components/brands/BrandCard.astro';
 import NewsList from '@/components/brands/NewsList.astro';
 import { site } from '@/config/site';
 import { brands, worksCategories } from '@/config/brands';
-import { getArticles, getNews, getWorks } from '@/lib/content';
+import { getArticles, getNewsFeed, getWorks } from '@/lib/content';
 import { absoluteUrl, withBase } from '@/lib/url';
 
 const taglineLines = site.tagline.lines ?? site.tagline.ja.split(/(?<=、)/);
-const news = (await getNews()).slice(0, site.display.homeNewsLimit);
+const news = (await getNewsFeed()).slice(0, site.display.homeNewsLimit);
 const works = await getWorks();
 const articles = await getArticles();
 
@@ -192,7 +192,7 @@ const jsonLd = [
   <!-- 04 WORKS -->
   <section class="section section--alt" aria-labelledby="works-title">
     <div class="container">
-      <SectionHeading number="04" label="Works & Activity" title="実績・活動" id="works-title" />
+      <SectionHeading number="04" label="Works" title="活動実績" id="works-title" />
       <ul class="activity-grid">
         {
           activity.map((item) => (

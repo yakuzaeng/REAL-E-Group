@@ -5,6 +5,7 @@
  * （送信機能のない問い合わせフォームは実装しません）
  */
 import { site, type ContactCategory } from '@/config/site';
+import { brands } from '@/config/brands';
 import { mailtoForCategory } from '@/lib/mail';
 import Icon from './Icon.astro';
 
@@ -17,6 +18,8 @@ interface Props {
 
 const { ids, detailed = false } = Astro.props;
 const categories = ids ? site.contact.categories.filter((c) => ids.includes(c.id)) : site.contact.categories;
+/** 事業の受付状況のお知らせ（募集休止など） */
+const noticeFor = (id: ContactCategory['id']) => brands.find((b) => b.id === id)?.notice ?? null;
 ---
 
 <ul class:list={['contact-links', { 'contact-links--detailed': detailed }]}>
@@ -29,6 +32,12 @@ const categories = ids ? site.contact.categories.filter((c) => ids.includes(c.id
               {category.labelEn}
             </span>
             <span class="contact-links__name">{category.label}</span>
+            {noticeFor(category.id) && (
+              <span class="contact-links__notice">
+                <span class="tag tag--ja">{noticeFor(category.id)!.label}</span>
+                {detailed && <span class="contact-links__desc">{noticeFor(category.id)!.message}</span>}
+              </span>
+            )}
             {detailed && <span class="contact-links__desc">{category.description}</span>}
           </span>
           <span class="contact-links__action">
