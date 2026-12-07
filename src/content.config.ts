@@ -57,6 +57,8 @@ const works = defineCollection({
      */
     kind: z.enum(['case', 'film', 'production']),
     date: z.coerce.date().optional(),
+    /** 表示順（小さいほど先頭。省略時は日付の新しい順で後ろに並びます） */
+    order: z.number().int().optional(),
     summary: z.string().min(1),
     thumbnail: publicImage.optional(),
     video: video.optional(),

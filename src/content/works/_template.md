@@ -8,6 +8,8 @@ brand: hokusetsu
 # case：施工事例 / film：映像作品 / production：制作実績
 kind: case
 date: 2026-01-01
+# 表示順（任意。小さいほど先頭）
+# order: 1
 summary: 一覧に表示する概要
 # サムネイル画像（public/images/motorcycle/ や public/images/visual/ に配置）
 # thumbnail:

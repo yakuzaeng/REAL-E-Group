@@ -16,9 +16,11 @@ export async function getNews(): Promise<NewsEntry[]> {
   return entries.sort((a, b) => byDateDesc(a.data.date, b.data.date));
 }
 
+/** 実績は order（小さい順）→ 日付の新しい順に並べます */
 export async function getWorks(brand?: Exclude<BrandId, 'real-note'>): Promise<WorkEntry[]> {
   const entries = await getCollection('works', ({ data }) => !data.draft && (!brand || data.brand === brand));
-  return entries.sort((a, b) => byDateDesc(a.data.date, b.data.date));
+  const order = (entry: WorkEntry) => entry.data.order ?? Number.POSITIVE_INFINITY;
+  return entries.sort((a, b) => order(a) - order(b) || byDateDesc(a.data.date, b.data.date));
 }
 
 export async function getArticles(): Promise<ArticleEntry[]> {

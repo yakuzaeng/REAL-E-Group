@@ -2,6 +2,7 @@
 title: 北摂二輪興業｜技術と走りの調和
 brand: real-graphy
 kind: film
+order: 1
 summary: REAL GRAPHY が制作した、北摂二輪興業の映像作品です。
 thumbnail:
   src: /images/visual/real-graphy-JebfUu7P8xU.webp
