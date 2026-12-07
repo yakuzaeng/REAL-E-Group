@@ -70,7 +70,7 @@ main:focus {
 
 .hero__en {
   margin-top: var(--space-5);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: var(--fs-sm);
   letter-spacing: 0.12em;
   color: var(--color-text-muted);
