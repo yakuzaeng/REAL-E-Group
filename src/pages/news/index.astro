@@ -5,10 +5,10 @@ import EmptyState from '@/components/common/EmptyState.astro';
 import NewsList from '@/components/brands/NewsList.astro';
 import { newsCategories } from '@/config/brands';
 import { site } from '@/config/site';
-import { getNews } from '@/lib/content';
+import { getNewsFeed } from '@/lib/content';
 
 const breadcrumbs = [{ label: 'NEWS' }];
-const news = await getNews();
+const news = await getNewsFeed();
 ---
 
 <BaseLayout title="お知らせ" description={`${site.name}からのお知らせ。事業に関するお知らせ、Webサイトの更新情報、活動報告などを掲載します。`} breadcrumbs={breadcrumbs}>

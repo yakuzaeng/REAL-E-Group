@@ -37,6 +37,13 @@ const style = [
       <a href={href}>{brand.name}</a>
     </Heading>
     <p class="brand-card__division-ja">{brand.division.ja}</p>
+    {
+      brand.notice && (
+        <p class="brand-card__notice">
+          <span class="tag tag--ja">{brand.notice.label}</span>
+        </p>
+      )
+    }
     <p class="brand-card__excerpt">{brand.excerpt}</p>
   </div>
   <p class="brand-card__more" aria-hidden="true">

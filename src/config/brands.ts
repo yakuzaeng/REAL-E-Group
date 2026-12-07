@@ -65,6 +65,11 @@ export interface Brand {
   services: readonly BrandService[];
   /** 業務領域の説明文（確定した作業範囲）。未確定の場合は null */
   scopeStatement: string | null;
+  /**
+   * 受付状況のお知らせ（募集の休止など）。null の場合は表示しません。
+   * label：カードなどに出す短い表示、message：ページに出す文章、since：開始日（YYYY-MM-DD）
+   */
+  notice: { label: string; message: string; since: string | null } | null;
   /** 対応地域。未設定・該当なしは空配列 */
   areas: readonly string[];
   logo: BrandLogo;
@@ -103,6 +108,11 @@ export const brands: readonly Brand[] = [
     ],
     scopeStatement:
       'エンジン、動力伝達装置、制動装置および走行装置の点検をはじめ、エンジンオイル等の消耗品交換、駆動系部品の交換、外装・操縦系部品のカスタマイズ、電装品の取付、事故後の損傷部品の交換などの作業、各種アクセサリーや車載映像記録装置の装着を事業領域とし、車両の実用性、利便性および機能性の向上を目指します。',
+    notice: {
+      label: '募集休止中',
+      message: '北摂二輪興業は、2025年8月26日をもって、一時的に募集を休止しています。',
+      since: '2025-08-26',
+    },
     areas: ['兵庫県南部', '大阪府北部'],
     logo: {
       src: '/images/brands/hokusetsu-logo.webp',
@@ -154,6 +164,7 @@ export const brands: readonly Brand[] = [
       { title: '映像コンテンツ制作', en: 'Content Production' },
     ],
     scopeStatement: null,
+    notice: null,
     areas: [],
     logo: {
       src: '/images/brands/real-graphy-logo.webp',
@@ -202,17 +213,18 @@ export const brands: readonly Brand[] = [
     division: { en: 'RESEARCH & MEDIA', ja: 'メディア事業' },
     catchcopy: null,
     summary:
-      'メディアプラットフォーム「note」を中心に、事業の市場調査や考察、裏社会および組織論に関する論考などの記事執筆および情報発信を行います。',
-    excerpt: 'noteを中心に、市場調査や事業考察、裏社会・組織論に関する論考などの記事執筆と情報発信を行います。',
+      'メディアプラットフォーム「note」を中心に、事業の市場調査や考察、裏社会および組織論に関する記事の執筆および情報発信を行います。',
+    excerpt: 'noteを中心に、市場調査や考察、裏社会・組織論に関する記事の執筆と情報発信を行います。',
     services: [
       { title: '市場調査', en: 'Market Research' },
       { title: '事業・ビジネスに関する考察', en: 'Business Analysis' },
-      { title: '裏社会に関する論考', en: 'Underworld Studies' },
+      { title: '裏社会に関する考察', en: 'Underworld Studies' },
       { title: '組織論', en: 'Organization Theory' },
       { title: '記事執筆', en: 'Writing' },
       { title: '情報発信', en: 'Publishing' },
     ],
     scopeStatement: null,
+    notice: null,
     areas: [],
     logo: {
       // キャラクターイラストおよび「note」の文字を含む提供画像。使用許可を確認済み（2026年11月）。クレジット表記は不要。
@@ -249,7 +261,7 @@ export const brands: readonly Brand[] = [
     seo: {
       title: 'REAL note — メディア事業',
       description:
-        'REAL noteは、メディアプラットフォーム「note」を中心に、市場調査や事業考察、裏社会および組織論に関する論考などの記事執筆と情報発信を行うメディア事業です。',
+        'REAL noteは、メディアプラットフォーム「note」を中心に、事業の市場調査や考察、裏社会および組織論に関する記事の執筆と情報発信を行うメディア事業です。',
       ogImage: '/og/og-real-note.png',
     },
   },
@@ -278,7 +290,7 @@ export const articleCategories = [
   {
     id: 'underworld-studies',
     en: 'UNDERWORLD STUDIES',
-    ja: '裏社会に関する論考',
+    ja: '裏社会に関する考察',
     description:
       '裏社会を、社会構造・組織・歴史の観点から調査・考察します。犯罪や特定の組織を肯定・美化するものではありません。',
   },
@@ -329,6 +341,7 @@ export const newsCategories = [
   { id: 'activity', ja: '活動報告', en: 'ACTIVITY' },
   { id: 'service', ja: '新規サービス案内', en: 'SERVICE' },
   { id: 'article', ja: '記事公開情報', en: 'ARTICLE' },
+  { id: 'video', ja: '映像公開情報', en: 'VIDEO' },
 ] as const;
 
 export type NewsCategoryId = (typeof newsCategories)[number]['id'];
@@ -337,5 +350,5 @@ export type NewsCategoryId = (typeof newsCategories)[number]['id'];
 export const worksCategories = [
   { id: 'hokusetsu', brand: 'hokusetsu', ja: '施工事例', en: 'CASE STUDIES' },
   { id: 'real-graphy', brand: 'real-graphy', ja: '映像作品・制作実績', en: 'FILMS & PRODUCTIONS' },
-  { id: 'real-note', brand: 'real-note', ja: '記事・論考', en: 'ARTICLES' },
+  { id: 'real-note', brand: 'real-note', ja: '記事', en: 'ARTICLES' },
 ] as const satisfies readonly { id: string; brand: BrandId; ja: string; en: string }[];

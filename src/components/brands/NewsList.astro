@@ -1,12 +1,17 @@
 ---
-import { newsCategories } from '@/config/brands';
-import type { NewsEntry } from '@/lib/content';
+/**
+ * お知らせ一覧
+ * 手動のお知らせに加え、note の記事・動画の公開は「〇〇が更新されました。」として自動で掲載されます
+ * （src/lib/content.ts の getNewsFeed）。
+ */
+import { getBrand, newsCategories } from '@/config/brands';
+import type { NewsItem } from '@/lib/content';
 import { withBase } from '@/lib/url';
 import FormattedDate from '../common/FormattedDate.astro';
 import Icon from '../common/Icon.astro';
 
 interface Props {
-  entries: readonly NewsEntry[];
+  entries: readonly NewsItem[];
   headingLevel?: 2 | 3;
 }
 
@@ -15,24 +20,45 @@ const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const categoryLabel = (id: string) => newsCategories.find((c) => c.id === id)?.ja ?? id;
 ---
 
-<ul class="entry-list">
+<ul class="entry-list news-list">
   {
-    entries.map((entry) => (
+    entries.map((item) => (
       <li class="entry">
         <p class="entry__meta">
-          <FormattedDate date={entry.data.date} />
-          <span class="tag tag--ja">{categoryLabel(entry.data.category)}</span>
+          <FormattedDate date={item.date} />
+          <span class="tag tag--ja">{categoryLabel(item.category)}</span>
+          {item.brand && <span class="tag tag--ja">{getBrand(item.brand).name}</span>}
         </p>
-        <div>
+        <div class="news-list__body">
+          {item.message && <p class="news-list__message">{item.message}</p>}
           <Heading class="entry__title">
-            <a href={withBase(`/news/${entry.id}/`)}>{entry.data.title}</a>
+            {item.external ? (
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
+                {item.title}
+                <span class="visually-hidden">（外部サイト・新しいタブで開きます）</span>
+              </a>
+            ) : (
+              <a href={withBase(item.href)}>{item.title}</a>
+            )}
           </Heading>
-          {entry.data.summary && <p class="entry__summary">{entry.data.summary}</p>}
+          {item.summary && <p class="entry__summary">{item.summary}</p>}
         </div>
         <span class="entry__arrow" aria-hidden="true">
-          <Icon name="arrow" />
+          <Icon name={item.external ? 'external' : 'arrow'} />
         </span>
       </li>
     ))
   }
 </ul>
+
+<style>
+  .news-list__body {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .news-list__message {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
+</style>

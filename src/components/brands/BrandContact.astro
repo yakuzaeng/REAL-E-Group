@@ -19,7 +19,7 @@ const category = getContactCategory(brand.contactCategory);
 <section class="section section--rule brand-contact" aria-labelledby={`${brand.id}-contact`}>
   <div class="container">
     <SectionHeading number={number} label="Contact" title="お問い合わせ" id={`${brand.id}-contact`}>
-      <p>{brand.name}へのご相談・ご依頼は、メールにて承っております。</p>
+      <p>{brand.notice ? brand.notice.message : `${brand.name}へのご相談・ご依頼は、メールにて承っております。`}</p>
     </SectionHeading>
     <div class="brand-contact__body">
       <a class="btn btn--solid brand-contact__btn" href={mailtoForCategory(category.id)}>

@@ -35,7 +35,7 @@ REAL-E Group は、二輪車整備、映像制作、調査・考察および情�
 | --- | --- | --- |
 | 北摂二輪興業 | MOTORCYCLE ENGINEERING | 兵庫県南部、大阪府北部を拠点とし、原動機付自転車を含む自動二輪車の整備および改造をはじめ、部品の加工・交換・取付等の業務を手掛けるほか、各種電装品・車載映像記録装置の装着を行います。 |
 | REAL GRAPHY | VISUAL PRODUCTION | 自然風景や各地の名所を収めた映像を制作します。ご依頼に合わせてご要望や用途に合わせた企画撮影から映像編集まで行います。 |
-| REAL note | RESEARCH & MEDIA | メディアプラットフォーム「note」を中心に、事業の市場調査や考察、裏社会および組織論に関する論考などの記事執筆および情報発信を行います。 |
+| REAL note | RESEARCH & MEDIA | メディアプラットフォーム「note」を中心に、事業の市場調査や考察、裏社会および組織論に関する記事の執筆および情報発信を行います。 |
 
 具体的な作業範囲、資格、認証および許認可は確認後に掲載します。
 
@@ -70,7 +70,7 @@ Node.js **22.23.4 以上**（推奨：24 LTS。`.nvmrc` 参照）と npm が必�
 | `/business/real-graphy/` | REAL GRAPHY | `src/pages/business/real-graphy.astro` |
 | `/business/real-note/` | REAL note | `src/pages/business/real-note.astro` |
 | `/about/` | 事業者概要 | `src/pages/about.astro` |
-| `/works/` | 実績・活動 | `src/pages/works/index.astro` |
+| `/works/` | 活動実績 | `src/pages/works/index.astro` |
 | `/works/<id>/` | 実績の詳細（登録時のみ生成） | `src/pages/works/[id].astro` |
 | `/news/` | お知らせ | `src/pages/news/index.astro` |
 | `/news/<id>/` | お知らせの詳細（登録時のみ生成） | `src/pages/news/[id].astro` |
@@ -194,6 +194,12 @@ npm run dev     # 開発サーバー
 ブランド名、事業区分、事業内容、業務領域、対応地域、ロゴ、ブランドカラー、キャッチコピー、SEO 情報、REAL note の記事カテゴリー、お知らせのカテゴリーを管理します。カード・ナビゲーション・フッター・各ページはすべてこの設定を参照します。
 
 ### お知らせ：`src/content/news/`
+
+**note の記事と REAL GRAPHY の動画は、お知らせに自動で掲載されます**（登録は不要です）。
+- note の記事：note で公開した日付・記事タイトル・「REAL note」と「REAL noteが更新されました。」
+- 動画のある実績：`date`（なければ `listedOn`＝本サイトに掲載した日）・作品タイトル・事業名と「REAL GRAPHYが更新されました。」
+- 仕組みは `src/lib/content.ts` の `getNewsFeed()` です。下記の手動のお知らせと合わせて日付の新しい順に並びます。
+
 
 `_template.md` をコピーして `2026-12-01-xxxx.md` のような名前で保存し、フロントマターを記入します。`draft: true` のままではビルドに含まれません。カテゴリーは `business`（事業関連）/ `website`（Webサイト更新）/ `activity`（活動報告）/ `service`（新規サービス）/ `article`（記事公開）です。
 

@@ -25,7 +25,7 @@ export const mainNav: readonly NavItem[] = [
     })),
   },
   { href: '/about/', label: 'ABOUT', ja: '事業者概要' },
-  { href: '/works/', label: 'WORKS', ja: '実績・活動' },
+  { href: '/works/', label: 'WORKS', ja: '活動実績' },
   { href: '/news/', label: 'NEWS', ja: 'お知らせ' },
   { href: '/contact/', label: 'CONTACT', ja: 'お問い合わせ' },
 ];
