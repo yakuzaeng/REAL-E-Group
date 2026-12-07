@@ -151,47 +151,13 @@
   }
 }
 
-/* ギャラリー（動画は1本なら全幅、2本以上はデスクトップで2列） */
-.rg-gallery {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-7) var(--gutter);
-  margin-bottom: var(--space-7);
-}
-
-@media (min-width: 64rem) {
-  .rg-gallery:not(.rg-gallery--single) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.rg-film {
-  margin: 0;
-}
-
-.rg-film__caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2) var(--space-5);
-  padding-top: var(--space-4);
-  border-bottom: var(--hairline) solid var(--color-border);
-  padding-bottom: var(--space-3);
-}
-
-.rg-film__title {
-  font-size: var(--fs-lg);
-  font-weight: 500;
-  margin-right: auto;
-}
-
 .rg-channel {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3) var(--space-5);
-  margin-top: var(--space-6);
+  margin-top: var(--space-8);
 }
 
 /* 流れ（デスクトップでは3列×2段） */
