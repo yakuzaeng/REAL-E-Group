@@ -1,0 +1,53 @@
+---
+/**
+ * 映像作品の一覧（REAL GRAPHY ページ・WORKS で共通）
+ * - 動画（YouTube / Vimeo）のある作品は、その場で再生できるプレーヤーで表示
+ *   （1本なら全幅、2本以上はデスクトップで2列）
+ * - 動画のない作品はカードで表示
+ * プレーヤーは再生ボタンを押すまで外部サービスに接続しません（VideoEmbed）。
+ */
+import type { WorkEntry } from '@/lib/content';
+import { withBase } from '@/lib/url';
+import VideoEmbed from './VideoEmbed.astro';
+import WorksList from './WorksList.astro';
+import FormattedDate from '../common/FormattedDate.astro';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  entries: readonly WorkEntry[];
+  /** 種別（映像作品・制作実績）を表示する */
+  showKind?: boolean;
+}
+
+const { entries, showKind = false } = Astro.props;
+const videoWorks = entries.filter((w) => w.data.video);
+const otherWorks = entries.filter((w) => !w.data.video);
+const kindLabel = { case: '施工事例', film: '映像作品', production: '制作実績' } as const;
+---
+
+{
+  videoWorks.length > 0 && (
+    <div class:list={['film-gallery', { 'film-gallery--single': videoWorks.length === 1 }]}>
+      {videoWorks.map((work) => (
+        <figure class="film">
+          <VideoEmbed
+            provider={work.data.video!.provider}
+            id={work.data.video!.id}
+            title={work.data.video!.title ?? work.data.title}
+            poster={work.data.thumbnail}
+          />
+          <figcaption class="film__caption">
+            <span class="film__title">{work.data.title}</span>
+            {showKind && <span class="tag tag--ja">{kindLabel[work.data.kind]}</span>}
+            {work.data.date && <FormattedDate date={work.data.date} />}
+            <a class="arrow-link" href={withBase(`/works/${work.id}/`)}>
+              <span>作品の詳細</span>
+              <Icon name="arrow" />
+            </a>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
+{otherWorks.length > 0 && <WorksList entries={otherWorks} cinematic />}

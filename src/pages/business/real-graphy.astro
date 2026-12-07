@@ -4,23 +4,17 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import BrandHero from '@/components/brands/BrandHero.astro';
 import BrandContact from '@/components/brands/BrandContact.astro';
 import WorksList from '@/components/brands/WorksList.astro';
-import VideoEmbed from '@/components/brands/VideoEmbed.astro';
+import FilmGallery from '@/components/brands/FilmGallery.astro';
 import SectionHeading from '@/components/common/SectionHeading.astro';
 import EmptyState from '@/components/common/EmptyState.astro';
 import ExternalLink from '@/components/common/ExternalLink.astro';
-import FormattedDate from '@/components/common/FormattedDate.astro';
-import Icon from '@/components/common/Icon.astro';
 import { getBrand } from '@/config/brands';
 import { getWorks } from '@/lib/content';
-import { withBase } from '@/lib/url';
 
 const brand = getBrand('real-graphy');
 const works = await getWorks('real-graphy');
 const films = works.filter((w) => w.data.kind === 'film');
 const productions = works.filter((w) => w.data.kind === 'production');
-// 動画のある作品はギャラリーで再生できるように、動画のない作品はカードで表示
-const videoFilms = films.filter((w) => w.data.video);
-const otherFilms = films.filter((w) => !w.data.video);
 const youtube = brand.links.find((link) => link.label === 'YouTube' && link.url);
 const breadcrumbs = [{ label: 'BUSINESS', href: '/business/' }, { label: brand.name }];
 
@@ -131,31 +125,7 @@ const flow = [
   <section class="section" aria-labelledby="rg-gallery" id="gallery">
     <div class="container">
       <SectionHeading number="04" label="Gallery" title="映像作品ギャラリー" id="rg-gallery" />
-      {
-        videoFilms.length > 0 && (
-          <div class:list={['rg-gallery', { 'rg-gallery--single': videoFilms.length === 1 }]}>
-            {videoFilms.map((film) => (
-              <figure class="rg-film">
-                <VideoEmbed
-                  provider={film.data.video!.provider}
-                  id={film.data.video!.id}
-                  title={film.data.video!.title ?? film.data.title}
-                  poster={film.data.thumbnail}
-                />
-                <figcaption class="rg-film__caption">
-                  <span class="rg-film__title">{film.data.title}</span>
-                  {film.data.date && <FormattedDate date={film.data.date} />}
-                  <a class="arrow-link" href={withBase(`/works/${film.id}/`)}>
-                    <span>作品の詳細</span>
-                    <Icon name="arrow" />
-                  </a>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        )
-      }
-      {otherFilms.length > 0 && <WorksList entries={otherFilms} cinematic />}
+      <FilmGallery entries={films} />
       {films.length === 0 && <EmptyState>現在、公開している映像作品はありません。</EmptyState>}
       {
         youtube?.url && (

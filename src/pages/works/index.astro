@@ -4,6 +4,7 @@ import PageHeader from '@/components/common/PageHeader.astro';
 import EmptyState from '@/components/common/EmptyState.astro';
 import ExternalLink from '@/components/common/ExternalLink.astro';
 import WorksList from '@/components/brands/WorksList.astro';
+import FilmGallery from '@/components/brands/FilmGallery.astro';
 import ArticleList from '@/components/brands/ArticleList.astro';
 import { brands, worksCategories } from '@/config/brands';
 import { site } from '@/config/site';
@@ -90,7 +91,11 @@ const total = works.length + articles.length;
                 </EmptyState>
               )
             ) : group.works.length > 0 ? (
-              <WorksList entries={group.works} cinematic={group.brand.id === 'real-graphy'} />
+              group.brand.id === 'real-graphy' ? (
+                <FilmGallery entries={group.works} showKind />
+              ) : (
+                <WorksList entries={group.works} />
+              )
             ) : (
               <EmptyState>現在、掲載している{group.ja}はありません。</EmptyState>
             )}

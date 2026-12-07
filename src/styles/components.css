@@ -1090,3 +1090,40 @@ main:focus {
     margin-left: calc((100% - 11 * var(--gutter)) / 12 * 3 + 3 * var(--gutter));
   }
 }
+
+/* ---- Film gallery（映像作品：REAL GRAPHY ページ・WORKS 共通） ---------- */
+.film-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7) var(--gutter);
+}
+
+@media (min-width: 64rem) {
+  .film-gallery:not(.film-gallery--single) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.film-gallery + .works-grid {
+  margin-top: var(--space-7);
+}
+
+.film {
+  margin: 0;
+}
+
+.film__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--hairline) solid var(--color-border);
+}
+
+.film__title {
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  margin-right: auto;
+}
