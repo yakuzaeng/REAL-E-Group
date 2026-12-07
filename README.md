@@ -48,7 +48,7 @@ REAL-E Group は、二輪車整備、映像制作、調査・考察および情�
 | フレームワーク | [Astro](https://astro.build/) 7（静的サイト生成） |
 | 言語 | TypeScript（strict） / HTML / CSS |
 | コンテンツ管理 | TypeScript 設定ファイル（`src/config/`） / Markdown（Content Collections） |
-| フォント | IBM Plex Sans / Mono / Serif（欧文のみ・セルフホスト）＋各 OS の和文標準フォント |
+| フォント | 首相官邸サイト（日本語版・英語版）に準拠：本文 Noto Sans JP・見出し Noto Serif JP、英語は Noto Sans・Noto Serif（セルフホスト。`src/styles/fonts.css`） |
 | JavaScript | 最小限（テーマ切り替え・実績の絞り込み・アドレスのコピー・動画の読み込み）。いずれも JS 無効でも閲覧可能 |
 | 外部ライブラリ | Astro、@astrojs/sitemap、@fontsource のみ（UI フレームワーク・CSS フレームワークなし） |
 | バージョン管理 | Git / GitHub |
@@ -262,7 +262,8 @@ REAL note のロゴ画像には、キャラクターイラストと「note」の
 - **ブランド別テーマ**：`brands.ts` の `theme` が CSS 変数（`--brand-accent` 等）として各ページに注入されます。文字に使うアクセント色は、ダーク／ライト各テーマで WCAG AA（4.5:1）を満たす値を別に定義しています（例：北摂の Gold はライトモードの文字では `#7D5A0C`）。
   - 北摂二輪興業：黒と金。図面のような方眼、スペックシート風の情報表示。
   - REAL GRAPHY：シネマスコープ比率（2.39:1）のフレーム。マゼンタ→アンバーのグラデーションは細い線に限定。
-  - REAL note：他の2事業と同じ構成（ロゴの背景色に合わせた白の帯・サイト共通の背景色・ゴシック体の見出し）で、ミュートピンクを差し色に使用。
+  - REAL note：他の2事業と同じ構成（ロゴの背景色に合わせた白の帯・サイト共通の背景色と書体）で、ミュートピンクを差し色に使用。
+- **書体**：首相官邸サイト（日本語版・英語版）に準拠しています。本文は Noto Sans JP（英語は Noto Sans）、見出しは Noto Serif JP（英語は Noto Serif）です。フォントはサイト内から配信し（外部サービスに接続しない）、表示を妨げないよう後から読み込みます。日本語フォントは文字種ごとに分割されており、ページで使われる文字の分だけ読み込まれます。
 - **テーマ**：初期はダーク。切り替えはブラウザの localStorage に保存（外部送信なし）。
 - **動き**：読み込み時の控えめなフェードのみ。`prefers-reduced-motion` で無効化されます。
 - 色・文字・余白は `src/styles/tokens.css` で一元管理しています。

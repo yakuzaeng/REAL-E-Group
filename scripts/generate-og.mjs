@@ -32,26 +32,33 @@ try {
 }
 
 const file = (p) => pathToFileURL(path.join(root, p)).href;
-const font = (pkg, name) => file(`node_modules/@fontsource/${pkg}/files/${name}`);
+const fontCss = (pkg, name) => file(`node_modules/@fontsource/${pkg}/${name}.css`);
 
-const fontFaces = `
-@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; src: url(${font('ibm-plex-sans', 'ibm-plex-sans-latin-400-normal.woff2')}); }
-@font-face { font-family: 'IBM Plex Sans'; font-weight: 500; src: url(${font('ibm-plex-sans', 'ibm-plex-sans-latin-500-normal.woff2')}); }
-@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; src: url(${font('ibm-plex-sans', 'ibm-plex-sans-latin-600-normal.woff2')}); }
-@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; src: url(${font('ibm-plex-mono', 'ibm-plex-mono-latin-500-normal.woff2')}); }
-@font-face { font-family: 'IBM Plex Serif'; font-weight: 400; src: url(${font('ibm-plex-serif', 'ibm-plex-serif-latin-400-normal.woff2')}); }
-`;
+// サイトと同じ書体（首相官邸サイトに準拠）：本文 Noto Sans JP、見出し Noto Serif JP、英字ラベル Noto Sans
+const fontFaces = [
+  fontCss('noto-sans-jp', '400'),
+  fontCss('noto-sans-jp', '700'),
+  fontCss('noto-serif-jp', '700'),
+  fontCss('noto-sans', 'latin-400'),
+  fontCss('noto-sans', 'latin-700'),
+  fontCss('noto-serif', 'latin-500'),
+]
+  .map((href) => `@import url("${href}");`)
+  .join('\n');
 
-const sans = `'IBM Plex Sans', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Noto Sans CJK JP', 'IPAGothic', sans-serif`;
-const mono = `'IBM Plex Mono', monospace`;
-const serif = `'IBM Plex Serif', 'Hiragino Mincho ProN', 'Noto Serif JP', serif`;
+const sans = `'Noto Sans JP', sans-serif`;
+const label = `'Noto Sans', 'Noto Sans JP', sans-serif`;
+const serif = `'Noto Serif JP', serif`;
+const serifEn = `'Noto Serif', 'Noto Serif JP', serif`;
 
 const base = (bg, fg, body, extraCss = '') => `<!doctype html><html lang="ja"><head><meta charset="utf-8"><style>
 ${fontFaces}
 * { margin: 0; box-sizing: border-box; }
 html, body { width: 1200px; height: 630px; }
 body { background: ${bg}; color: ${fg}; font-family: ${sans}; -webkit-font-smoothing: antialiased; position: relative; overflow: hidden; }
-.label { font-family: ${mono}; font-size: 18px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+.label { font-family: ${label}; font-size: 18px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; }
+.title { font-family: ${serif}; font-weight: 700; }
+.title-en { font-family: ${serifEn}; font-weight: 500; }
 .wrap { position: absolute; inset: 0; display: grid; grid-template-columns: 470px 1fr; align-items: center; gap: 56px; padding: 0 80px 0 64px; }
 .logo { width: 470px; height: 470px; }
 .logo img { width: 100%; height: 100%; display: block; }
@@ -68,8 +75,8 @@ const pages = [
       `<div class="wrap">
         <div class="logo"><img src="${file('public/images/brands/real-e-group-logo.webp')}" alt=""></div>
         <div>
-          <p style="font-size:40px;font-weight:600;letter-spacing:.04em">REAL-E Group</p>
-          <p style="margin-top:28px;font-size:68px;font-weight:600;line-height:1.2;letter-spacing:.04em">創造する力と<br>職人の哲学</p>
+          <p class="title-en" style="font-size:40px;letter-spacing:.02em">REAL-E Group</p>
+          <p class="title" style="margin-top:28px;font-size:68px;line-height:1.25;letter-spacing:.04em">創造する力と<br>職人の哲学</p>
         </div>
       </div>
       <div class="foot label" style="color:#71717a;font-size:15px"><span>Motorcycle Engineering</span><span>Visual Production</span><span>Research &amp; Media</span></div>`,
@@ -84,7 +91,7 @@ const pages = [
         <div class="logo"><img src="${file('public/images/brands/hokusetsu-logo.webp')}" alt=""></div>
         <div>
           <p class="label" style="color:#E1AA29">01 — Motorcycle Engineering</p>
-          <p style="margin-top:24px;font-size:80px;font-weight:600;letter-spacing:.04em;line-height:1.15">北摂二輪興業</p>
+          <p class="title" style="margin-top:24px;font-size:80px;letter-spacing:.04em;line-height:1.2">北摂二輪興業</p>
           <p style="margin-top:20px;font-size:30px;color:#a1a1aa">二輪車整備事業</p>
         </div>
       </div>
@@ -101,7 +108,7 @@ const pages = [
         <div class="logo"><img src="${file('public/images/brands/real-graphy-logo.webp')}" alt=""></div>
         <div>
           <p class="label" style="color:#a1a1aa">02 — Visual Production</p>
-          <p style="margin-top:24px;font-size:58px;font-weight:400;letter-spacing:.08em;line-height:1.15;white-space:nowrap">REAL GRAPHY</p>
+          <p class="title" style="margin-top:24px;font-size:58px;letter-spacing:.08em;line-height:1.2;white-space:nowrap">REAL GRAPHY</p>
           <p style="margin-top:20px;font-size:30px;color:#a1a1aa">映像制作事業</p>
           <p class="label" style="margin-top:28px;letter-spacing:.3em;font-size:16px">Capturing your real memories</p>
         </div>
@@ -118,7 +125,7 @@ const pages = [
         <div class="logo"><img src="${file('public/images/brands/real-note-logo.webp')}" alt=""></div>
         <div>
           <p class="label" style="color:#9C4651">03 — Research &amp; Media</p>
-          <p style="margin-top:24px;font-size:80px;font-weight:600;letter-spacing:.02em;line-height:1.15">REAL note</p>
+          <p class="title" style="margin-top:24px;font-size:80px;letter-spacing:.02em;line-height:1.2">REAL note</p>
           <p style="margin-top:20px;font-size:30px;color:#5c5c60">メディア事業</p>
         </div>
       </div>

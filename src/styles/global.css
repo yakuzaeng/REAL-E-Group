@@ -32,6 +32,7 @@ body {
   line-height: var(--lh-body);
   font-feature-settings: 'palt' 0;
   font-kerning: normal;
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -83,7 +84,8 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-weight: 700;
   line-height: var(--lh-snug);
   text-wrap: balance;
   word-break: auto-phrase;
@@ -91,6 +93,24 @@ h4 {
 
 p {
   text-wrap: pretty;
+}
+
+/* 英語のテキスト：本文は Noto Sans、見出しは Noto Serif */
+[lang='en'] {
+  font-family: var(--font-sans-en);
+}
+
+/* 見出し内の英語（UI ラベル .label は本文用書体のまま） */
+:is(h1, h2, h3, h4)[lang='en']:not(.label),
+:is(h1, h2, h3, h4) [lang='en']:not(.label) {
+  font-family: var(--font-serif-en);
+  font-weight: 500;
+}
+
+/* 等幅数字（番号・日付） */
+.num,
+time {
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection {
@@ -179,7 +199,7 @@ p {
 
 /* ---- Typography ---------------------------------------------------------- */
 .label {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: var(--fs-xs);
   font-weight: 500;
   line-height: 1.5;
@@ -189,7 +209,7 @@ p {
 }
 
 .num {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
 }
@@ -215,7 +235,7 @@ p {
 }
 
 .mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
 }
 
 .title-xl {
@@ -651,7 +671,7 @@ p {
   gap: var(--space-2);
   padding: 0.2em 0.6em;
   border: var(--hairline) solid var(--color-border-strong);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: var(--fs-2xs);
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -830,7 +850,7 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: var(--fs-2xs);
   letter-spacing: 0.1em;
   text-transform: uppercase;

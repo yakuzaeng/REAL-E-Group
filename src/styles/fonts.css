@@ -1,0 +1,14 @@
+/* ==========================================================================
+   Web フォント（首相官邸サイト 日本語版・英語版に準拠）
+   - 本文：Noto Sans JP（400 / 700）、英語：Noto Sans（400 / 700）
+   - 見出し：Noto Serif JP（700）、英語：Noto Serif（500）
+   セルフホスト（@fontsource）。日本語フォントは文字種ごとに分割されており、
+   ページで使われる文字を含むファイルだけが読み込まれます。
+   この CSS は表示を妨げないよう、BaseLayout で後から読み込みます。
+   ========================================================================== */
+@import '@fontsource/noto-sans-jp/400.css';
+@import '@fontsource/noto-sans-jp/700.css';
+@import '@fontsource/noto-serif-jp/700.css';
+@import '@fontsource/noto-sans/latin-400.css';
+@import '@fontsource/noto-sans/latin-700.css';
+@import '@fontsource/noto-serif/latin-500.css';

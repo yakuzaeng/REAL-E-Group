@@ -11,6 +11,21 @@ import { resolveDeployment, site as siteConfig } from './src/config/site.ts';
  */
 const { siteUrl, basePath } = resolveDeployment(process.env);
 
+/**
+ * @font-face の src から古い WOFF 形式を除き、WOFF2 だけを参照する PostCSS プラグイン。
+ * WOFF2 は現在のすべての主要ブラウザが対応しており、CSS の容量と出力ファイル数を半分にできます。
+ * @type {import('postcss').Plugin}
+ */
+const woff2Only = {
+  postcssPlugin: 'woff2-only',
+  Declaration: {
+    src(decl) {
+      if (decl.parent?.type !== 'atrule' || decl.parent.name !== 'font-face') return;
+      decl.value = decl.value.replace(/,\s*url\([^)]*\.woff\)\s*format\((['"])woff\1\)/g, '');
+    },
+  },
+};
+
 export default defineConfig({
   site: siteUrl,
   base: basePath,
@@ -20,6 +35,11 @@ export default defineConfig({
   },
   compressHTML: true,
   devToolbar: { enabled: false },
+  vite: {
+    css: {
+      postcss: { plugins: [woff2Only] },
+    },
+  },
   integrations: [
     sitemap({
       filter: (page) => siteConfig.seo.indexable && !/\/404\/?$/.test(page),

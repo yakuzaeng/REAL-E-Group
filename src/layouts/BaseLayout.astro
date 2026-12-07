@@ -4,19 +4,11 @@
  * - 初期テーマはダーク。保存済みのテーマは描画前に適用します（ちらつき防止）
  * - brand を指定すると、そのブランドの配色を CSS 変数として <main> に注入します
  */
-import '@fontsource/ibm-plex-sans/latin-400.css';
-import '@fontsource/ibm-plex-sans/latin-500.css';
-import '@fontsource/ibm-plex-sans/latin-600.css';
-import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/ibm-plex-mono/latin-500.css';
-// 欧文セリフ体（REAL note 用）。@font-face はページ内で使用された場合のみ読み込まれます
-import '@fontsource/ibm-plex-serif/latin-400.css';
-import '@fontsource/ibm-plex-serif/latin-600.css';
 import '@/styles/global.css';
 import '@/styles/components.css';
+// Web フォント（首相官邸サイトに準拠）。表示を妨げないよう別ファイルで後から読み込む
+import fontsCss from '@/styles/fonts.css?url';
 
-import plexSans400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
-import plexMono500 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2?url';
 
 import { site } from '@/config/site';
 import { getBrand, type BrandId } from '@/config/brands';
@@ -83,8 +75,9 @@ const breadcrumbLd =
         }
       })();
     </script>
-    <link rel="preload" href={plexSans400} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={plexMono500} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontsCss} as="style" />
+    <link rel="stylesheet" href={fontsCss} media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href={fontsCss} /></noscript>
     <Seo {...seo} jsonLd={[...jsonLd, ...breadcrumbLd]} />
     <meta name="generator" content={Astro.generator} />
     <meta name="author" content={site.name} />
