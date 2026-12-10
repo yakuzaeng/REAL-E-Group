@@ -3,7 +3,6 @@ import '@/styles/brands/real-graphy.css';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BrandHero from '@/components/brands/BrandHero.astro';
 import BrandContact from '@/components/brands/BrandContact.astro';
-import WorksList from '@/components/brands/WorksList.astro';
 import FilmGallery from '@/components/brands/FilmGallery.astro';
 import SectionHeading from '@/components/common/SectionHeading.astro';
 import EmptyState from '@/components/common/EmptyState.astro';
@@ -146,7 +145,7 @@ const flow = [
       <SectionHeading number="05" label="Productions" title="制作実績" id="rg-productions" />
       {
         productions.length > 0 ? (
-          <WorksList entries={productions} />
+          <FilmGallery entries={productions} />
         ) : (
           <EmptyState>現在、掲載している制作実績はありません。</EmptyState>
         )
