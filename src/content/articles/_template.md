@@ -5,7 +5,7 @@
 title: 記事タイトル
 summary: 記事の概要（任意）
 publishedAt: 2026-01-01
-# market-research / business-analysis / underworld-studies / organization-theory / column
+# market-research / business-analysis / underworld-studies / organization-theory / column / essay
 category: column
 # サムネイル（任意。権利を確認した画像のみ public/images/media/ に配置）
 # thumbnail:
