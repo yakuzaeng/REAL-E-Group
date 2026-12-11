@@ -77,7 +77,7 @@ const articles = defineCollection({
     title: z.string().min(1),
     summary: z.string().optional(),
     publishedAt: z.coerce.date(),
-    category: z.enum(['market-research', 'business-analysis', 'underworld-studies', 'organization-theory', 'column']),
+    category: z.enum(['market-research', 'business-analysis', 'underworld-studies', 'organization-theory', 'column', 'essay']),
     thumbnail: publicImage.optional(),
     noteUrl: z.url().refine((url) => url.startsWith('https://note.com/'), 'note の記事 URL を指定してください'),
     draft: z.boolean().default(false),

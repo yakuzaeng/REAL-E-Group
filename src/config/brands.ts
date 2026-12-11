@@ -306,6 +306,12 @@ export const articleCategories = [
     ja: 'コラム',
     description: '調査・考察の周辺にあるテーマを、コラムとして綴ります。',
   },
+  {
+    id: 'essay',
+    en: 'ESSAY',
+    ja: 'エッセイ',
+    description: '日々の出来事や体験を、エッセイとして綴ります。',
+  },
 ] as const;
 
 export type ArticleCategoryId = (typeof articleCategories)[number]['id'];
@@ -316,6 +322,10 @@ export type ArticleCategoryId = (typeof articleCategories)[number]['id'];
  * どれにも一致しない場合は column（コラム）です。登録後の記事ファイルは手動で変更できます。
  */
 export const noteCategoryRules: readonly { category: ArticleCategoryId; hashtags: readonly string[] }[] = [
+  {
+    category: 'essay',
+    hashtags: ['エッセイ', 'エッセー', '随筆', 'essay'],
+  },
   {
     category: 'underworld-studies',
     hashtags: ['裏社会', 'ヤクザ', 'やくざ', '暴力団', '半グレ', '任侠', '反社会的勢力', '山口組', '絆會'],
