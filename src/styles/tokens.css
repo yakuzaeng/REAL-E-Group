@@ -1,7 +1,12 @@
 /* ==========================================================================
    Design Tokens — REAL-E Group
-   色・文字・余白・動きの値はここで一元管理します。
-   ブランド固有の色は src/config/brands.ts から CSS 変数として注入されます。
+   値の根拠と使い方は docs/DESIGN.md（デザイン仕様）を参照してください。
+
+   - 色・文字・余白・寸法・動きの値は、このファイルだけで定義します。
+   - コンポーネントでは、ここで定義した変数だけを使います（`npm run check:design` で検査）。
+   - 画面幅に応じて変わる値（余白・見出しの大きさ）も、このファイルで切り替えます。
+     コンポーネント側で画面幅ごとに値を作らないでください。
+   - 事業固有の色は src/config/brands.ts から CSS 変数として注入されます。
    ========================================================================== */
 
 :root {
@@ -13,13 +18,18 @@
   --c-ink-800: #1b1d21; /* Secondary Background */
   --c-ink-700: #24272b; /* Surface */
   --c-ink-600: #34363a; /* Border */
+  --c-zinc-300: #d4d4d8;
   --c-zinc-400: #a1a1aa; /* Secondary Text */
+  --c-zinc-500: #71717a; /* Control border (dark) */
   --c-paper: #f5f4f0; /* Light Background */
   --c-paper-200: #ecebe6;
   --c-paper-300: #d9d7cf;
+  --c-stone-400: #858480; /* Control border (light) */
   --c-stone-600: #5e5d62;
+  --c-film: #080808; /* 映像の背景（テーマで変化しない） */
+  --c-scrim: rgb(0 0 0 / 0.72); /* 映像・画像の上に重ねる面 */
 
-  /* ---- Typography -------------------------------------------------------- */
+  /* ---- Typeface ---------------------------------------------------------- */
   /*
    * 首相官邸サイト（日本語版・英語版）に準拠（2026年12月 管理者決定）
    *   本文：Noto Sans JP（英語は Noto Sans）
@@ -35,55 +45,146 @@
     meiryo, 'Hiragino Kaku Gothic ProN', sans-serif;
   --font-serif: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', 'MS PMincho', serif;
   --font-serif-en: 'Noto Serif', 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', 'MS PMincho', serif;
-  /* 英字ラベル・番号（数字は等幅で表示） */
+  /* 英字ラベル・番号 */
   --font-label: var(--font-sans-en);
-  /* コード表示のみ */
-  --font-mono: ui-monospace, monospace;
 
-  --fs-2xs: 0.6875rem;
-  --fs-xs: 0.75rem;
-  --fs-sm: 0.875rem;
-  --fs-base: 1rem;
-  --fs-md: 1.0625rem;
-  --fs-lg: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem);
-  --fs-xl: clamp(1.4375rem, 1.2rem + 1vw, 2rem);
-  --fs-2xl: clamp(1.75rem, 1.35rem + 1.9vw, 2.875rem);
-  --fs-3xl: clamp(2.125rem, 1.4rem + 3.3vw, 4.25rem);
-  --fs-display: clamp(3rem, 0.9rem + 9vw, 9.25rem);
+  /* ---- Font weight ------------------------------------------------------- */
+  /* 読み込んでいる書体の太さだけを使います（Sans 400/700、Serif JP 700、Serif 500） */
+  --fw-regular: 400;
+  --fw-bold: 700;
+  --fw-heading: 700; /* 和文見出し（Noto Serif JP） */
+  --fw-heading-en: 500; /* 英文見出し（Noto Serif） */
 
-  --lh-tight: 1.12;
-  --lh-snug: 1.45;
-  --lh-body: 1.9;
+  /* ---- Type ramp (Apple HIG の Text Style を基準) ------------------------ */
+  /* 固定サイズ（全画面幅共通） */
+  --fs-xs: 0.75rem; /* 12px  Caption 1：ラベル・タグ・番号（最小サイズ） */
+  --fs-sm: 0.875rem; /* 14px  Footnote / Subheadline：補足・メタ情報 */
+  --fs-base: 1.0625rem; /* 17px  Body：本文 */
+  --fs-lg: 1.25rem; /* 20px  Title 3：小見出し・リード */
+  /* 画面幅で段階的に切り替わるサイズ（下の @media で上書き） */
+  --fs-xl: 1.5rem; /* 24 → 28  Title 2 */
+  --fs-2xl: 1.75rem; /* 28 → 32 → 40 → 48  Title 1：セクション見出し */
+  --fs-3xl: 2rem; /* 32 → 40 → 48 → 64  Large Title：ページ見出し */
+  --fs-display: 3rem; /* 48 → 64 → 96  トップのキャッチコピー */
 
-  --tracking-label: 0.16em;
-  --tracking-wide: 0.06em;
-  --tracking-tight: -0.02em;
+  /* ---- Line height ------------------------------------------------------- */
+  --lh-solid: 1; /* 大きな数字のみ */
+  --lh-tight: 1.25; /* 32px 以上の見出し */
+  --lh-heading: 1.4; /* 20〜28px の見出し */
+  --lh-ui: 1.5; /* ラベル・ボタン・1行の UI テキスト */
+  --lh-body: 1.8; /* 2行以上の文章（和文） */
 
-  /* ---- Space & layout ---------------------------------------------------- */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
-  --space-9: 6rem;
+  /* ---- Letter spacing ---------------------------------------------------- */
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em; /* 和文の短い UI 文字列・数字・キャッチコピー */
+  --tracking-label: 0.12em; /* 英字の大文字ラベル */
+  --tracking-spaced: 0.32em; /* 事業のキャッチコピー（英字） */
 
-  --section-y: clamp(4.5rem, 2.75rem + 6.5vw, 9rem);
-  --gutter: clamp(1rem, 0.4rem + 2.6vw, 3rem);
-  --container: 84rem;
-  --container-narrow: 46rem;
-  --header-h: 4.25rem;
+  --underline-offset: 0.25em;
 
-  --radius: 2px;
-  --hairline: 1px;
+  /* ---- Spacing scale（4px を基本単位とする単一のスケール） ------------- */
+  /* --space-N = N × 4px。これ以外の余白の値は使いません。 */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: 2rem; /* 32px */
+  --space-10: 2.5rem; /* 40px */
+  --space-12: 3rem; /* 48px */
+  --space-16: 4rem; /* 64px */
+  --space-20: 5rem; /* 80px */
+  --space-24: 6rem; /* 96px */
+  --space-32: 8rem; /* 128px */
+
+  /* ---- Layout（画面幅で切り替わる余白。値は上のスケールから選ぶ） ------ */
+  --grid-columns: 4;
+  --page-margin: var(--space-4); /* 画面端の余白 */
+  --gutter: var(--space-4); /* カラム間の余白 */
+  --space-block: var(--space-8); /* セクション内のまとまりの間 */
+  --space-block-lg: var(--space-12); /* 大きなまとまり（ページ見出し・ヒーロー） */
+  --space-section: var(--space-16); /* セクションの上下 */
+
+  /* 12 カラムの4列目の開始位置（左3列を見出し用に空けるレイアウト） */
+  --offset-3: calc((100% - 11 * var(--gutter)) / 12 * 3 + 3 * var(--gutter));
+
+  /* ---- Size ---------------------------------------------------------------- */
+  --container: 84rem; /* 本文領域の最大幅 1344px */
+  --measure: 42rem; /* 文章の最大幅 672px（本文で 1 行 約 40 字） */
+  --container-media: 64rem; /* 詳細ページの映像の最大幅 */
+  --header-h: 4rem; /* 64px */
+  --size-target: 2.75rem; /* 44px  操作できる要素の最小サイズ（Apple HIG） */
+  --size-button: 3rem; /* 48px  テキストボタンの高さ */
+  --size-index: 3rem; /* 番号付きリストの番号の列 */
+  --size-term: 8rem; /* 定義リストの項目名の列 */
+
+  /* ---- Shape ----------------------------------------------------------------- */
+  --radius-control: 0.25rem; /* ボタンなどの操作要素だけに使用（面は角を丸めない） */
+  --stroke-hairline: 1px; /* 罫線 */
+  --stroke-strong: 2px; /* 差し色の線・選択中の表示・フォーカスリング */
+  --focus-offset: 2px;
 
   /* ---- Motion ------------------------------------------------------------ */
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --dur-fast: 160ms;
-  --dur: 280ms;
-  --dur-slow: 800ms;
+  --dur-fast: 150ms; /* ホバー・押下などの状態変化 */
+  --dur: 250ms; /* メニュー・サブメニューの開閉 */
+  --dur-slow: 500ms; /* 読み込み時の表示 */
+  --dur-stagger: 50ms; /* 順に表示する要素の間隔 */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0, 1);
+  /* 動きの距離（視差効果を減らす設定では 0 になる） */
+  --motion-rise: var(--space-2);
+  --motion-nudge: var(--space-1);
+}
+
+/* ---- Window size classes ------------------------------------------------- */
+/* medium：600px 以上（em 指定のため、文字サイズの設定を大きくすると段階が下がります） */
+@media (min-width: 37.5em) {
+  :root {
+    --grid-columns: 8;
+    --page-margin: var(--space-6);
+    --gutter: var(--space-6);
+    --space-block: var(--space-10);
+    --space-block-lg: var(--space-16);
+    --space-section: var(--space-20);
+    --fs-2xl: 2rem;
+    --fs-3xl: 2.5rem;
+  }
+}
+
+/* expanded：840px 以上 */
+@media (min-width: 52.5em) {
+  :root {
+    --grid-columns: 12;
+    --page-margin: var(--space-8);
+    --space-block: var(--space-12);
+    --space-block-lg: var(--space-20);
+    --space-section: var(--space-24);
+    --fs-xl: 1.75rem;
+    --fs-2xl: 2.5rem;
+    --fs-3xl: 3rem;
+    --fs-display: 4rem;
+  }
+}
+
+/* large：1200px 以上 */
+@media (min-width: 75em) {
+  :root {
+    --page-margin: var(--space-12);
+    --gutter: var(--space-8);
+    --space-block: var(--space-16);
+    --space-block-lg: var(--space-24);
+    --space-section: var(--space-32);
+    --fs-2xl: 3rem;
+    --fs-3xl: 4rem;
+    --fs-display: 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-rise: 0;
+    --motion-nudge: 0;
+  }
 }
 
 /* ---- Theme: Dark (default) ----------------------------------------------- */
@@ -96,8 +197,9 @@
   --color-header: var(--c-black);
   --color-text: var(--c-white);
   --color-text-muted: var(--c-zinc-400);
-  --color-border: var(--c-ink-600);
-  --color-border-strong: var(--c-graphite);
+  --color-border: var(--c-ink-600); /* 区切り線（装飾） */
+  --color-border-strong: var(--c-graphite); /* 強調した区切り線 */
+  --color-control-border: var(--c-zinc-500); /* 操作要素の枠（背景に対して 3:1 以上） */
   --color-invert-bg: var(--c-white);
   --color-invert-text: var(--c-black);
   --color-focus: var(--c-white);
@@ -115,6 +217,7 @@
   --color-text-muted: var(--c-stone-600);
   --color-border: var(--c-paper-300);
   --color-border-strong: var(--c-graphite);
+  --color-control-border: var(--c-stone-400);
   --color-invert-bg: var(--c-ink-900);
   --color-invert-text: var(--c-white);
   --color-focus: var(--c-black);

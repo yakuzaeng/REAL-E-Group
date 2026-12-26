@@ -23,13 +23,11 @@ const breadcrumbs = [{ label: 'BUSINESS' }];
   </PageHeader>
 
   <section class="section" aria-labelledby="structure-title">
-    <div class="container grid-12">
-      <div style="grid-column: 1 / -1">
-        <SectionHeading number="01" label="Structure" title="事業構成" id="structure-title" />
-      </div>
-      <div class="brand-tree" style="grid-column: 1 / -1">
+    <div class="container">
+      <SectionHeading number="01" label="Structure" title="事業構成" id="structure-title" />
+      <div class="brand-tree">
         <p class="brand-tree__root">
-          <Logo logo={site.logo} sizes="56px" alt="" />
+          <Logo logo={site.logo} sizes="48px" alt="" />
           <strong lang="en">{site.name}</strong>
         </p>
         <ul class="brand-tree__branches">
@@ -69,7 +67,7 @@ const breadcrumbs = [{ label: 'BUSINESS' }];
                   <span class="num">{brand.number}</span>
                 </p>
                 <span class="brand-row__accent" aria-hidden="true" />
-                <Logo logo={brand.logo} sizes="(min-width: 64rem) 15rem, 60vw" alt={`${brand.name} ロゴ`} />
+                <Logo logo={brand.logo} sizes="15rem" alt={`${brand.name} ロゴ`} />
               </div>
               <div class="brand-row__main">
                 <p class="brand-row__division">

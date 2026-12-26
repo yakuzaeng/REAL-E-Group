@@ -3,8 +3,9 @@
    White #FFFFFF / Black #111111 / Light Gray #F5F5F5 / Muted Pink #D78188
 
    北摂二輪興業・REAL GRAPHY と同じ構成（共通ヒーロー・サイト共通の背景色・
-   ゴシック体の見出し）で、REAL note らしさは差し色（Muted Pink）で表現します。
+   書体）で、REAL note らしさは差し色（Muted Pink）で表現します。
    ヒーローの帯は、ロゴ画像の背景色に合わせて白です（テーマで変化しません）。
+   値は tokens.css の変数を使います（docs/DESIGN.md）。
    ========================================================================== */
 
 /* ヒーロー下端の差し色 */
@@ -14,13 +15,13 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 2px;
+  height: var(--stroke-strong);
   background: var(--brand-accent);
 }
 
 /* 活動概要：編集方針 */
 .rn-policy {
-  max-width: 50rem;
+  max-width: var(--measure);
 }
 
 /* 調査・考察分野：番号を差し色で */
@@ -32,15 +33,15 @@
 .rn-categories {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  border-top: var(--hairline) solid var(--color-border);
+  border-top: var(--stroke-hairline) solid var(--color-border);
 }
 
 .rn-category {
   display: grid;
   align-content: start;
   gap: var(--space-2);
-  padding-block: var(--space-5) var(--space-6);
-  border-bottom: var(--hairline) solid var(--color-border);
+  padding-block: var(--space-6) var(--space-8);
+  border-bottom: var(--stroke-hairline) solid var(--color-border);
 }
 
 .rn-category__head {
@@ -63,14 +64,14 @@
   color: var(--color-text-muted);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 37.5em) {
   .rn-categories {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--gutter);
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 52.5em) {
   .rn-categories {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -87,8 +88,8 @@
   min-width: min(100%, 22rem);
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 52.5em) {
   .rn-note {
-    margin-left: calc((100% - 11 * var(--gutter)) / 12 * 3 + 3 * var(--gutter));
+    margin-left: var(--offset-3);
   }
 }

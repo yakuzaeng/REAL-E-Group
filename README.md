@@ -95,6 +95,8 @@ GitHub Pages（プロジェクトサイト）では、すべての URL の前に
 │   ├── deploy.yml              # GitHub Pages への公開（手動・確認入力必須）
 │   └── sync-note.yml           # note の新着記事の自動登録・公開（3時間ごと）
 ├── assets-src/                 # 元画像の作業場所（.gitignore 対象・コミットしない）
+├── docs/
+│   └── DESIGN.md               # デザイン仕様（余白・グリッド・文字・操作要素・動き）
 ├── public/
 │   ├── images/brands/          # ブランドロゴ（WebP・メタデータ除去済み）
 │   ├── images/motorcycle/      # 施工事例の写真
@@ -108,6 +110,7 @@ GitHub Pages（プロジェクトサイト）では、すべての URL の前に
 │   ├── generate-icons.mjs      # favicon 等を生成（npm run icons）
 │   ├── generate-og.mjs         # OGP 画像を生成（npm run og）
 │   ├── check-links.mjs         # ビルド成果物の内部リンク検証（npm run check:links）
+│   ├── check-design-tokens.mjs # デザイン仕様の検査（npm run check:design）
 │   └── sync-note-articles.mjs  # note の新着記事を登録（npm run sync:note）
 ├── src/
 │   ├── config/
@@ -127,7 +130,7 @@ GitHub Pages（プロジェクトサイト）では、すべての URL の前に
 │   ├── lib/                    # URL（ベースパス）・mailto・日付・コンテンツ取得
 │   ├── pages/
 │   └── styles/
-│       ├── tokens.css          # デザイントークン（色・文字・余白・動き）
+│       ├── tokens.css          # デザイントークン（色・文字・余白・寸法・動き。値の正本）
 │       ├── global.css          # リセット・基本スタイル・共通部品
 │       ├── components.css      # コンポーネント
 │       └── brands/             # ブランド別スタイル（hokusetsu / real-graphy / real-note）
@@ -263,7 +266,8 @@ REAL note のロゴ画像には、キャラクターイラストと「note」の
 
 ## デザインシステム
 
-- **コンセプト**：Premium Independent Multi-Brand Website。モノトーン（Pure Black / Graphite Gray / Pure White）を基調に、ヘアライン（1px の罫線）、等幅数字の通し番号、12 カラムのエディトリアルグリッドで「精密さ」を表現しています。
+- **デザイン仕様**：[docs/DESIGN.md](docs/DESIGN.md)。Apple Human Interface Guidelines を主軸に、Material Design 3・Fluent 2・IBM Carbon・Atlassian・Ant Design の余白・グリッド・文字・レスポンシブの規則を比較して定めた仕様です。余白は 4px 単位の単一スケール、画面幅の段階は 600 / 840 / 1200px、本文は 17px、操作要素は 44px 以上です。
+- **コンセプト**：Premium Independent Multi-Brand Website。モノトーン（Pure Black / Graphite Gray / Pure White）を基調に、ヘアライン（1px の罫線）、等幅数字の通し番号、4 / 8 / 12 カラムのエディトリアルグリッドで「精密さ」を表現しています。
 - **ロゴの扱い**：ロゴは画像の背景色と同じ「台座（plate）」に置き、テーマ切り替えで配色が変わらないようにしています。トップのヒーローとフッターは、ライトモードでも黒の面で表示します。
 - **ブランド別テーマ**：`brands.ts` の `theme` が CSS 変数（`--brand-accent` 等）として各ページに注入されます。文字に使うアクセント色は、ダーク／ライト各テーマで WCAG AA（4.5:1）を満たす値を別に定義しています（例：北摂の Gold はライトモードの文字では `#7D5A0C`）。
   - 北摂二輪興業：黒と金。図面のような方眼、スペックシート風の情報表示。
@@ -271,8 +275,8 @@ REAL note のロゴ画像には、キャラクターイラストと「note」の
   - REAL note：他の2事業と同じ構成（ロゴの背景色に合わせた白の帯・サイト共通の背景色と書体）で、ミュートピンクを差し色に使用。
 - **書体**：首相官邸サイト（日本語版・英語版）に準拠しています。本文は Noto Sans JP（英語は Noto Sans）、見出しは Noto Serif JP（英語は Noto Serif）です。フォントはサイト内から配信し（外部サービスに接続しない）、表示を妨げないよう後から読み込みます。日本語フォントは文字種ごとに分割されており、ページで使われる文字の分だけ読み込まれます。
 - **テーマ**：初期はダーク。切り替えはブラウザの localStorage に保存（外部送信なし）。
-- **動き**：読み込み時の控えめなフェードのみ。`prefers-reduced-motion` で無効化されます。
-- 色・文字・余白は `src/styles/tokens.css` で一元管理しています。
+- **動き**：読み込み時の控えめな表示と、ホバーなどの状態変化のみ。「視差効果を減らす」設定（`prefers-reduced-motion`）では、移動をやめてフェードだけになります。
+- 色・文字・余白・寸法・動きは `src/styles/tokens.css` で一元管理しています。コンポーネントでは変数だけを使い、`npm run check:design` で検査します。
 
 ---
 
@@ -406,6 +410,7 @@ REAL note のロゴ画像には、キャラクターイラストと「note」の
 
 コミット前に `npm run verify` を実行してください（CI でも同じ検証を行います）。
 
+- デザイン仕様の検査（`scripts/check-design-tokens.mjs`）：余白・文字・行間・太さ・字間・角丸・動き・ブレークポイント・色が `tokens.css` の変数だけで書かれていること、未定義の変数を参照していないこと
 - 型検査（`astro check`）：エラー 0
 - ビルド：静的 HTML 12 ページ
 - 内部リンク・画像参照：`scripts/check-links.mjs` で全件検証

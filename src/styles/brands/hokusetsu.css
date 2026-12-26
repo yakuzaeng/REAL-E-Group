@@ -1,22 +1,24 @@
 /* ==========================================================================
    BRAND 01 — 北摂二輪興業（Engineering / Industrial / Precision）
    Black #000000 / Charcoal #323232 / Gold #E1AA29
+   値は tokens.css の変数を使います（docs/DESIGN.md）。
    ========================================================================== */
 
 [data-brand='hokusetsu'] {
   --hk-charcoal: #323232;
+  --hk-grid-line: rgb(255 255 255 / 0.045);
 }
 
-/* 精密図面のような方眼（装飾のみ） */
+/* 精密図面のような方眼（装飾のみ。方眼の間隔は余白のスケールと同じ 48px） */
 .brand-hero--hokusetsu::before {
   content: '';
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+    linear-gradient(to right, var(--hk-grid-line) var(--stroke-hairline), transparent var(--stroke-hairline)),
+    linear-gradient(to bottom, var(--hk-grid-line) var(--stroke-hairline), transparent var(--stroke-hairline));
+  background-size: var(--space-12) var(--space-12);
+  mask-image: linear-gradient(to bottom, var(--c-black) 30%, transparent 100%);
   pointer-events: none;
 }
 
@@ -30,28 +32,28 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 2px;
+  height: var(--stroke-strong);
   background: var(--brand-accent);
 }
 
 .brand-hero--hokusetsu .brand-hero__title {
-  letter-spacing: 0.04em;
+  letter-spacing: var(--tracking-wide);
 }
 
 .hk-spec {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   margin-top: var(--space-4);
-  border-top: var(--hairline) solid var(--hk-charcoal);
+  border-top: var(--stroke-hairline) solid var(--hk-charcoal);
 }
 
 .hk-spec div {
   display: grid;
-  grid-template-columns: 8.5rem minmax(0, 1fr);
+  grid-template-columns: var(--size-term) minmax(0, 1fr);
   gap: var(--space-3);
   align-items: baseline;
   padding-block: var(--space-3);
-  border-bottom: var(--hairline) solid var(--hk-charcoal);
+  border-bottom: var(--stroke-hairline) solid var(--hk-charcoal);
 }
 
 .hk-spec dd {
@@ -68,26 +70,22 @@
   color: var(--brand-ink);
 }
 
-[data-brand='hokusetsu'] .hk-scope .index-list__item {
-  transition: background-color var(--dur) var(--ease-out);
-}
-
 .hk-scope__note {
-  margin-top: var(--space-5);
+  margin-top: var(--space-6);
 }
 
 /* 対応地域 */
 .hk-areas {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  border-top: 2px solid var(--brand-accent);
+  border-top: var(--stroke-strong) solid var(--brand-accent);
 }
 
 .hk-area {
   display: grid;
   gap: var(--space-2);
-  padding-block: var(--space-6);
-  border-bottom: var(--hairline) solid var(--color-border);
+  padding-block: var(--space-8);
+  border-bottom: var(--stroke-hairline) solid var(--color-border);
 }
 
 .hk-area .num {
@@ -97,23 +95,23 @@
 
 .hk-area__name {
   font-size: var(--fs-3xl);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: 0.02em;
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-wide);
 }
 
 .hk-areas__note {
-  margin-top: var(--space-5);
+  margin-top: var(--space-6);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 37.5em) {
   .hk-areas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hk-area + .hk-area {
     padding-left: var(--gutter);
-    border-left: var(--hairline) solid var(--color-border);
+    border-left: var(--stroke-hairline) solid var(--color-border);
   }
 }
 
@@ -129,24 +127,24 @@
 .hk-checklist {
   display: grid;
   gap: var(--space-4);
-  max-width: 46rem;
-  margin-top: var(--space-7);
-  padding: var(--space-5);
-  border: var(--hairline) solid var(--color-border);
+  max-width: var(--measure);
+  margin-top: var(--space-12);
+  padding: var(--space-6);
+  border: var(--stroke-hairline) solid var(--color-border);
 }
 
 .hk-checklist__title {
-  font-size: var(--fs-md);
-}
-
-@media (min-width: 64rem) {
-  .hk-checklist,
-  .hk-notice {
-    margin-left: calc((100% - 11 * var(--gutter)) / 12 * 3 + 3 * var(--gutter));
-  }
+  font-size: var(--fs-base);
 }
 
 .hk-notice {
-  max-width: 50rem;
+  max-width: var(--measure);
   font-size: var(--fs-sm);
+}
+
+@media (min-width: 52.5em) {
+  .hk-checklist,
+  .hk-notice {
+    margin-left: var(--offset-3);
+  }
 }

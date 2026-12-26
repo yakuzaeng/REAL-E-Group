@@ -35,6 +35,9 @@ jobs:
       - name: 依存関係のインストール（ロックファイル準拠）
         run: npm ci
 
+      - name: デザイン仕様の検査（docs/DESIGN.md）
+        run: npm run check:design
+
       - name: 型検査（astro check）
         run: npm run check
 

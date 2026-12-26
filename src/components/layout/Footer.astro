@@ -126,15 +126,15 @@ const copyright = site.display.showCopyrightYear ? `© ${buildYear} ${site.name}
 
 <style>
   .site-footer {
-    padding-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
-    padding-bottom: var(--space-6);
+    padding-top: var(--space-block-lg);
+    padding-bottom: var(--space-8);
     font-size: var(--fs-sm);
   }
 
   .site-footer__top {
     display: grid;
-    gap: var(--space-7);
-    padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+    gap: var(--space-12);
+    padding-bottom: var(--space-block-lg);
   }
 
   .site-footer__home {
@@ -145,48 +145,50 @@ const copyright = site.display.showCopyrightYear ? `© ${buildYear} ${site.name}
   }
 
   .site-footer__home :global(.site-footer__logo) {
-    width: 72px;
-    height: 72px;
+    width: 4.5rem;
+    height: 4.5rem;
   }
 
   .site-footer__name {
     font-size: var(--fs-lg);
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-heading);
+    letter-spacing: var(--tracking-wide);
   }
 
   .site-footer__tagline {
     display: grid;
     gap: var(--space-1);
-    margin-top: var(--space-5);
-    font-size: var(--fs-md);
-    font-weight: 500;
+    margin-top: var(--space-6);
+    font-size: var(--fs-base);
+    line-height: var(--lh-heading);
   }
 
   .site-footer__nav {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6) var(--gutter);
+    gap: var(--space-8) var(--gutter);
   }
 
   .site-footer__col:last-child {
     grid-column: 1 / -1;
   }
 
+  /* リンクは 44px 以上の高さで縦に並べる（Apple HIG） */
   .site-footer__list {
-    margin-top: var(--space-4);
     display: grid;
-    gap: var(--space-2);
+    margin-top: var(--space-2);
   }
 
   .site-footer__list :global(a) {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    padding-block: 0.15rem;
+    min-height: var(--size-target);
+    line-height: var(--lh-ui);
     text-decoration: none;
     color: var(--color-text-muted);
-    transition: color var(--dur-fast) var(--ease-out);
+    transition: color var(--dur-fast) var(--ease-standard);
   }
 
   .site-footer__list :global(a:hover) {
@@ -195,26 +197,31 @@ const copyright = site.display.showCopyrightYear ? `© ${buildYear} ${site.name}
   }
 
   .site-footer__list .num {
-    font-size: var(--fs-2xs);
+    font-size: var(--fs-xs);
     margin-right: var(--space-1);
   }
 
   .site-footer__bottom {
     display: grid;
     gap: var(--space-3);
-    padding-top: var(--space-5);
-    border-top: var(--hairline) solid var(--color-border);
+    padding-top: var(--space-6);
+    border-top: var(--stroke-hairline) solid var(--color-border);
     color: var(--color-text-muted);
     font-size: var(--fs-xs);
+    line-height: var(--lh-ui);
   }
 
+  /* 枠のないリンクどうしは 24px 以上離す（Apple HIG） */
   .site-footer__legal {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
+    gap: 0 var(--space-6);
   }
 
   .site-footer__legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-target);
     text-decoration: none;
   }
 
@@ -225,10 +232,10 @@ const copyright = site.display.showCopyrightYear ? `© ${buildYear} ${site.name}
 
   .site-footer__copy {
     font-family: var(--font-label);
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-label);
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 37.5em) {
     .site-footer__nav {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -240,11 +247,11 @@ const copyright = site.display.showCopyrightYear ? `© ${buildYear} ${site.name}
     .site-footer__bottom {
       grid-template-columns: 1fr auto;
       align-items: center;
-      gap: var(--space-6);
+      gap: var(--space-8);
     }
   }
 
-  @media (min-width: 64rem) {
+  @media (min-width: 52.5em) {
     .site-footer__top {
       grid-template-columns: 5fr 7fr;
     }
