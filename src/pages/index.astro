@@ -61,7 +61,7 @@ const jsonLd = [
         <div class="hero__logo reveal" style="--i:1">
           <Logo
             logo={site.logo}
-            sizes="(min-width: 64rem) 30rem, 55vw"
+            sizes="(min-width: 75em) 30rem, (min-width: 37.5em) 35vw, 12rem"
             alt={`${site.name} ロゴ`}
             loading="eager"
             fetchpriority="high"
@@ -118,7 +118,7 @@ const jsonLd = [
 
   <!-- 01 STATEMENT -->
   <section class="section statement" aria-labelledby="statement-title">
-    <div class="container grid-12">
+    <div class="container layout-grid">
       <p class="statement__meta section-head__meta">
         <span class="num">01</span><span class="label" lang="en">Statement</span>
       </p>
@@ -152,7 +152,7 @@ const jsonLd = [
   <section class="section" aria-labelledby="about-title">
     <div class="container">
       <SectionHeading number="03" label="About" title={`${site.name}について`} id="about-title" />
-      <div class="grid-12 home-about">
+      <div class="layout-grid home-about">
         <div class="home-about__text stack">
           <p class="lead">
             {site.name}は、{site.operator}が運営する独立組織です。{brands.map((b) => b.name).join('、')}の3つを展開しています。

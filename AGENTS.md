@@ -19,10 +19,14 @@
 - JavaScript は最小限にし、**JS が無効でもすべての情報が閲覧できる**状態を保ちます（JS による機能は段階的強化として実装）。
 - 依存関係の追加・更新時は `package-lock.json` をコミットします。インストールは `npm ci` を使います。
 - サイト内リンクと `public/` の素材は **必ず `withBase()`（`src/lib/url.ts`）を通して**出力します。`href="/about/"` のような直書きは GitHub Pages のベースパス（`/REAL-E-Group/`）で壊れます。
-- 色・文字サイズ・余白は `src/styles/tokens.css` の CSS 変数を使います。値の直書きを増やさないでください。
+- **デザインは `docs/DESIGN.md`（Apple HIG を主軸としたデザイン仕様）に従います。** 色・文字サイズ・行間・太さ・字間・余白・寸法・角丸・動きは `src/styles/tokens.css` の CSS 変数だけを使い、値を直接書かないでください。
+  - 余白は 4px 単位の単一スケール（`--space-1`〜`--space-32`）とレイアウト用変数（`--page-margin`・`--gutter`・`--space-block`・`--space-block-lg`・`--space-section`）だけを使います。別のスケールや vw による流動的な値を混在させないでください。
+  - メディアクエリは `min-width: 37.5em`（600px）・`52.5em`（840px）・`75em`（1200px）だけを使います。
+  - 操作できる要素は 44×44px 以上（`--size-target`）、文字は 12px 以上にします。
+  - 新しい値が必要な場合は、先に `tokens.css` と `docs/DESIGN.md` を更新します。
 - **書体は首相官邸サイト（日本語版・英語版）に準拠します**（2026年12月 管理者決定）。本文は Noto Sans JP（英語 `lang="en"` は Noto Sans）、見出しは Noto Serif JP（英語は Noto Serif）。`--font-sans` / `--font-serif` / `--font-sans-en` / `--font-serif-en` を使い、他の書体を追加しないでください。フォントは `src/styles/fonts.css` からセルフホストで配信し、Google Fonts などの外部配信は使いません。
 - ブランド固有の色は `src/config/brands.ts` の `theme` から注入されます。文字に使うアクセント色は WCAG AA（4.5:1）を満たす `inkOnDark` / `inkOnLight` を使います。
-- 変更後は必ず `npm run verify`（型検査 → ビルド → 内部リンク検証）を実行し、エラーがないことを確認します。
+- 変更後は必ず `npm run verify`（デザイン仕様の検査 → 型検査 → ビルド → 内部リンク検証）を実行し、エラーがないことを確認します。
 - 作業は作業ブランチで行い、プルリクエストでレビューします。`main` への直接 push は避けます。
 - **本番公開（`deploy.yml` の実行、GitHub Pages の有効化、ドメイン設定）は、管理者の明示的な承認なしに行ってはいけません。** 例外は、管理者が承認した note の新着記事の自動登録・公開（`.github/workflows/sync-note.yml`）のみです。
 
